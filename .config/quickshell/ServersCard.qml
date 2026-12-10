@@ -133,13 +133,13 @@ Rectangle {
                         diameter: Math.round(20 * card.k)
                         level: card.pct(srow.modelData.cpu) / 100
                         warning: card.pct(srow.modelData.cpu) >= 90
-                        glyph: "C"; glyphFont: Theme.fontFamily
+                        glyph: "\uEF8E"; glyphFont: Theme.tablerFont   // тот же значок CPU, что в баре
                     }
                     RingGauge {
                         diameter: Math.round(20 * card.k)
                         level: card.pct(srow.modelData.memory) / 100
                         warning: card.pct(srow.modelData.memory) >= 90
-                        glyph: "M"; glyphFont: Theme.fontFamily
+                        glyph: "\uD800\uDEB7"; glyphFont: Theme.tablerFont   // тот же значок RAM, что в баре
                     }
                 }
                 MouseArea {
