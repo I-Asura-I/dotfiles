@@ -214,7 +214,7 @@ Item {
             anchors.right: parent.right; anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
             visible: pb.unavailable
-            text: "UNPLUGGED"
+            text: "НЕ ПОДКЛЮЧЕНО"
             color: Theme.textDim
             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeSmall; font.letterSpacing: 1
         }
@@ -288,7 +288,7 @@ Item {
             valueWidth: 60
             from: dc.minDb; to: 0; step: 0.1; decimals: 1; unit: " dB"
             value: dc.muted || !isFinite(dc.db) ? dc.minDb : Math.max(dc.minDb, Math.min(0, dc.db))
-            displayText: dc.muted ? "MUTED"
+            displayText: dc.muted ? "БЕЗ ЗВУКА"
                 : (isFinite(dc.db) ? (dc.db > 0 ? "+" : "") + dc.db.toFixed(1) + " dB" : "-\u221e dB")
             valueColor: dc.muted ? Theme.danger : Theme.text
             onMoved: v => dc.commit(v <= dc.minDb ? 0 : Math.pow(10, v / 60))
@@ -368,7 +368,7 @@ Item {
 
             EmptyText {
                 visible: di.ports.length === 0
-                text: "NO PORTS"
+                text: "НЕТ ПОРТОВ"
             }
         }
     }
@@ -406,7 +406,7 @@ Item {
             spacing: 14
 
             Text {
-                text: "AUDIO"; color: Theme.text
+                text: "ЗВУК"; color: Theme.text
                 font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
             }
 
@@ -417,7 +417,7 @@ Item {
                 width: parent.width; spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "OUTPUT" }
+                SectionTitle { text: "ВЫВОД" }
 
                 Card {
                     Column {
@@ -435,7 +435,7 @@ Item {
                             Text {
                                 width: page.labelWidth
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "VOLUME"; color: Theme.text
+                                text: "ГРОМКОСТЬ"; color: Theme.text
                                 font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeGroup
                             }
 
@@ -444,7 +444,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                                 value: page.muted ? 0 : page.volume
-                                displayText: page.muted ? "MUTED" : ""
+                                displayText: page.muted ? "БЕЗ ЗВУКА" : ""
                                 valueColor: page.muted ? Theme.danger : Theme.text
                                 onMoved: v => {
                                     if (page.sink?.audio) {
@@ -474,14 +474,14 @@ Item {
                     Column {
                         width: parent.width; spacing: 8
 
-                        GroupLabel { text: "OUTPUT DEVICE" }
+                        GroupLabel { text: "УСТРОЙСТВО ВЫВОДА" }
 
                         Repeater {
                             model: page.outputSinks
 
                             delegate: DeviceItem {
                                 required property var modelData
-                                label: (modelData?.description || modelData?.nickname || modelData?.name || "Unknown output").toUpperCase()
+                                label: (modelData?.description || modelData?.nickname || modelData?.name || "Неизвестный выход").toUpperCase()
                                 current: page.sink?.id === modelData?.id
                                 ports: page.sinkInfo[modelData?.name]?.ports ?? []
                                 activePort: page.sinkInfo[modelData?.name]?.active ?? ""
@@ -492,7 +492,7 @@ Item {
 
                         EmptyText {
                             visible: page.outputSinks.length === 0
-                            text: "NO AUDIO OUTPUTS"
+                            text: "НЕТ УСТРОЙСТВ ВЫВОДА"
                         }
                     }
                 }
@@ -503,7 +503,7 @@ Item {
                 width: parent.width; spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "INPUT" }
+                SectionTitle { text: "ВВОД" }
 
                 Card {
                     Column {
@@ -523,7 +523,7 @@ Item {
                             Text {
                                 width: page.labelWidth
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "VOLUME"; color: Theme.text
+                                text: "ГРОМКОСТЬ"; color: Theme.text
                                 font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeGroup
                             }
 
@@ -532,7 +532,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                                 value: page.inputMuted ? 0 : page.inputVolume
-                                displayText: page.inputMuted ? "MUTED" : ""
+                                displayText: page.inputMuted ? "БЕЗ ЗВУКА" : ""
                                 valueColor: page.inputMuted ? Theme.danger : Theme.text
                                 onMoved: v => {
                                     if (page.source?.audio) {
@@ -562,14 +562,14 @@ Item {
                     Column {
                         width: parent.width; spacing: 8
 
-                        GroupLabel { text: "INPUT DEVICE" }
+                        GroupLabel { text: "УСТРОЙСТВО ВВОДА" }
 
                         Repeater {
                             model: page.inputSources
 
                             delegate: DeviceItem {
                                 required property var modelData
-                                label: (modelData?.description || modelData?.nickname || modelData?.name || "Unknown input").toUpperCase()
+                                label: (modelData?.description || modelData?.nickname || modelData?.name || "Неизвестный вход").toUpperCase()
                                 current: page.source?.id === modelData?.id
                                 ports: page.sourceInfo[modelData?.name]?.ports ?? []
                                 activePort: page.sourceInfo[modelData?.name]?.active ?? ""
@@ -580,7 +580,7 @@ Item {
 
                         EmptyText {
                             visible: page.inputSources.length === 0
-                            text: "NO AUDIO INPUTS"
+                            text: "НЕТ УСТРОЙСТВ ВВОДА"
                         }
                     }
                 }
@@ -594,7 +594,7 @@ Item {
 
                 Row {
                     spacing: 10
-                    SectionTitle { text: "PER-APP VOLUME" }
+                    SectionTitle { text: "ГРОМКОСТЬ ПРИЛОЖЕНИЙ" }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: page.appStreams.length
@@ -627,7 +627,7 @@ Item {
                                 Text {
                                     width: 110
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: (streamRow.stream?.description || streamRow.stream?.name || "Unknown app").toUpperCase()
+                                    text: (streamRow.stream?.description || streamRow.stream?.name || "Неизвестное приложение").toUpperCase()
                                     elide: Text.ElideRight
                                     color: streamRow.streamMuted ? Theme.textDim : Theme.text
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
@@ -639,7 +639,7 @@ Item {
                                     valueFontSize: Theme.textSizeBody
                                     from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                                     value: streamRow.streamMuted ? 0 : streamRow.streamVolume
-                                    displayText: streamRow.streamMuted ? "MUTED" : ""
+                                    displayText: streamRow.streamMuted ? "БЕЗ ЗВУКА" : ""
                                     valueColor: streamRow.streamMuted ? Theme.danger : Theme.text
                                     onMoved: v => {
                                         if (streamRow.stream?.audio) {
@@ -653,7 +653,7 @@ Item {
 
                         EmptyText {
                             visible: page.appStreams.length === 0
-                            text: "NO ACTIVE AUDIO STREAMS"
+                            text: "НЕТ АКТИВНЫХ АУДИОПОТОКОВ"
                         }
                     }
                 }

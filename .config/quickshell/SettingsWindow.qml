@@ -66,20 +66,20 @@ Scope {
     property int selectedIndex: 0
 
     property var navItems: [
-        { name: "System", icon: "󰒓", page: "SystemPage" },
-        { name: "Audio", icon: "󰕾", page: "AudioPage" },
-        { name: "Display", icon: "󰍹", page: "DisplayPage" },
-        { name: "Keybinds", icon: "\ue612",  page: "KeybindsPage" },
-        { name: "Themes", icon: "󰉼",  page: "ThemesPage" },
-        { name: "Bar", icon: "\ue690",  page: "BarPage" },
-        { name: "Appearance", icon: "󰏘", page: "AppearancePage" },
-        { name: "Side Panel", icon: "\uec02",  page: "SidePanelPage" },
-        { name: "Launcher", icon: "\udb83\udf50",  page: "AppLauncherPage" },
-        { name: "Input", icon: "\udb83\udfb0", page: "InputPage" },
-        { name: "Network", icon: "󰖩", page: "NetworkPage" },
+        { name: "Система", icon: "󰒓", page: "SystemPage" },
+        { name: "Звук", icon: "󰕾", page: "AudioPage" },
+        { name: "Дисплей", icon: "󰍹", page: "DisplayPage" },
+        { name: "Бинды", icon: "\ue612",  page: "KeybindsPage" },
+        { name: "Темы", icon: "󰉼",  page: "ThemesPage" },
+        { name: "Бар", icon: "\ue690",  page: "BarPage" },
+        { name: "Внешний вид", icon: "󰏘", page: "AppearancePage" },
+        { name: "Боковая панель", icon: "\uec02",  page: "SidePanelPage" },
+        { name: "Лаунчер", icon: "\udb83\udf50",  page: "AppLauncherPage" },
+        { name: "Ввод", icon: "\udb83\udfb0", page: "InputPage" },
+        { name: "Сеть", icon: "󰖩", page: "NetworkPage" },
         { name: "Bluetooth", icon: "\uf294", page: "BluetoothPage" },
-        { name: "Storage", icon: "\uf0a0", page: "StoragePage" },
-        { name: "Updates", icon: "󰚰",  page: "UpdatesPage" },
+        { name: "Хранилище", icon: "\uf0a0", page: "StoragePage" },
+        { name: "Обновления", icon: "󰚰",  page: "UpdatesPage" },
     ]
 
     // ---- search -----------------------------------------------------------
@@ -891,7 +891,7 @@ Scope {
 
                                             Text {
                                                 anchors.verticalCenter: parent.verticalCenter
-                                                text: "Search…"
+                                                text: "Поиск…"
                                                 font: parent.font
                                                 color: Theme.textDim
                                                 visible: parent.text === "" && !parent.activeFocus

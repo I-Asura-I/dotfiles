@@ -409,7 +409,7 @@ PanelWindow {
         opacity: main.fade
 
         Text {
-            text: "No wallpapers found"
+            text: "Обои не найдены"
             color: "#ffffff"
             font.pixelSize: 22 * main.ui
             font.bold: true
@@ -417,7 +417,7 @@ PanelWindow {
         }
 
         Text {
-            text: "Add images to:"
+            text: "Добавь картинки в:"
             color: "#aaaaaa"
             font.pixelSize: 13 * main.ui
             anchors.horizontalCenter: parent.horizontalCenter
@@ -772,7 +772,7 @@ PanelWindow {
                         }
 
                         onStatusChanged: {
-                            if (status === Image.Error) { alt.text = "Caching"; retryTimer.start() }
+                            if (status === Image.Error) { alt.text = "Кэширование"; retryTimer.start() }
                             else if (status === Image.Ready) alt.text = ""
                         }
                     }
@@ -982,7 +982,7 @@ PanelWindow {
 
                 Text {
                     x: 20 * panel.u; y: 9 * panel.u
-                    text: "Wallpaper picker settings"
+                    text: "Настройки выбора обоев"
                     font.family: main.th.fontFamily
                     font.pixelSize: main.th.textSizeSection * panel.u
                     font.bold: true
@@ -990,7 +990,7 @@ PanelWindow {
                 }
                 Text {
                     x: 20 * panel.u; y: 34 * panel.u
-                    text: "Drag · Tab · Shift+scroll"
+                    text: "Перетащить · Tab · Shift+колесо"
                     font.family: main.th.fontFamily
                     font.pixelSize: main.th.textSizeSmall * panel.u
                     color: main.th.textDim
@@ -1032,58 +1032,58 @@ PanelWindow {
                     x: 20 * panel.u
                     width: flick.width - 40 * panel.u
 
-                    SectionHeader { text: "Layout" }
+                    SectionHeader { text: "Расположение" }
                     ChoiceRow {
-                        label: "Layout direction"
+                        label: "Направление ленты"
                         options: main.layoutModes
                         current: main.layoutMode
                         onPicked: v => { main.layoutMode = v; main.saveState() }
                     }
                     ChoiceRow {
-                        label: main.vertical ? "Columns" : "Rows"
+                        label: main.vertical ? "Столбцы" : "Строки"
                         options: ["1", "2"]
                         current: String(main.lanes)
                         onPicked: v => { main.lanes = parseInt(v); main.saveState() }
                     }
-                    SliderRow { key: "globalScale"; label: "Scale" }
-                    SliderRow { key: "tileCount"; label: "Tiles on screen" }
-                    SliderRow { key: "tileWidth"; label: "Tile width" }
-                    SliderRow { key: "tileHeight"; label: "Tile height" }
-                    SliderRow { key: "baseSpacing"; label: "Gap between tiles" }
-                    SliderRow { key: "zoomScale"; label: "Center tile size" }
-                    SliderRow { key: "edgeScale"; label: "Edge tile size" }
-                    SliderRow { key: "sizeCurve"; label: "Size falloff curve" }
+                    SliderRow { key: "globalScale"; label: "Масштаб" }
+                    SliderRow { key: "tileCount"; label: "Плиток на экране" }
+                    SliderRow { key: "tileWidth"; label: "Ширина плитки" }
+                    SliderRow { key: "tileHeight"; label: "Высота плитки" }
+                    SliderRow { key: "baseSpacing"; label: "Отступ между плитками" }
+                    SliderRow { key: "zoomScale"; label: "Размер центральной плитки" }
+                    SliderRow { key: "edgeScale"; label: "Размер крайних плиток" }
+                    SliderRow { key: "sizeCurve"; label: "Кривая уменьшения" }
 
 
-                    SectionHeader { text: "Edges" }
-                    SliderRow { key: "edgeSpacing"; label: "Edge pull-in" }
-                    SliderRow { key: "edgeCurve"; label: "Edge curve" }
+                    SectionHeader { text: "Края" }
+                    SliderRow { key: "edgeSpacing"; label: "Стягивание краёв" }
+                    SliderRow { key: "edgeCurve"; label: "Изгиб краёв" }
 
                     SectionHeader { text: "3D" }
-                    SliderRow { key: "tiltAngle"; label: "Tilt at the edges" }
-                    SliderRow { key: "tiltDepth"; label: "Perspective depth" }
-                    SliderRow { key: "tiltCurve"; label: "Tilt curve" }
+                    SliderRow { key: "tiltAngle"; label: "Наклон по краям" }
+                    SliderRow { key: "tiltDepth"; label: "Глубина перспективы" }
+                    SliderRow { key: "tiltCurve"; label: "Кривая наклона" }
 
-                    SectionHeader { text: "Style" }
-                    SliderRow { key: "skewFactor"; label: "Skew" }
-                    SliderRow { key: "activeOpacity"; label: "Selected tile opacity" }
-                    SliderRow { key: "inactiveOpacity"; label: "Other tiles opacity" }
-                    ToggleRow { key: "shadowEnabled"; label: "Shadow" }
-                    SliderRow { key: "shadowOpacity"; label: "Shadow opacity"; enabled: main.shadowEnabled }
+                    SectionHeader { text: "Стиль" }
+                    SliderRow { key: "skewFactor"; label: "Скос" }
+                    SliderRow { key: "activeOpacity"; label: "Непрозрачность выбранной" }
+                    SliderRow { key: "inactiveOpacity"; label: "Непрозрачность остальных" }
+                    ToggleRow { key: "shadowEnabled"; label: "Тень" }
+                    SliderRow { key: "shadowOpacity"; label: "Непрозрачность тени"; enabled: main.shadowEnabled }
 
-                    SectionHeader { text: "Behavior" }
-                    SliderRow { key: "animDuration"; label: "Scroll animation" }
+                    SectionHeader { text: "Поведение" }
+                    SliderRow { key: "animDuration"; label: "Анимация прокрутки" }
 
-                    SectionHeader { text: "Wallpaper change" }
+                    SectionHeader { text: "Смена обоев" }
                     ChoiceRow {
-                        label: "Transition"
+                        label: "Переход"
                         options: main.transitions
                         current: main.transition
                         onPicked: v => { main.transition = v; main.saveState() }
                     }
-                    SliderRow { key: "transitionDuration"; label: "Transition duration" }
+                    SliderRow { key: "transitionDuration"; label: "Длительность перехода" }
                     ChoiceRow {
-                        label: "Fit mode"
+                        label: "Масштабирование"
                         options: main.resizeModes
                         current: main.resize
                         onPicked: v => { main.resize = v; main.saveState(); main.applyResizeLive() }
@@ -1145,7 +1145,7 @@ PanelWindow {
                 ActionButton {
                     x: 20 * panel.u
                     anchors.verticalCenter: parent.verticalCenter
-                    label: "Reset all"
+                    label: "Сбросить всё"
                     enabled: main.modified
                     onClicked: main.resetAll()
                 }
@@ -1154,7 +1154,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.rightMargin: 20 * panel.u
                     anchors.verticalCenter: parent.verticalCenter
-                    label: "Done"
+                    label: "Готово"
                     primary: true
                     onClicked: main.closeSettings()
                 }

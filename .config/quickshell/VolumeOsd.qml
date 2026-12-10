@@ -120,13 +120,13 @@ Scope {
 
     // ---- colours (same system as the power menu) -----------------------------
     readonly property var colorChoices: [
-        { id: "text",    label: "Text" },
-        { id: "textDim", label: "Dim text" },
-        { id: "accent",  label: "Accent" },
-        { id: "accent2", label: "Accent 2" },
-        { id: "bg",      label: "Background" },
-        { id: "black",   label: "Black" },
-        { id: "white",   label: "White" }
+        { id: "text",    label: "Текст" },
+        { id: "textDim", label: "Приглушённый текст" },
+        { id: "accent",  label: "Акцент" },
+        { id: "accent2", label: "Акцент 2" },
+        { id: "bg",      label: "Фон" },
+        { id: "black",   label: "Чёрный" },
+        { id: "white",   label: "Белый" }
     ]
     readonly property var colorDefaults: ({
         mediaBgColor:      "bg",
@@ -927,7 +927,7 @@ Scope {
                         anchors.rightMargin: root.flyoutPad
                         visible: root.flyoutPercent
                         anchors.verticalCenter: parent.verticalCenter
-                        text: root.muted ? "Muted" : Math.round(root.volume * 100) + "%"
+                        text: root.muted ? "Без звука" : Math.round(root.volume * 100) + "%"
                         font.pixelSize: root.flyoutTextSize
                         font.bold: true
                         color: root.themeColor(root.flyoutTextColor)
@@ -1115,7 +1115,7 @@ Scope {
                                     Text {
                                         id: titleText
                                         width: textCol.sameLine ? parent.width / 2 - 5 : parent.width
-                                        text: root.title || "Nothing playing"
+                                        text: root.title || "Ничего не играет"
                                         horizontalAlignment: root.portrait ? Text.AlignHCenter : Text.AlignLeft
                                         elide: Text.ElideRight
                                         font.pixelSize: root.mediaTextSize
@@ -1126,7 +1126,7 @@ Scope {
                                         visible: textCol.sameLine
                                         anchors.right: parent.right
                                         width: parent.width / 2 - 5
-                                        text: root.artist || "No artist"
+                                        text: root.artist || "Нет исполнителя"
                                         horizontalAlignment: Text.AlignRight
                                         elide: Text.ElideLeft
                                         font.pixelSize: Math.max(6, root.mediaTextSize - 2)
@@ -1138,7 +1138,7 @@ Scope {
                                 Text {
                                     visible: root.showArtist && !textCol.sameLine
                                     width: parent.width
-                                    text: root.artist || "No artist"
+                                    text: root.artist || "Нет исполнителя"
                                     horizontalAlignment: root.portrait ? Text.AlignHCenter : Text.AlignLeft
                                     elide: Text.ElideRight
                                     font.pixelSize: Math.max(6, root.mediaTextSize - 2)
@@ -1219,19 +1219,19 @@ Scope {
                                     text: "\udb81\udcae"
                                     font.pixelSize: Math.round(19 * controlsRow.cs)
                                     onClicked: root.mediaCmd("previous")
-                                    onHoveredChanged: root.hoverTip = hovered ? "Previous track" : ""
+                                    onHoveredChanged: root.hoverTip = hovered ? "Предыдущий трек" : ""
                                 }
                                 GlyphButton {
                                     text: root.playing ? "\udb80\udfe4" : "\udb81\udc0a"
                                     font.pixelSize: Math.round(21 * controlsRow.cs)
                                     onClicked: root.mediaCmd("play-pause")
-                                    onHoveredChanged: root.hoverTip = hovered ? (root.playing ? "Pause" : "Play") : ""
+                                    onHoveredChanged: root.hoverTip = hovered ? (root.playing ? "Пауза" : "Играть") : ""
                                 }
                                 GlyphButton {
                                     text: "\udb81\udcad"
                                     font.pixelSize: Math.round(19 * controlsRow.cs)
                                     onClicked: root.mediaCmd("next")
-                                    onHoveredChanged: root.hoverTip = hovered ? "Next track" : ""
+                                    onHoveredChanged: root.hoverTip = hovered ? "Следующий трек" : ""
                                 }
                             }
                         }
@@ -1269,7 +1269,7 @@ Scope {
                         horizontalAlignment: root.curKind === "media" ? Text.AlignLeft : Text.AlignHCenter
                         text: root.dragging ? ""
                             : root.hoverTip !== "" ? root.hoverTip
-                            : "RMB for settings · Drag to move · double-click resets"
+                            : "ПКМ — настройки · Перетащи для перемещения · Двойной клик — сброс"
                     }
 
                     // Larger pin button: bigger hit area + glyph, hover highlight,
@@ -1291,7 +1291,7 @@ Scope {
                         opacity: (hovered || root.pinned) ? 1 : 0.55
                         onClicked: root.togglePinned()
                         onHoveredChanged: root.hoverTip = hovered
-                            ? (root.pinned ? "Unpin (allow auto-hide)" : "Pin open (disable auto-hide)") : ""
+                            ? (root.pinned ? "Открепить (разрешить автоскрытие)" : "Закрепить (без автоскрытия)") : ""
                     }
                 }
             }
@@ -1456,7 +1456,7 @@ Scope {
 
                             Text {
                                 x: 20 * settingsWin.u; y: 10 * settingsWin.u
-                                text: "OSD settings"
+                                text: "Настройки OSD"
                                 font.family: root.th.fontFamily
                                 font.pixelSize: root.th.textSizeSection * settingsWin.u
                                 font.bold: true
@@ -1464,7 +1464,7 @@ Scope {
                             }
                             Text {
                                 x: 20 * settingsWin.u; y: 31 * settingsWin.u
-                                text: "Drag · Tab · Shift+scroll"
+                                text: "Перетащить · Tab · Shift+колесо"
                                 font.family: root.th.fontFamily
                                 font.pixelSize: root.th.textSizeSmall * settingsWin.u
                                 color: Theme.textDim
@@ -1509,7 +1509,7 @@ Scope {
                                 // ---------------- SHOW OSDS ----------------
                                 Item {
                                     width: contentCol.width; height: hdrShow.height
-                                    CustomizationSettings.SectionHeader { id: hdrShow; host: root; text: "Show OSDs" }
+                                    CustomizationSettings.SectionHeader { id: hdrShow; host: root; text: "Показывать OSD" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("show") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1524,15 +1524,15 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("show")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.ToggleRow { host: root; key: "volOsd"; label: "Volume" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "mediaOsd"; label: "Media" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "brightOsd"; label: "Brightness" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "volOsd"; label: "Громкость" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "mediaOsd"; label: "Медиа" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "brightOsd"; label: "Яркость" }
                                 }
 
                                 // ---------------- GLOBAL ----------------
                                 Item {
                                     width: contentCol.width; height: hdrGlobal.height
-                                    CustomizationSettings.SectionHeader { id: hdrGlobal; host: root; text: "Global" }
+                                    CustomizationSettings.SectionHeader { id: hdrGlobal; host: root; text: "Общие" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("global") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1547,15 +1547,15 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("global")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.ToggleRow { host: root; key: "showTips"; label: "Tooltips" }
-                                    CustomizationSettings.SliderRow { host: root; key: "fadeMs"; label: "Animation" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showTips"; label: "Подсказки" }
+                                    CustomizationSettings.SliderRow { host: root; key: "fadeMs"; label: "Анимация" }
                                 }
 
                                 // ---------------- VOLUME & BRIGHTNESS ----------------
                                 // Volume and brightness are the same kind of card, so they share these settings.
                                 Item {
                                     width: contentCol.width; height: hdrVol.height
-                                    CustomizationSettings.SectionHeader { id: hdrVol; host: root; text: "Volume & brightness" }
+                                    CustomizationSettings.SectionHeader { id: hdrVol; host: root; text: "Громкость и яркость" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("vol") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1570,25 +1570,25 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("vol")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.SliderRow { host: root; key: "volScale"; label: "Scale"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "volTimeout"; label: "Hide after"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutWidth"; label: "Width"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutHeight"; label: "Height"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutRadius"; label: "Corner radius"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutBgOpacity"; label: "Background"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutIconSize"; label: "Icon size"; enabled: root.flyoutIcon && (root.volOsd || root.brightOsd) }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutTextSize"; label: "Text size"; enabled: root.flyoutPercent && (root.volOsd || root.brightOsd) }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutTrack"; label: "Bar thickness"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "flyoutPad"; label: "Side padding"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutIcon"; label: "Icon"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutPercent"; label: "Percentage"; enabled: root.volOsd || root.brightOsd }
-                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutBorder"; label: "Border"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "volScale"; label: "Масштаб"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "volTimeout"; label: "Скрыть через"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutWidth"; label: "Ширина"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutHeight"; label: "Высота"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutRadius"; label: "Скругление углов"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutBgOpacity"; label: "Фон"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutIconSize"; label: "Размер значков"; enabled: root.flyoutIcon && (root.volOsd || root.brightOsd) }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutTextSize"; label: "Размер текста"; enabled: root.flyoutPercent && (root.volOsd || root.brightOsd) }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutTrack"; label: "Толщина полосы"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "flyoutPad"; label: "Боковой отступ"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutIcon"; label: "Значок"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutPercent"; label: "Проценты"; enabled: root.volOsd || root.brightOsd }
+                                    CustomizationSettings.ToggleRow { host: root; key: "flyoutBorder"; label: "Обводка"; enabled: root.volOsd || root.brightOsd }
                                 }
 
                                 // ---------------- MEDIA ----------------
                                 Item {
                                     width: contentCol.width; height: hdrMedia.height
-                                    CustomizationSettings.SectionHeader { id: hdrMedia; host: root; text: "Media" }
+                                    CustomizationSettings.SectionHeader { id: hdrMedia; host: root; text: "Медиа" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("media") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1603,16 +1603,16 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("media")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.SliderRow { host: root; key: "mediaScale"; label: "Scale"; enabled: root.mediaOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "mediaTimeout"; label: "Hide after"; enabled: root.mediaOsd }
-                                    CustomizationSettings.ToggleRow { host: root; key: "musicOnly"; label: "Music only" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "trackChangeOsd"; label: "On track change" }
+                                    CustomizationSettings.SliderRow { host: root; key: "mediaScale"; label: "Масштаб"; enabled: root.mediaOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "mediaTimeout"; label: "Скрыть через"; enabled: root.mediaOsd }
+                                    CustomizationSettings.ToggleRow { host: root; key: "musicOnly"; label: "Только музыка" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "trackChangeOsd"; label: "При смене трека" }
                                 }
 
                                 // ---------------- MEDIA CONTENT ----------------
                                 Item {
                                     width: contentCol.width; height: hdrContent.height
-                                    CustomizationSettings.SectionHeader { id: hdrContent; host: root; text: "Media content" }
+                                    CustomizationSettings.SectionHeader { id: hdrContent; host: root; text: "Содержимое медиа" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("content") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1627,21 +1627,21 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("content")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.ToggleRow { host: root; key: "showArt"; label: "Album art" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showTitle"; label: "Title" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showArtist"; label: "Artist" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showControls"; label: "Controls" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "controlsBorder"; label: "Controls border"; enabled: root.showControls }
-                                    CustomizationSettings.SliderRow { host: root; key: "controlsSize"; label: "Controls size"; enabled: root.showControls }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showBar"; label: "Visualizer & bar" }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showVisualizer"; label: "Visualizer"; enabled: root.showBar }
-                                    CustomizationSettings.SliderRow { host: root; key: "mediaTextSize"; label: "Text size"; enabled: root.showTitle || root.showArtist }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showArt"; label: "Обложка" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showTitle"; label: "Заголовок" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showArtist"; label: "Исполнитель" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showControls"; label: "Управление" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "controlsBorder"; label: "Обводка кнопок"; enabled: root.showControls }
+                                    CustomizationSettings.SliderRow { host: root; key: "controlsSize"; label: "Размер кнопок"; enabled: root.showControls }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showBar"; label: "Визуализатор и полоса" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showVisualizer"; label: "Визуализатор"; enabled: root.showBar }
+                                    CustomizationSettings.SliderRow { host: root; key: "mediaTextSize"; label: "Размер текста"; enabled: root.showTitle || root.showArtist }
                                 }
 
                                 // ---------------- MEDIA LAYOUT ----------------
                                 Item {
                                     width: contentCol.width; height: hdrLayout.height
-                                    CustomizationSettings.SectionHeader { id: hdrLayout; host: root; text: "Media layout" }
+                                    CustomizationSettings.SectionHeader { id: hdrLayout; host: root; text: "Раскладка медиа" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("layout") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1656,23 +1656,23 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("layout")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.ToggleRow { host: root; key: "portrait"; label: "Portrait" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "portrait"; label: "Вертикально" }
                                     CustomizationSettings.ToggleRow {
                                         host: root
                                         key: "artistBelow"
-                                        label: "Artist below"
+                                        label: "Исполнитель снизу"
                                         checked: root.artistBelow || root.portrait
                                         enabled: !root.portrait && root.showTitle && root.showArtist
                                     }
-                                    CustomizationSettings.ToggleRow { host: root; key: "showBorder"; label: "Border" }
-                                    CustomizationSettings.SliderRow { host: root; key: root.portrait ? "portraitWidth" : "mediaWidth"; label: "Width" }
-                                    CustomizationSettings.SliderRow { host: root; key: "artSize"; label: "Art size"; enabled: root.showArt && !root.portrait }
-                                    CustomizationSettings.SliderRow { host: root; key: "cardRadius"; label: "Corner radius" }
+                                    CustomizationSettings.ToggleRow { host: root; key: "showBorder"; label: "Обводка" }
+                                    CustomizationSettings.SliderRow { host: root; key: root.portrait ? "portraitWidth" : "mediaWidth"; label: "Ширина" }
+                                    CustomizationSettings.SliderRow { host: root; key: "artSize"; label: "Размер обложки"; enabled: root.showArt && !root.portrait }
+                                    CustomizationSettings.SliderRow { host: root; key: "cardRadius"; label: "Скругление углов" }
                                 }
                                 // ---------------- COLORS (folded by default) ----------------
                                 Item {
                                     width: contentCol.width; height: hdrColors.height
-                                    CustomizationSettings.SectionHeader { id: hdrColors; host: root; text: "Colors" }
+                                    CustomizationSettings.SectionHeader { id: hdrColors; host: root; text: "Цвета" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("colors") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1687,22 +1687,22 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("colors")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "mediaBgColor"; label: "Media background" }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "mediaBorderColor"; label: "Media border"; enabled: root.showBorder }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "titleColor"; label: "Title"; enabled: root.showTitle }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "artistColor"; label: "Artist"; enabled: root.showArtist }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "controlsColor"; label: "Controls"; enabled: root.showControls }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "barColor"; label: "Visualizer & bar"; enabled: root.showBar }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBgColor"; label: "Flyout background" }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBorderColor"; label: "Flyout border"; enabled: root.flyoutBorder }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutIconColor"; label: "Flyout icon"; enabled: root.flyoutIcon }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBarColor"; label: "Flyout bar" }
-                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutTextColor"; label: "Flyout text"; enabled: root.flyoutPercent }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "mediaBgColor"; label: "Фон медиа" }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "mediaBorderColor"; label: "Обводка медиа"; enabled: root.showBorder }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "titleColor"; label: "Заголовок"; enabled: root.showTitle }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "artistColor"; label: "Исполнитель"; enabled: root.showArtist }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "controlsColor"; label: "Управление"; enabled: root.showControls }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "barColor"; label: "Визуализатор и полоса"; enabled: root.showBar }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBgColor"; label: "Фон выпадающего" }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBorderColor"; label: "Обводка выпадающего"; enabled: root.flyoutBorder }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutIconColor"; label: "Значок выпадающего"; enabled: root.flyoutIcon }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutBarColor"; label: "Полоса выпадающего" }
+                                    CustomizationSettings.ToggleRow { host: root; colorKey: "flyoutTextColor"; label: "Текст выпадающего"; enabled: root.flyoutPercent }
                                 }
                                 // ---------------- MEDIA OPACITY (folded by default) ----------------
                                 Item {
                                     width: contentCol.width; height: hdrOpacity.height
-                                    CustomizationSettings.SectionHeader { id: hdrOpacity; host: root; text: "Media opacity" }
+                                    CustomizationSettings.SectionHeader { id: hdrOpacity; host: root; text: "Прозрачность медиа" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("opacity") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1717,18 +1717,18 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("opacity")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.SliderRow { host: root; key: "bgOpacity"; label: "Background"; enabled: root.mediaOsd }
-                                    CustomizationSettings.SliderRow { host: root; key: "artOpacity"; label: "Album art"; enabled: root.showArt }
-                                    CustomizationSettings.SliderRow { host: root; key: "barOpacity"; label: "Bars played"; enabled: root.showBar }
-                                    CustomizationSettings.SliderRow { host: root; key: "barDimOpacity"; label: "Bars remaining"; enabled: root.showBar }
-                                    CustomizationSettings.SliderRow { host: root; key: "controlsOpacity"; label: "Controls"; enabled: root.showControls }
-                                    CustomizationSettings.SliderRow { host: root; key: "borderOpacity"; label: "Borders" }
+                                    CustomizationSettings.SliderRow { host: root; key: "bgOpacity"; label: "Фон"; enabled: root.mediaOsd }
+                                    CustomizationSettings.SliderRow { host: root; key: "artOpacity"; label: "Обложка"; enabled: root.showArt }
+                                    CustomizationSettings.SliderRow { host: root; key: "barOpacity"; label: "Сыгранная часть"; enabled: root.showBar }
+                                    CustomizationSettings.SliderRow { host: root; key: "barDimOpacity"; label: "Оставшаяся часть"; enabled: root.showBar }
+                                    CustomizationSettings.SliderRow { host: root; key: "controlsOpacity"; label: "Управление"; enabled: root.showControls }
+                                    CustomizationSettings.SliderRow { host: root; key: "borderOpacity"; label: "Обводки" }
                                 }
 
                                 // ---------------- MEDIA VISUALIZER (folded by default) ----------------
                                 Item {
                                     width: contentCol.width; height: hdrViz.height
-                                    CustomizationSettings.SectionHeader { id: hdrViz; host: root; text: "Media visualizer" }
+                                    CustomizationSettings.SectionHeader { id: hdrViz; host: root; text: "Визуализатор медиа" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("viz") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1743,17 +1743,17 @@ Scope {
                                 Grid {
                                     visible: !root.isCollapsed("viz")
                                     width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                    CustomizationSettings.SliderRow { host: root; key: "barCount"; label: "Bars"; enabled: root.showBar && root.showVisualizer }
-                                    CustomizationSettings.SliderRow { host: root; key: "barSpacing"; label: "Spacing"; enabled: root.showBar && root.showVisualizer }
-                                    CustomizationSettings.SliderRow { host: root; key: "barHeight"; label: "Height"; enabled: root.showBar }
-                                    CustomizationSettings.SliderRow { host: root; key: "barRadius"; label: "Round"; enabled: root.showBar }
-                                    CustomizationSettings.SliderRow { host: root; key: "barFps"; label: "Frame rate"; enabled: root.showBar && root.showVisualizer }
-                                    CustomizationSettings.SliderRow { host: root; key: "barSensitivity"; label: "Sensitivity"; enabled: root.showBar && root.showVisualizer }
+                                    CustomizationSettings.SliderRow { host: root; key: "barCount"; label: "Столбики"; enabled: root.showBar && root.showVisualizer }
+                                    CustomizationSettings.SliderRow { host: root; key: "barSpacing"; label: "Отступ"; enabled: root.showBar && root.showVisualizer }
+                                    CustomizationSettings.SliderRow { host: root; key: "barHeight"; label: "Высота"; enabled: root.showBar }
+                                    CustomizationSettings.SliderRow { host: root; key: "barRadius"; label: "Скругление"; enabled: root.showBar }
+                                    CustomizationSettings.SliderRow { host: root; key: "barFps"; label: "Частота кадров"; enabled: root.showBar && root.showVisualizer }
+                                    CustomizationSettings.SliderRow { host: root; key: "barSensitivity"; label: "Чувствительность"; enabled: root.showBar && root.showVisualizer }
                                 }
                                 // ---------------- POSITION ----------------
                                 Item {
                                     width: contentCol.width; height: hdrPos.height
-                                    CustomizationSettings.SectionHeader { id: hdrPos; host: root; text: "Position" }
+                                    CustomizationSettings.SectionHeader { id: hdrPos; host: root; text: "Положение" }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("pos") }
                                     Text {
                                         anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1769,9 +1769,9 @@ Scope {
                                     visible: !root.isCollapsed("pos")
                                     width: parent.width
                                     spacing: 8 * settingsWin.u
-                                    CustomizationSettings.ActionButton { host: root; label: "Reset media position"; enabled: root.mediaMoved; onClicked: root.resetPos("media") }
-                                    CustomizationSettings.ActionButton { host: root; label: "Reset volume position"; enabled: root.volMoved; onClicked: root.resetPos("vol") }
-                                    CustomizationSettings.ActionButton { host: root; label: "Reset brightness position"; enabled: root.brightMoved; onClicked: root.resetPos("bright") }
+                                    CustomizationSettings.ActionButton { host: root; label: "Сбросить положение медиа"; enabled: root.mediaMoved; onClicked: root.resetPos("media") }
+                                    CustomizationSettings.ActionButton { host: root; label: "Сбросить положение громкости"; enabled: root.volMoved; onClicked: root.resetPos("vol") }
+                                    CustomizationSettings.ActionButton { host: root; label: "Сбросить положение яркости"; enabled: root.brightMoved; onClicked: root.resetPos("bright") }
                                 }
                             }
                         }
@@ -1846,7 +1846,7 @@ Scope {
                                 host: root
                                 x: 20 * settingsWin.u
                                 anchors.verticalCenter: parent.verticalCenter
-                                label: "Reset all"
+                                label: "Сбросить всё"
                                 enabled: root.modified
                                 onClicked: root.resetAll()
                             }
@@ -1856,7 +1856,7 @@ Scope {
                                 anchors.right: parent.right
                                 anchors.rightMargin: 20 * settingsWin.u
                                 anchors.verticalCenter: parent.verticalCenter
-                                label: "Done"
+                                label: "Готово"
                                 primary: true
                                 onClicked: root.closeSettings()
                             }

@@ -43,7 +43,7 @@ Item {
 
     function formatCount(n) {
         var v = Math.round(n) || 0
-        return v + (v === 1 ? " ITEM" : " ITEMS")
+        return v + (v === 1 ? " ШТ." : " ШТ.")
     }
 
     function parseSize(v) {
@@ -128,17 +128,17 @@ Item {
 
         if (code !== 0) {
             if (code === 126 || code === 127)
-                setResult(key, "fail", "CANCELLED OR NOT AUTHORIZED")
+                setResult(key, "fail", "ОТМЕНЕНО ИЛИ НЕТ ПРАВ")
             else
-                setResult(key, "fail", "FAILED (EXIT " + code + ")")
+                setResult(key, "fail", "ОШИБКА (КОД " + code + ")")
         } else if (before <= 0) {
-            setResult(key, "none", "ALREADY CLEAN - NOTHING TO REMOVE")
+            setResult(key, "none", "УЖЕ ЧИСТО — НЕЧЕГО УДАЛЯТЬ")
         } else if (before - after > 0) {
             setResult(key, "ok", key === "cliphist"
-                ? "REMOVED " + formatCount(before - after)
-                : "FREED " + formatBytes(before - after))
+                ? "УДАЛЕНО " + formatCount(before - after)
+                : "ОСВОБОЖДЕНО " + formatBytes(before - after))
         } else {
-            setResult(key, "none", "NO CHANGE")
+            setResult(key, "none", "БЕЗ ИЗМЕНЕНИЙ")
         }
         runningKey = ""
     }
@@ -236,11 +236,11 @@ Item {
             Row {
                 width: parent.width; spacing: 10
                 ToolButton {
-                    width: (parent.width - 8) / 2; label: "CANCEL"
+                    width: (parent.width - 8) / 2; label: "ОТМЕНА"
                     onClicked: confirmPopup.visible = false
                 }
                 ToolButton {
-                    width: (parent.width - 8) / 2; label: "CONFIRM"; accent: true
+                    width: (parent.width - 8) / 2; label: "ПОДТВЕРДИТЬ"; accent: true
                     onClicked: { confirmPopup.visible = false; page.runCommand(page.pendingAction, page.pendingKey) }
                 }
             }
@@ -266,7 +266,7 @@ Item {
         spacing: 14
 
         Text {
-            text: "STORAGE"; color: Theme.text
+            text: "ХРАНИЛИЩЕ"; color: Theme.text
             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
         }
 
@@ -298,7 +298,7 @@ Item {
                     width: parent.width; spacing: 10
 
                     Text {
-                        text: "DRIVES"; color: Theme.text
+                        text: "ДИСКИ"; color: Theme.text
                         font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeSection; font.bold: true; font.letterSpacing: 2
                     }
 
@@ -342,16 +342,16 @@ Item {
                                 Row {
                                     width: parent.width; height: 13; spacing: 14
                                     Text {
-                                        text: page.sdaUsageData ? page.formatBytes(page.sdaUsageData.used) + " USED" : "-- USED"
+                                        text: page.sdaUsageData ? page.formatBytes(page.sdaUsageData.used) + " ЗАНЯТО" : "-- USED"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                     Text {
                                         text: page.sdaUsageData && modelData.size > page.sdaUsageData.used
-                                            ? page.formatBytes(modelData.size - page.sdaUsageData.used) + " FREE" : "-- FREE"
+                                            ? page.formatBytes(modelData.size - page.sdaUsageData.used) + " СВОБОДНО" : "-- FREE"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                     Text {
-                                        text: page.formatBytes(modelData.size) + " TOTAL"
+                                        text: page.formatBytes(modelData.size) + " ВСЕГО"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                 }
@@ -360,7 +360,7 @@ Item {
                     }
 
                     Text {
-                        text: "FILESYSTEM"; color: Theme.text; topPadding: 4
+                        text: "ФАЙЛОВАЯ СИСТЕМА"; color: Theme.text; topPadding: 4
                         font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeSection; font.bold: true; font.letterSpacing: 2
                     }
 
@@ -400,15 +400,15 @@ Item {
                                 Row {
                                     width: parent.width; height: 13; spacing: 14
                                     Text {
-                                        text: page.formatBytes(modelData.used) + " USED"
+                                        text: page.formatBytes(modelData.used) + " ЗАНЯТО"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                     Text {
-                                        text: page.formatBytes(modelData.available) + " FREE"
+                                        text: page.formatBytes(modelData.available) + " СВОБОДНО"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                     Text {
-                                        text: page.formatBytes(modelData.total) + " TOTAL"
+                                        text: page.formatBytes(modelData.total) + " ВСЕГО"
                                         color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
                                 }
@@ -417,7 +417,7 @@ Item {
                     }
 
                     Text {
-                        text: "CLEANUP"; color: Theme.text; topPadding: 4
+                        text: "ОЧИСТКА"; color: Theme.text; topPadding: 4
                         font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeSection; font.bold: true; font.letterSpacing: 2
                     }
 
@@ -432,48 +432,48 @@ Item {
                         Repeater {
                             model: [
                                 {
-                                    key: "trash", label: "TRASH", action: "EMPTY", title: "EMPTY TRASH?",
-                                    message: "This permanently deletes everything in ~/.local/share/Trash.\n\nCommand: rm -rf -- \"$HOME/.local/share/Trash/files/\"* \"$HOME/.local/share/Trash/info/\"*",
+                                    key: "trash", label: "КОРЗИНА", action: "ОЧИСТИТЬ", title: "ОЧИСТИТЬ КОРЗИНУ?",
+                                    message: "Безвозвратно удаляет всё в ~/.local/share/Trash.\n\nКоманда: rm -rf -- \"$HOME/.local/share/Trash/files/\"* \"$HOME/.local/share/Trash/info/\"*",
                                     command: "rm -rf -- \"$HOME/.local/share/Trash/files/\"* \"$HOME/.local/share/Trash/info/\"*"
                                 },
                                 {
-                                    key: "cliphist", label: "CLIPHIST", action: "WIPE", title: "WIPE CLIPBOARD HISTORY?",
-                                    message: "This keeps the 20 most recent clipboard entries and permanently deletes the rest.\n\nCommand: cliphist list | tail -n +21 | cliphist delete",
+                                    key: "cliphist", label: "CLIPHIST", action: "ОЧИСТИТЬ", title: "ОЧИСТИТЬ ИСТОРИЮ БУФЕРА?",
+                                    message: "Оставляет 20 последних записей буфера, остальные удаляет безвозвратно.\n\nКоманда: cliphist list | tail -n +21 | cliphist delete",
                                     command: "cliphist list | tail -n +21 | cliphist delete"
                                 },
                                 {
-                                    key: "thumbs", label: "WALLPAPER PICKER", action: "CLEAR", title: "CLEAR THUMBNAIL CACHE?",
-                                    message: "This permanently deletes everything in ~/.cache/quickshell/thumbs.\n\nCommand: rm -rf -- \"$HOME/.cache/quickshell/thumbs/\"*",
+                                    key: "thumbs", label: "ВЫБОР ОБОЕВ", action: "ОЧИСТИТЬ", title: "ОЧИСТИТЬ КЭШ МИНИАТЮР?",
+                                    message: "Безвозвратно удаляет всё в ~/.cache/quickshell/thumbs.\n\nКоманда: rm -rf -- \"$HOME/.cache/quickshell/thumbs/\"*",
                                     command: "rm -rf -- \"$HOME/.cache/quickshell/thumbs/\"*"
                                 },
                                 {
-                                    key: "yay", label: "YAY CACHE", action: "CLEAN", title: "CLEAR YAY CACHE?",
-                                    message: "This permanently deletes cached AUR build files and downloaded sources.\n\nCommand: rm -rf -- \"$HOME/.cache/yay/\"*",
+                                    key: "yay", label: "КЭШ YAY", action: "ОЧИСТИТЬ", title: "ОЧИСТИТЬ КЭШ YAY?",
+                                    message: "Безвозвратно удаляет кэш сборки AUR и скачанные исходники.\n\nКоманда: rm -rf -- \"$HOME/.cache/yay/\"*",
                                     command: "rm -rf -- \"$HOME/.cache/yay/\"*"
                                 },
                                 {
-                                    key: "pacman", label: "PACMAN CACHE", action: "KEEP 3", title: "CLEAN PACMAN CACHE?",
-                                    message: "This removes old cached package versions while keeping the 3 most recent versions of each package.\n\nCommand: pkexec paccache -r",
+                                    key: "pacman", label: "КЭШ PACMAN", action: "ОСТАВИТЬ 3", title: "ОЧИСТИТЬ КЭШ PACMAN?",
+                                    message: "Удаляет старые версии пакетов из кэша, оставляя 3 последние версии каждого.\n\nКоманда: pkexec paccache -r",
                                     command: "pkexec paccache -r"
                                 },
                                 {
-                                    key: "pacman1", label: "PACMAN CACHE", action: "KEEP 1", title: "KEEP ONLY 1 VERSION?",
-                                    message: "This removes all cached versions of installed packages except the most recent one. You will not be able to downgrade a package from the cache.\n\nCommand: pkexec paccache -rk1",
+                                    key: "pacman1", label: "КЭШ PACMAN", action: "ОСТАВИТЬ 1", title: "ОСТАВИТЬ ТОЛЬКО 1 ВЕРСИЮ?",
+                                    message: "Удаляет из кэша все версии установленных пакетов, кроме последней. Откатить пакет из кэша будет нельзя.\n\nКоманда: pkexec paccache -rk1",
                                     command: "pkexec paccache -rk1"
                                 },
                                 {
-                                    key: "pacmanrm", label: "PACMAN UNINSTALLED", action: "REMOVE", title: "REMOVE UNINSTALLED PACKAGES?",
-                                    message: "This removes every cached version of packages that are no longer installed.\n\nCommand: pkexec paccache -ruk0",
+                                    key: "pacmanrm", label: "PACMAN: УДАЛЁННЫЕ", action: "УДАЛИТЬ", title: "УДАЛИТЬ КЭШ УДАЛЁННЫХ ПАКЕТОВ?",
+                                    message: "Удаляет из кэша все версии пакетов, которые больше не установлены.\n\nКоманда: pkexec paccache -ruk0",
                                     command: "pkexec paccache -ruk0"
                                 },
                                 {
-                                    key: "journal", label: "JOURNAL", action: "7 DAYS", title: "VACUUM JOURNAL?",
-                                    message: "This permanently deletes system journal logs older than 7 days.\n\nCommand: pkexec journalctl --vacuum-time=7d",
+                                    key: "journal", label: "ЖУРНАЛ", action: "7 ДНЕЙ", title: "ОЧИСТИТЬ ЖУРНАЛ?",
+                                    message: "Безвозвратно удаляет системные журналы старше 7 дней.\n\nКоманда: pkexec journalctl --vacuum-time=7d",
                                     command: "pkexec journalctl --vacuum-time=7d"
                                 },
                                 {
-                                    key: "flatpak", label: "FLATPAK UNUSED", action: "CLEAN", title: "REMOVE UNUSED FLATPAKS?",
-                                    message: "This removes unused Flatpak runtimes and packages.\n\nCommand: flatpak uninstall --unused -y",
+                                    key: "flatpak", label: "FLATPAK: НЕИСПОЛЬЗУЕМЫЕ", action: "ОЧИСТИТЬ", title: "УДАЛИТЬ НЕИСПОЛЬЗУЕМЫЕ FLATPAK?",
+                                    message: "Удаляет неиспользуемые среды и пакеты Flatpak.\n\nКоманда: flatpak uninstall --unused -y",
                                     command: "flatpak uninstall --unused -y"
                                 }
                             ]
@@ -487,7 +487,7 @@ Item {
                                 label: modelData.label
                                 value: modelData.key === "cliphist" ? page.formatCount(page.cleanupInfo.cliphist) : page.formatBytes(page.cleanupInfo[modelData.key])
                                 actionText: modelData.action
-                                resultText: busy ? (commandProcess.running ? "WORKING..." : "MEASURING...") : (res ? res.text : "")
+                                resultText: busy ? (commandProcess.running ? "ВЫПОЛНЯЕТСЯ..." : "ПОДСЧЁТ...") : (res ? res.text : "")
                                 resultKind: busy ? "busy" : (res ? res.kind : "")
                                 onClicked: page.confirmAction(
                                     modelData.title,

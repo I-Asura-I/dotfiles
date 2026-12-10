@@ -76,7 +76,7 @@ PanelWindow {
                 if (c) f.ed.setRgb(c.r, c.g, c.b); else f.refresh();
             }
         }
-        Btn { id: copyBtn; text: "Copy"; height: 22; radius: 11
+        Btn { id: copyBtn; text: "Копировать"; height: 22; radius: 11
               anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
               onClicked: f.ed.copyAs(f.kind) }
     }
@@ -194,17 +194,17 @@ PanelWindow {
             // ── Pick again (centered above history) ──
             Item {
                 width: parent.width; height: 24
-                Btn { anchors.horizontalCenter: parent.horizontalCenter; text: "Pick again"; onClicked: ctl.again() }
+                Btn { anchors.horizontalCenter: parent.horizontalCenter; text: "Выбрать снова"; onClicked: ctl.again() }
             }
 
             // ── History ──
             Item {
                 width: parent.width; height: 22
                 Text { anchors.verticalCenter: parent.verticalCenter
-                       text: "HISTORY  " + ctl.history.length + "/" + ctl.historyLimit
+                       text: "ИСТОРИЯ  " + ctl.history.length + "/" + ctl.historyLimit
                        color: Theme.textFaint; font.family: Theme.fontFamily
                        font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
-                Btn { anchors.right: parent.right; height: 22; radius: 11; text: "Clear"; onClicked: ctl.clearHistory() }
+                Btn { anchors.right: parent.right; height: 22; radius: 11; text: "Очистить"; onClicked: ctl.clearHistory() }
             }
 
             Grid {
@@ -229,7 +229,7 @@ PanelWindow {
             }
             Text {
                 visible: ctl.history.length === 0
-                text: "Sampled colors appear here."; color: Theme.textFaint; font.family: Theme.fontFamily; font.pixelSize: 10
+                text: "Здесь появятся выбранные цвета."; color: Theme.textFaint; font.family: Theme.fontFamily; font.pixelSize: 10
             }
 
             // ── Hairline divider with centered toggle ──

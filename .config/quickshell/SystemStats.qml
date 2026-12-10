@@ -30,7 +30,7 @@ Singleton {
     // ── CPU ───────────────────────────────────────────────────
     property real cpuUsage: 0                  // 0..100
     property var cpuHistory: []
-    property string cpuName: "Loading..."      // needs "info"
+    property string cpuName: "Загрузка..."      // needs "info"
     property int cpuTempSensors: -1            // from `sensors`
     property int cpuTempProbe: -1              // from sysfs (works without lm_sensors)
     readonly property int cpuTemp: cpuTempSensors >= 0 ? cpuTempSensors : cpuTempProbe   // -1 = unavailable
@@ -42,13 +42,13 @@ Singleton {
     readonly property real memUsedG: memUsedKb / 1048576
     readonly property real memTotalG: memTotalKb / 1048576
     property var memHistory: []
-    property string ramSpeed: "Loading..."     // needs "info" (+ sudoers rule for dmidecode)
+    property string ramSpeed: "Загрузка..."     // needs "info" (+ sudoers rule for dmidecode)
 
     // ── GPU ───────────────────────────────────────────────────
     property int gpuUsage: 0                   // smoothed, 0..100
     property bool gpuHasUsage: false
     property var gpuHistory: []
-    property string gpuName: "Loading..."      // needs "info"
+    property string gpuName: "Загрузка..."      // needs "info"
     property int gpuTempProbe: -1              // nvidia-smi / sysfs hwmon
     property int gpuTempSensors: -1            // fallback from `sensors`
     // GPUs without a sensor of their own (e.g. Intel iGPUs) stay at -1.
@@ -341,7 +341,7 @@ echo "$u $t $c"
         id: cpuInfoFile
         onLoaded: {
             const m = text().match(/^model name\s*:\s*(.+)$/m);
-            root.cpuName = m ? m[1].trim() : "Unknown";
+            root.cpuName = m ? m[1].trim() : "Неизвестно";
         }
     }
 
@@ -353,7 +353,7 @@ echo "$u $t $c"
             "g=$(echo \"$l\" | grep -Ei 'NVIDIA|AMD|ATI|Arc' | head -n1); " +
             "[ -n \"$g\" ] || g=$(echo \"$l\" | head -n1); " +
             "echo \"$g\" | sed -E 's/.*: //; s/ \\(rev.*\\)//'"]
-        stdout: StdioCollector { onStreamFinished: root.gpuName = text.trim() || "Unknown" }
+        stdout: StdioCollector { onStreamFinished: root.gpuName = text.trim() || "Неизвестно" }
     }
 
     Process {
@@ -364,7 +364,7 @@ echo "$u $t $c"
             onStreamFinished: {
                 const m = text.match(/^\s*Configured Memory Speed:\s*(\d+)\s*(\S+)/m)
                        || text.match(/^\s*Speed:\s*(\d+)\s*(\S+)/m);
-                root.ramSpeed = m ? m[1] + " " + m[2] : "Unknown";
+                root.ramSpeed = m ? m[1] + " " + m[2] : "Неизвестно";
             }
         }
     }

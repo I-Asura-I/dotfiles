@@ -59,14 +59,14 @@ Item {
     readonly property string paletteFile: Quickshell.env("HOME") + "/.cache/43pr/palette.json"
     // What a profile can save: [key, button label, state files]. All on by default.
     readonly property var profileGroups: [
-        ["wallpaper", "WALLPAPER", []],                               // no state file: handled separately
-        ["theme",   "THEME / COLORS", []],
-        ["bar",     "BAR",       ["bar-state.json"]],
-        ["look",    "LOOK",      ["look.lua", "performance.json"]],   // performance.json feeds look.lua
+        ["wallpaper", "ОБОИ", []],                               // no state file: handled separately
+        ["theme",   "ТЕМА / ЦВЕТА", []],
+        ["bar",     "БАР",       ["bar-state.json"]],
+        ["look",    "ВИД",      ["look.lua", "performance.json"]],   // performance.json feeds look.lua
         ["hub",     "HUB",       ["hub.json"]],                       // bg opacity, radius, tilt, scale, border, bg image
-        ["media",   "MEDIA OSD", ["mediaosd-state.json"]],
-        ["power",   "POWER MENU", ["powermenu-state.json"]],
-        ["side",    "SIDE PANEL", ["sidepanel-state.json"]]
+        ["media",   "МЕДИА-OSD", ["mediaosd-state.json"]],
+        ["power",   "МЕНЮ ПИТАНИЯ", ["powermenu-state.json"]],
+        ["side",    "БОКОВАЯ ПАНЕЛЬ", ["sidepanel-state.json"]]
     ]
     property var saveOff: ({})              // key -> true when that group is switched off
     function groupOn(key) { return page.saveOff[key] !== true }
@@ -208,12 +208,12 @@ Item {
     }
 
     function groupOf(key) {
-        if (key.indexOf("term") === 0) return "TERMINAL"
-        if (key.indexOf("gtk_") === 0) return "GTK APPS"
+        if (key.indexOf("term") === 0) return "ТЕРМИНАЛ"
+        if (key.indexOf("gtk_") === 0) return "GTK-ПРИЛОЖЕНИЯ"
         if (key.indexOf("qs_") === 0) return "QUICKSHELL"
         if (key === "cursor" || key === "cursor_text" || key === "url"
-                || key.indexOf("selection_") === 0) return "CURSOR / SELECTION"
-        return "INTERFACE"
+                || key.indexOf("selection_") === 0) return "КУРСОР / ВЫДЕЛЕНИЕ"
+        return "ИНТЕРФЕЙС"
     }
 
     function isHex(s) {
@@ -221,7 +221,7 @@ Item {
     }
 
 // Order of the groups in the edit view. Groups not listed go at the end.
-readonly property var groupOrder: ["QUICKSHELL", "INTERFACE", "GTK APPS", "CURSOR / SELECTION", "TERMINAL"]
+readonly property var groupOrder: ["QUICKSHELL", "ИНТЕРФЕЙС", "GTK-ПРИЛОЖЕНИЯ", "КУРСОР / ВЫДЕЛЕНИЕ", "ТЕРМИНАЛ"]
 
 function parseTheme(text) {
     colorModel.clear()
@@ -354,7 +354,7 @@ function parseTheme(text) {
                 page.scanThemes()
                 page.searchFocusReleased()
             } else {
-                page.loadError = "Delete failed (exit code " + exitCode + ")."
+                page.loadError = "Не удалось удалить (код выхода " + exitCode + ")."
             }
         }
     }
@@ -482,14 +482,14 @@ function parseTheme(text) {
             page.editText = themeFile.text()
             page.parseTheme(page.editText)
             if (colorModel.count === 0)
-                page.loadError = "No [colors] entries found in this theme file."
+                page.loadError = "В файле темы нет записей [colors]."
         }
-        onLoadFailed: page.loadError = "Could not read " + page.themePath(page.editId)
+        onLoadFailed: page.loadError = "Не удалось прочитать " + page.themePath(page.editId)
     }
 
     // ── Custom themes: duplicate the active theme under a new name ────
     function themeLabel(id) {
-        return id === "default" ? "MONOCHROME" : id.replace(/[-_]+/g, " ").toUpperCase()
+        return id === "default" ? "МОНОХРОМ" : id.replace(/[-_]+/g, " ").toUpperCase()
     }
 
     function openNaming() {
@@ -511,11 +511,11 @@ function parseTheme(text) {
                         .replace(/[^a-z0-9_-]+/g, "-")
                         .replace(/^-+|-+$/g, "")
         if (id === "") {
-            page.createMsg = "Enter a name (letters, numbers, - and _)."
+            page.createMsg = "Введи название (буквы, цифры, - и _)."
             return
         }
         if (id === "default" || page.palettes[id] !== undefined) {
-            page.createMsg = "\"" + id + "\" is a built-in theme name. Pick another."
+            page.createMsg = "\"" + id + "\" — встроенная тема. Выбери другое название."
             return
         }
         copier.newId = id
@@ -548,13 +548,13 @@ function parseTheme(text) {
                 page.scanThemes()
                 page.searchFocusReleased()
             } else if (exitCode === 2) {
-                page.createMsg = "A theme named \"" + newId + "\" already exists."
+                page.createMsg = "Тема «" + newId + "» уже существует."
             } else if (exitCode === 3) {
                 page.createMsg = page.usingGenerated
-                    ? "No generated palette found at " + page.paletteFile + "."
-                    : "No toml file found for \"" + page.activeId + "\" to copy."
+                    ? "Сгенерированная палитра не найдена в " + page.paletteFile + "."
+                    : "Не найден toml-файл для \"" + page.activeId + "\" to copy."
             } else {
-                page.createMsg = "Copy failed (exit code " + exitCode + ")."
+                page.createMsg = "Не удалось скопировать (код выхода " + exitCode + ")."
             }
         }
     }
@@ -606,7 +606,7 @@ function parseTheme(text) {
     property var themeOrder: []         // saved order (list of commands)
     readonly property string themeOrderPath: Quickshell.env("HOME") + "/.config/43pr/theme-order.json"
     readonly property var builtinThemes: [
-        ["MONOCHROME", "default"], ["SLATE", "preset slate"], ["GRAPHITE", "preset graphite"],
+        ["МОНОХРОМ", "default"], ["SLATE", "preset slate"], ["GRAPHITE", "preset graphite"],
         ["NORD", "preset nord"], ["ARCTIC", "preset arctic"], ["METAL", "preset metal"],
         ["CATPPUCCIN MOCHA", "preset catppuccin-mocha"], ["TOKYO NIGHT", "preset tokyo-night"],
         ["KANAGAWA", "preset kanagawa"], ["ONE DARK", "preset one-dark"], ["DRACULA", "preset dracula"],
@@ -690,13 +690,13 @@ function parseTheme(text) {
                         .replace(/[^a-z0-9_-]+/g, "-")
                         .replace(/^-+|-+$/g, "")
         if (id === "") {
-            page.profileMsg = "Enter a name (letters, numbers, - and _)."
+            page.profileMsg = "Введи название (буквы, цифры, - и _)."
             return
         }
         var wpOn = page.groupOn("wallpaper")
         var themeOn = page.groupOn("theme")
         if (wpOn && page.currentWallpaper === "") {
-            page.profileMsg = "No wallpaper recorded yet. Pick one with the wallpaper picker first."
+            page.profileMsg = "Обои ещё не выбраны. Сначала выбери их в выборе обоев."
             return
         }
         // Color generation on (and not sitting on a clicked preset): save the generated
@@ -798,9 +798,9 @@ function parseTheme(text) {
                 page.scanProfiles()
                 page.searchFocusReleased()
             } else if (exitCode === 4) {
-                page.profileMsg = "No generated palette found at " + page.paletteFile + "."
+                page.profileMsg = "Сгенерированная палитра не найдена в " + page.paletteFile + "."
             } else {
-                page.profileMsg = "Save failed (exit code " + exitCode + ")."
+                page.profileMsg = "Не удалось сохранить (код выхода " + exitCode + ")."
             }
         }
     }
@@ -850,7 +850,7 @@ function parseTheme(text) {
     component ToggleButton: Rectangle {
         required property string label
         required property bool checked
-        property string valueText: checked ? "ON" : "OFF"
+        property string valueText: checked ? "ВКЛ" : "ВЫКЛ"
         signal toggled()
 
         width: parent.width
@@ -1106,8 +1106,8 @@ function parseTheme(text) {
 
             Text {
                 text: page.editing
-                      ? ("EDIT: " + (page.editId === "default" ? "MONOCHROME" : page.editId.toUpperCase()))
-                      : "THEMES"
+                      ? ("ИЗМЕНИТЬ: " + (page.editId === "default" ? "МОНОХРОМ" : page.editId.toUpperCase()))
+                      : "ТЕМЫ"
                 color: Theme.text
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textSizeTitle
@@ -1135,30 +1135,30 @@ function parseTheme(text) {
 
                     ToggleButton {
                         width: topRow.cellW
-                        label: "COLOR GENERATION"
+                        label: "ГЕНЕРАЦИЯ ЦВЕТОВ"
                         checked: page.colorGen
                         onToggled: page.setColorGen(!page.colorGen)
                     }
 
                     ToggleButton {
                         width: topRow.cellW
-                        label: "MODE"
+                        label: "РЕЖИМ"
                         checked: true
-                        valueText: page.darkMode ? "DARK" : "LIGHT"
+                        valueText: page.darkMode ? "ТЁМНАЯ" : "СВЕТЛАЯ"
                         onToggled: page.toggleMode()
                     }
 
                     // Edit the currently active preset (the default theme has no toml)
                     ActionButton {
                         width: topRow.cellW
-                        label: "CUSTOMIZE: " + page.themeLabel(page.activeId)
+                        label: "НАСТРОИТЬ: " + page.themeLabel(page.activeId)
                         onClicked: page.openEditor(page.activeId)
                     }
 
                     // Duplicate the active theme's toml under a new name
                     ActionButton {
                         width: topRow.cellW
-                        label: page.usingGenerated ? "NEW THEME FROM GENERATED" : "NEW THEME"
+                        label: page.usingGenerated ? "НОВАЯ ТЕМА ИЗ СГЕНЕРИРОВАННОЙ" : "НОВАЯ ТЕМА"
                         primary: page.naming
                         onClicked: page.naming ? page.closeNaming() : page.openNaming()
                     }
@@ -1171,8 +1171,8 @@ function parseTheme(text) {
                     visible: page.naming
 
                     Text {
-                        text: "COPY OF " + (page.usingGenerated ? "GENERATED COLORS"
-                                                                : page.themeLabel(page.activeId)) + " AS:"
+                        text: "КОПИЯ " + (page.usingGenerated ? "СГЕНЕРИРОВАННЫХ ЦВЕТОВ"
+                                                                : page.themeLabel(page.activeId)) + " КАК:"
                         color: Theme.textDim
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.textSizeSmall
@@ -1213,7 +1213,7 @@ function parseTheme(text) {
                                     anchors.fill: parent
                                     verticalAlignment: Text.AlignVCenter
                                     visible: nameInput.text === "" && !nameInput.preeditText
-                                    text: "theme name"
+                                    text: "название темы"
                                     color: Theme.alpha(Theme.textDim, 0.5)
                                     font.family: Theme.fontFamily
                                     font.pixelSize: Theme.textSizeBody
@@ -1223,13 +1223,13 @@ function parseTheme(text) {
 
                         ActionButton {
                             width: topRow.cellW
-                            label: "CREATE"
+                            label: "СОЗДАТЬ"
                             primary: true
                             onClicked: page.createTheme(nameInput.text)
                         }
                         ActionButton {
                             width: topRow.cellW
-                            label: "CANCEL"
+                            label: "ОТМЕНА"
                             onClicked: page.closeNaming()
                         }
                     }
@@ -1247,7 +1247,7 @@ function parseTheme(text) {
 
                 // ───────────────────── PROFILES ─────────────────────
                 Text {
-                    text: "PROFILES"
+                    text: "ПРОФИЛИ"
                     color: Theme.textDim
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.textSizeSmall
@@ -1266,7 +1266,7 @@ function parseTheme(text) {
 
                     ActionButton {
                         width: profGrid.cellW
-                        label: "SAVE CURRENT PROFILE"
+                        label: "СОХРАНИТЬ ТЕКУЩИЙ ПРОФИЛЬ"
                         primary: page.namingProfile
                         onClicked: page.namingProfile ? page.closeProfileNaming() : page.openProfileNaming()
                     }
@@ -1282,8 +1282,8 @@ function parseTheme(text) {
                             required property bool generated
                             width: profGrid.cellW
                             label: profBtn.pid.toUpperCase() + "\n"
-                                   + (profBtn.generated ? "GENERATED COLORS"
-                                      : (profBtn.preset === "" ? "NO THEME" : page.themeLabel(profBtn.preset)))
+                                   + (profBtn.generated ? "СГЕНЕРИРОВАННЫХ ЦВЕТОВ"
+                                      : (profBtn.preset === "" ? "БЕЗ ТЕМЫ" : page.themeLabel(profBtn.preset)))
                             onClicked: page.applyProfile(profBtn.pid, profBtn.wallpaper,
                                                          profBtn.preset, profBtn.generated)
 
@@ -1369,7 +1369,7 @@ function parseTheme(text) {
                                 anchors.fill: parent
                                 verticalAlignment: Text.AlignVCenter
                                 visible: profileNameInput.text === "" && !profileNameInput.preeditText
-                                text: "profile name"
+                                text: "название профиля"
                                 color: Theme.alpha(Theme.textDim, 0.5)
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeBody
@@ -1379,13 +1379,13 @@ function parseTheme(text) {
 
                     ActionButton {
                         width: topRow.cellW
-                        label: "SAVE"
+                        label: "СОХРАНИТЬ"
                         primary: true
                         onClicked: page.saveProfile(profileNameInput.text)
                     }
                     ActionButton {
                         width: topRow.cellW
-                        label: "CANCEL"
+                        label: "ОТМЕНА"
                         onClicked: page.closeProfileNaming()
                     }
                 }
@@ -1401,7 +1401,7 @@ function parseTheme(text) {
                 }
 
                 Text {
-                    text: "THEMES"
+                    text: "ТЕМЫ"
                     color: Theme.textDim
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.textSizeSmall
@@ -1499,26 +1499,26 @@ function parseTheme(text) {
 
                     ActionButton {
                         width: editBtnRow.cellW
-                        label: "CANCEL"
+                        label: "ОТМЕНА"
                         onClicked: page.closeEditor()
                     }
                     ActionButton {
                         width: editBtnRow.cellW
-                        label: "SAVE + APPLY"
+                        label: "СОХРАНИТЬ + ПРИМЕНИТЬ"
                         primary: true
                         enabled: colorModel.count > 0
                         onClicked: page.saveAndApply()
                     }
                     ActionButton {
                         width: editBtnRow.cellW
-                        label: "RELOAD FILE"
+                        label: "ПЕРЕЗАГРУЗИТЬ ФАЙЛ"
                         onClicked: { page.loadError = ""; page.confirmDelete = false; themeFile.reload() }
                     }
                     // Only for user-created themes; click twice to confirm
                     ActionButton {
                         width: editBtnRow.cellW
                         visible: page.editIsCustom
-                        label: page.confirmDelete ? "CONFIRM DELETE?" : "DELETE"
+                        label: page.confirmDelete ? "ТОЧНО УДАЛИТЬ?" : "УДАЛИТЬ"
                         primary: page.confirmDelete
                         onClicked: page.requestDelete()
                     }
@@ -1526,7 +1526,7 @@ function parseTheme(text) {
 
                 ToggleButton {
                     width: parent.width
-                    label: "KEEP ON WALLPAPER CHANGE (override)"
+                    label: "НЕ МЕНЯТЬ ПРИ СМЕНЕ ОБОЕВ (приоритет)"
                     checked: page.editOverride
                     onToggled: page.editOverride = !page.editOverride
                 }

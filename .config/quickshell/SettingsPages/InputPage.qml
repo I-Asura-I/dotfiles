@@ -56,7 +56,7 @@ Item {
     // Cursor trail choices (settings live in Theme / hub.json)
     readonly property var trailModeOptions: ["accent", "accent2", "custom", "rainbow"]
     readonly property var trailModeLabels: ({
-        accent: "ACCENT", accent2: "ACCENT 2", custom: "CUSTOM", rainbow: "RAINBOW"
+        accent: "АКЦЕНТ", accent2: "АКЦЕНТ 2", custom: "СВОЙ", rainbow: "РАДУГА"
     })
 
     // Keybind shown in the keyboard section (must match your Hyprland bind).
@@ -123,12 +123,12 @@ Item {
     readonly property var kbLayouts: parseKbLayouts(settings["kb_layout"], settings["kb_variant"])
 
     readonly property var touchpadToggles: [
-        { key: "touchpad.natural_scroll", label: "NATURAL SCROLL" },
-        { key: "touchpad.tap-to-click", label: "TAP TO CLICK" },
-        { key: "touchpad.tap-and-drag", label: "TAP AND DRAG" },
-        { key: "touchpad.disable_while_typing", label: "DISABLE WHILE TYPING" },
-        { key: "touchpad.clickfinger_behavior", label: "FINGER-COUNT CLICK" },
-        { key: "touchpad.middle_button_emulation", label: "MIDDLE-CLICK EMULATION" }
+        { key: "touchpad.natural_scroll", label: "ЕСТЕСТВЕННАЯ ПРОКРУТКА" },
+        { key: "touchpad.tap-to-click", label: "КЛИК КАСАНИЕМ" },
+        { key: "touchpad.tap-and-drag", label: "КАСАНИЕ И ПЕРЕТАСКИВАНИЕ" },
+        { key: "touchpad.disable_while_typing", label: "ОТКЛЮЧАТЬ ПРИ НАБОРЕ" },
+        { key: "touchpad.clickfinger_behavior", label: "КЛИК ПО ЧИСЛУ ПАЛЬЦЕВ" },
+        { key: "touchpad.middle_button_emulation", label: "ЭМУЛЯЦИЯ СРЕДНЕГО КЛИКА" }
     ]
 
     // ---------- helpers ----------
@@ -738,12 +738,12 @@ Item {
 
     function fallbackLayouts() {
         const base = [
-            ["us", "English (US)"], ["gb", "English (UK)"], ["de", "German"], ["fr", "French"],
-            ["es", "Spanish"], ["latam", "Spanish (Latin American)"], ["it", "Italian"],
-            ["pt", "Portuguese"], ["br", "Portuguese (Brazil)"],
-            ["ru", "Russian"], ["ua", "Ukrainian"], ["pl", "Polish"], ["se", "Swedish"],
-            ["no", "Norwegian"], ["dk", "Danish"], ["fi", "Finnish"], ["jp", "Japanese"],
-            ["kr", "Korean"], ["cn", "Chinese"], ["il", "Hebrew"], ["tr", "Turkish"]
+            ["us", "English (US)"], ["gb", "Английский (UK)"], ["de", "Немецкий"], ["fr", "Французский"],
+            ["es", "Испанский"], ["latam", "Испанский (Латинская Америка)"], ["it", "Итальянский"],
+            ["pt", "Португальский"], ["br", "Португальский (Бразилия)"],
+            ["ru", "Russian"], ["ua", "Украинский"], ["pl", "Польский"], ["se", "Шведский"],
+            ["no", "Норвежский"], ["dk", "Датский"], ["fi", "Финский"], ["jp", "Японский"],
+            ["kr", "Корейский"], ["cn", "Китайский"], ["il", "Иврит"], ["tr", "Турецкий"]
         ]
         return base.map(b => ({ layout: b[0], variant: "", name: b[1], indent: false }))
     }
@@ -1285,7 +1285,7 @@ Item {
             visible: pb.deletable
             anchors.right: parent.right; anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
-            text: pb.confirming ? "DELETE?" : "\u00d7"
+            text: pb.confirming ? "УДАЛИТЬ?" : "\u00d7"
             color: (pb.confirming || delMouse.containsMouse) ? "#ff5555" : Theme.textDim
             font.family: Theme.fontFamily
             font.pixelSize: pb.confirming ? Theme.textSizeBody : Theme.textSizeSection
@@ -1407,7 +1407,7 @@ Item {
 
                 Text {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    text: "INPUT"; color: Theme.text
+                    text: "ВВОД"; color: Theme.text
                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
                 }
 
@@ -1416,7 +1416,7 @@ Item {
                     anchors.rightMargin: 20
                     anchors.verticalCenter: parent.verticalCenter
                     width: 130; height: 22
-                    label: "RESET TO CONFIG"
+                    label: "СБРОС ПО КОНФИГУ"
                     onClicked: page.resetToConfig()
                 }
             }
@@ -1429,31 +1429,31 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "MOUSE"; key: "mouse" }
+                SectionHeader { title: "МЫШЬ"; key: "mouse" }
 
                 Card {
                     Note {
                         visible: page.devicesKnown
                         text: page.pointerNames.length === 0
-                              ? "NO MOUSE DETECTED"
-                              : page.pointerNames.length + (page.pointerNames.length === 1 ? " DEVICE" : " DEVICES")
+                              ? "МЫШЬ НЕ НАЙДЕНА"
+                              : page.pointerNames.length + (page.pointerNames.length === 1 ? " УСТР." : " УСТР.")
                     }
 
                     Cols {
                         OptSlider {
-                            label: "SPEED"
+                            label: "СКОРОСТЬ"
                             optKey: "sensitivity"; snapZero: true
                             from: -1; to: 1; step: 0.01; decimals: 2
                         }
                         OptSlider {
-                            label: "SCROLL SPEED"
+                            label: "СКОРОСТЬ ПРОКРУТКИ"
                             optKey: "scroll_factor"
                             from: 0.1; to: 3; step: 0.01; decimals: 2; unit: "x"
                         }
                     }
 
                     BarChoice {
-                        label: "ACCELERATION"
+                        label: "УСКОРЕНИЕ"
                         options: ["adaptive", "flat"]
                         current: page.settings["accel_profile"] === "flat" ? "flat" : "adaptive"
                         onPicked: v => page.setOption("accel_profile", v)
@@ -1461,12 +1461,12 @@ Item {
 
                     Cols {
                         ToggleRow {
-                            label: "NATURAL SCROLL"
+                            label: "ЕСТЕСТВЕННАЯ ПРОКРУТКА"
                             checked: page.settings["natural_scroll"] === true
                             onToggled: v => page.setOption("natural_scroll", v)
                         }
                         ToggleRow {
-                            label: "LEFT-HANDED"
+                            label: "ДЛЯ ЛЕВШЕЙ"
                             checked: page.settings["left_handed"] === true
                             onToggled: v => page.setOption("left_handed", v)
                         }
@@ -1480,10 +1480,10 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "KEYBOARD"; key: "keyboard" }
+                SectionHeader { title: "КЛАВИАТУРА"; key: "keyboard" }
 
                 Card {
-                    GroupLabel { text: "ACTIVE LAYOUTS (UP TO " + page.maxKbLayouts + ")" }
+                    GroupLabel { text: "АКТИВНЫЕ РАСКЛАДКИ (ДО " + page.maxKbLayouts + ")" }
 
                     Flow {
                         width: parent.width
@@ -1546,13 +1546,13 @@ Item {
                     SmallButton {
                         visible: page.kbLayouts.length > 1
                         width: 260
-                        label: "SWITCH LAYOUT  (" + page.switchKeybind + ")"
+                        label: "СМЕНА РАСКЛАДКИ  (" + page.switchKeybind + ")"
                         onClicked: page.cycleKbLayout()
                     }
 
                     Divider {}
 
-                    GroupLabel { text: "ADD LAYOUT" }
+                    GroupLabel { text: "ДОБАВИТЬ РАСКЛАДКУ" }
 
                     Rectangle {
                         width: parent.width; height: 26; radius: Theme.radius
@@ -1584,7 +1584,7 @@ Item {
                             visible: searchInput.text.length === 0
                             anchors.left: parent.left; anchors.leftMargin: 8
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "SEARCH LANGUAGE OR LAYOUT"
+                            text: "ПОИСК ЯЗЫКА ИЛИ РАСКЛАДКИ"
                             color: Theme.textFaint
                             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                         }
@@ -1648,11 +1648,11 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "CURSOR"; key: "cursor" }
+                SectionHeader { title: "КУРСОР"; key: "cursor" }
 
                 Card {
                     ThemeChoice {
-                        label: "THEMES"
+                        label: "ТЕМЫ"
                         options: page.cursorThemeIds
                         labels: page.cursorThemeLabels
                         current: page.cursorTheme
@@ -1664,7 +1664,7 @@ Item {
                         cols: 1
                         visible: page.fixableCursorThemes.indexOf(page.cursorTheme) >= 0
                         ToggleRow {
-                            label: "ALWAYS THIS SHAPE (IGNORE HOVER)"
+                            label: "ВСЕГДА ЭТА ФОРМА (БЕЗ СМЕНЫ ПРИ НАВЕДЕНИИ)"
                             checked: page.cursorDotOnly
                             onToggled: v => page.setCursorDotOnly(v)
                         }
@@ -1673,7 +1673,7 @@ Item {
                     Cols {
                         cols: 1
                         BarSlider {
-                            label: "SIZE"
+                            label: "РАЗМЕР"
                             from: 16; to: 64; step: 1; unit: " px"
                             value: page.cursorSize
                             onMoved: v => page.setCursorSize(Math.round(v))
@@ -1682,17 +1682,17 @@ Item {
                     }
 
                     Note {
-                        text: "Most cursor themes only ship a few bitmap sizes, so several slider steps can look identical."
+                        text: "У большинства тем курсора всего несколько размеров, поэтому соседние шаги ползунка могут выглядеть одинаково."
                     }
                 }
 
                 Card {
-                    SubHeader { title: "CURSOR THEMES"; key: "cursorThemes" }
+                    SubHeader { title: "ТЕМЫ КУРСОРА"; key: "cursorThemes" }
 
                     Fold {
                     key: "cursorThemes"
 
-                    GroupLabel { text: "INSTALL (ARCH / AUR)" }
+                    GroupLabel { text: "УСТАНОВКА (ARCH / AUR)" }
 
                     Cols {
                         Repeater {
@@ -1713,12 +1713,12 @@ Item {
                     }
 
                     Note {
-                        text: "Opens a terminal (" + page.installTerminal + ") running paru, yay or pacman so you can enter your password."
+                        text: "Открывает терминал (" + page.installTerminal + ") с paru, yay или pacman, чтобы ввести пароль."
                     }
 
                     ThemeChoice {
                         visible: page.extraCursorThemes.length > 0
-                        label: "OTHER INSTALLED THEMES"
+                        label: "ДРУГИЕ УСТАНОВЛЕННЫЕ ТЕМЫ"
                         options: page.extraCursorThemes
                         current: page.cursorTheme
                         onPicked: v => page.setCursorTheme(v)
@@ -1726,7 +1726,7 @@ Item {
 
                     Divider {}
 
-                    GroupLabel { text: "IMPORT FROM FILE OR FOLDER" }
+                    GroupLabel { text: "ИМПОРТ ИЗ ФАЙЛА ИЛИ ПАПКИ" }
 
                     Row {
                         width: parent.width
@@ -1769,22 +1769,22 @@ Item {
                         SmallButton {
                             id: importBtn
                             width: 90
-                            label: pImport.running ? "..." : "IMPORT"
+                            label: pImport.running ? "..." : "ИМПОРТ"
                             buttonEnabled: !pImport.running && importInput.text.trim() !== ""
                             onClicked: page.importCursorTheme(importInput.text)
                         }
                     }
 
                     Note {
-                        text: "Paste the path to a theme folder or a .tar.gz / .tar.xz / .zip archive. It is copied to ~/.local/share/icons and then appears in the list above."
+                        text: "Вставь путь к папке темы или архиву .tar.gz / .tar.xz / .zip. Он скопируется в ~/.local/share/icons и появится в списке выше."
                     }
                     }
                 }
 
                 Card {
                     SubHeader {
-                        title: "CURSOR TRAIL"; key: "trail"
-                        actionLabel: "RESET"
+                        title: "ШЛЕЙФ КУРСОРА"; key: "trail"
+                        actionLabel: "СБРОС"
                         onAction: page.resetTrail()
                     }
 
@@ -1793,13 +1793,13 @@ Item {
 
                     Cols {
                         ToggleRow {
-                            label: "COMET TRAIL"; checked: Theme.trailEnabled
+                            label: "ШЛЕЙФ-КОМЕТА"; checked: Theme.trailEnabled
                             onToggled: v => Theme.setHub("trailEnabled", v)
                         }
                     }
 
                     BarChoice {
-                        label: "COLOR"
+                        label: "ЦВЕТ"
                         options: page.trailModeOptions
                         labels: page.trailModeLabels
                         current: Theme.trailColorMode
@@ -1815,7 +1815,7 @@ Item {
 
                         Text {
                             id: trailHexLabel
-                            text: "CUSTOM COLOR (RRGGBB)"
+                            text: "СВОЙ ЦВЕТ (RRGGBB)"
                             color: Theme.textDim
                             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody; font.letterSpacing: 1
                         }
@@ -1869,21 +1869,21 @@ Item {
 
                     Cols {
                         BarSlider {
-                            label: "TAIL LENGTH"
+                            label: "ДЛИНА ХВОСТА"
                             from: 0.1; to: 1.5; step: 0.05; decimals: 2; unit: " s"
                             value: Theme.trailLength
                             onMoved: v => Theme.setHub("trailLength", page.round2(v))
                             onCommitted: v => Theme.setHub("trailLength", page.round2(v))
                         }
                         BarSlider {
-                            label: "OPACITY"
+                            label: "ПРОЗРАЧНОСТЬ"
                             from: 0.1; to: 1; step: 0.05; unit: "%"; displayScale: 100
                             value: Theme.trailOpacity
                             onMoved: v => Theme.setHub("trailOpacity", page.round2(v))
                             onCommitted: v => Theme.setHub("trailOpacity", page.round2(v))
                         }
                         BarSlider {
-                            label: "THICKNESS"
+                            label: "ТОЛЩИНА"
                             from: 2; to: 16; step: 1; unit: " px"
                             value: Theme.trailWidth
                             onMoved: v => Theme.setHub("trailWidth", Math.round(v))
@@ -1901,18 +1901,18 @@ Item {
                 topPadding: 2
                 bottomPadding: 6
 
-                SectionHeader { title: "TOUCHPAD"; key: "touchpad" }
+                SectionHeader { title: "ТАЧПАД"; key: "touchpad" }
 
                 Card {
                     Note {
                         visible: page.devicesKnown
-                        text: page.touchpadNames.length === 0 ? "NO TOUCHPAD DETECTED" : page.touchpadNames[0]
+                        text: page.touchpadNames.length === 0 ? "ТАЧПАД НЕ НАЙДЕН" : page.touchpadNames[0]
                     }
 
                     Cols {
                         cols: 1
                         OptSlider {
-                            label: "SCROLL SPEED"
+                            label: "СКОРОСТЬ ПРОКРУТКИ"
                             optKey: "touchpad.scroll_factor"
                             enabled: page.touchpadEnabled
                             from: 0.1; to: 3; step: 0.01; decimals: 2; unit: "x"

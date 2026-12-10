@@ -13,16 +13,16 @@ Scope {
     // ───────── Configuration ─────────
     // Selectable actions for each mouse button (persisted in the history file)
     readonly property var actions: [
-        { id: "copy-edit",  label: "Copy + edit" },
-        { id: "copy-close", label: "Copy" },
-        { id: "cancel",     label: "Cancel" }
+        { id: "copy-edit",  label: "Копировать + изменить" },
+        { id: "copy-close", label: "Копировать" },
+        { id: "cancel",     label: "Отмена" }
     ]
     readonly property string leftClick: hist.left
     readonly property string middleClick: hist.middle
     readonly property string rightClick: hist.right
     readonly property bool actionsHidden: hist.actionsHidden
     readonly property string hintText:
-        "LMB " + actionLabel(leftClick).toLowerCase()
+        "ЛКМ " + actionLabel(leftClick).toLowerCase()
         + "  ·  MMB " + actionLabel(middleClick).toLowerCase()
         + "  ·  RMB " + actionLabel(rightClick).toLowerCase()
     readonly property int historyLimit: 20
@@ -43,7 +43,7 @@ Scope {
     GlobalShortcut {
         appid: "colorpicker"
         name: "pick"
-        description: "Start the color picker"
+        description: "Запустить пипетку"
         onPressed: root.start()
     }
     IpcHandler {
@@ -137,7 +137,7 @@ Scope {
         onExited: (code, status) => {
             if (code === 0) root.mode = "picking";
             else {
-                Quickshell.execDetached(["notify-send", "Color Picker", "Screen capture failed (is grim installed?)"]);
+                Quickshell.execDetached(["notify-send", "Пипетка", "Не удалось снять экран (установлен ли grim?)"]);
                 root.stop();
             }
         }

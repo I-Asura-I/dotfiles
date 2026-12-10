@@ -46,41 +46,41 @@ Item {
     readonly property var styles: ["floating", "joined", "strip", "islands"]
     readonly property var clockActions: ["calendar", "quickactions", "settings", "barsettings", "none"]
     readonly property var settingsActions: ["settings", "barsettings", "quickactions", "none"]
-    readonly property var actionLabels: ({ calendar: "SIDE PANEL", quickactions: "QUICK ACTIONS", barsettings: "BAR SETTINGS" })
+    readonly property var actionLabels: ({ calendar: "БОКОВАЯ ПАНЕЛЬ", quickactions: "БЫСТРЫЕ ДЕЙСТВИЯ", barsettings: "НАСТРОЙКИ БАРА" })
     readonly property var caseOptions: ["normal", "upper", "lower"]
-    readonly property var caseLabels: ({ normal: "NORMAL", upper: "UPPERCASE", lower: "LOWERCASE" })
+    readonly property var caseLabels: ({ normal: "ОБЫЧНЫЙ", upper: "ЗАГЛАВНЫЕ", lower: "СТРОЧНЫЕ" })
     readonly property var dateOrderOptions: ["dm", "md"]
-    readonly property var dateOrderLabels: ({ dm: "DAY / MONTH", md: "MONTH / DAY" })
+    readonly property var dateOrderLabels: ({ dm: "ДЕНЬ / МЕСЯЦ", md: "МЕСЯЦ / ДЕНЬ" })
 
     // Module order / section placement is changed by dragging modules on the bar itself.
     // This page only turns modules on and off. Drag modules to ANY screen edge on the bar itself.
     readonly property var moduleDefs: [
         // essentials
-        { id: "clock",    l: "CLOCK" },
-        { id: "weather",  l: "WEATHER" },
-        { id: "ws",       l: "WORKSPACES" },
-        { id: "tasks",    l: "OPEN APPS" },
-        { id: "tray",     l: "SYSTEM TRAY" },
+        { id: "clock",    l: "ЧАСЫ" },
+        { id: "weather",  l: "ПОГОДА" },
+        { id: "ws",       l: "РАБОЧИЕ СТОЛЫ" },
+        { id: "tasks",    l: "ОТКРЫТЫЕ ПРИЛОЖЕНИЯ" },
+        { id: "tray",     l: "СИСТЕМНЫЙ ТРЕЙ" },
         // everyday status
-        { id: "volume",   l: "VOLUME" },
-        { id: "battery",  l: "BATTERY" },
-        { id: "net",      l: "NETWORK" },
+        { id: "volume",   l: "ГРОМКОСТЬ" },
+        { id: "battery",  l: "БАТАРЕЯ" },
+        { id: "net",      l: "СЕТЬ" },
         { id: "bt",       l: "BLUETOOTH" },
         // quick access
-        { id: "media",    l: "MEDIA" },
-        { id: "notif",    l: "NOTIFS" },
-        { id: "power",    l: "POWER" },
-        { id: "settings", l: "SETTINGS" },
+        { id: "media",    l: "МЕДИА" },
+        { id: "notif",    l: "УВЕДОМЛЕНИЯ" },
+        { id: "power",    l: "ПИТАНИЕ" },
+        { id: "settings", l: "НАСТРОЙКИ" },
         // system monitoring
         { id: "cpu",      l: "CPU" },
         { id: "ram",      l: "RAM" },
         { id: "gpu",      l: "GPU" },
-        { id: "netspeed", l: "NET SPEED" },
-        { id: "cputemp",  l: "CPU TEMP" },
-        { id: "gputemp",  l: "GPU TEMP" },
+        { id: "netspeed", l: "СКОРОСТЬ СЕТИ" },
+        { id: "cputemp",  l: "ТЕМП. CPU" },
+        { id: "gputemp",  l: "ТЕМП. GPU" },
         // display and extras
-        { id: "bright",   l: "BRIGHTNESS" },
-        { id: "night",    l: "NIGHT LIGHT" }
+        { id: "bright",   l: "ЯРКОСТЬ" },
+        { id: "night",    l: "НОЧНОЙ РЕЖИМ" }
     ]
 
     // values changed from their defaults (reassigned on every change so bindings update)
@@ -553,14 +553,14 @@ Item {
 
                 Text {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    text: "BAR"; color: Theme.text
+                    text: "БАР"; color: Theme.text
                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
                 }
 
                 SmallButton {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                     width: 110; height: 22
-                    label: "RESET ALL"
+                    label: "СБРОСИТЬ ВСЁ"
                     buttonEnabled: page.modified
                     onClicked: page.resetAll()
                 }
@@ -575,17 +575,17 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "LAYOUT & APPEARANCE"; key: "bar" }
+                SectionHeader { title: "РАСПОЛОЖЕНИЕ И ВИД"; key: "bar" }
 
                 Card {
                     BarChoice {
-                        label: "MOVE WHOLE BAR TO"
+                        label: "ПЕРЕМЕСТИТЬ БАР"
                         options: page.positions
                         current: page.val("position")
                         onPicked: v => Quickshell.execDetached(["qs", "ipc", "call", "bar", "setPosition", v])
                     }
                     BarChoice {
-                        label: "STYLE"
+                        label: "СТИЛЬ"
                         options: page.styles
                         current: page.val("style")
                         onPicked: v => page.set("style", v)
@@ -593,14 +593,14 @@ Item {
                     Cols {
                         cols: 1
                         ToggleRow {
-                            label: "AUTO FIT SPACING"; checked: page.val("autoFit")
+                            label: "АВТООТСТУПЫ"; checked: page.val("autoFit")
                             onToggled: v => page.set("autoFit", v)
                         }
                     }
 
                     // ---- STRIP OPTIONS (foldable, only in STRIP style) ----
                     Divider { visible: page.strip }
-                    SubHeader { title: "STRIP OPTIONS"; key: "stripOpts"; visible: page.strip }
+                    SubHeader { title: "ПАРАМЕТРЫ ПОЛОСЫ"; key: "stripOpts"; visible: page.strip }
 
                     Column {
                         width: parent.width
@@ -608,17 +608,17 @@ Item {
                         visible: page.strip && !page.isCollapsed("stripOpts")
 
                         BarChoice {
-                            label: "STRIP DIVIDE"
+                            label: "РАЗДЕЛЕНИЕ ПОЛОСЫ"
                             options: ["none", "sections", "wings"]
-                            labels: ({ none: "ONE PIECE", sections: "SECTIONS", wings: "WINGS" })
+                            labels: ({ none: "ЦЕЛЬНАЯ", sections: "СЕКЦИИ", wings: "КРЫЛЬЯ" })
                             maxCols: 3
                             current: page.val("stripDivide")
                             onPicked: v => page.set("stripDivide", v)
                         }
                         BarChoice {
-                            label: "STRIP CORNERS"
+                            label: "УГЛЫ ПОЛОСЫ"
                             options: ["square", "round", "tab", "angle"]
-                            labels: ({ square: "SQUARE", round: "ROUNDED", tab: "TAB FLARE", angle: "ANGLED" })
+                            labels: ({ square: "ПРЯМЫЕ", round: "СКРУГЛЁННЫЕ", tab: "ВКЛАДКА", angle: "СКОШЕННЫЕ" })
                             maxCols: 4
                             current: page.val("stripCorner")
                             onPicked: v => page.set("stripCorner", v)
@@ -626,48 +626,48 @@ Item {
                         Cols {
                             cols: 1
                             ToggleRow {
-                                label: "SCREEN FRAME"; checked: page.val("stripFrame")
+                                label: "РАМКА ЭКРАНА"; checked: page.val("stripFrame")
                                 enabled: page.val("stripDivide") !== "none"
                                 onToggled: v => page.set("stripFrame", v)
                             }
                         }
                         Cols {
                             BarSlider {
-                                label: "SECTION PADDING"
+                                label: "ОТСТУП СЕКЦИЙ"
                                 from: 0; to: 60; step: 1; unit: " px"
                                 value: page.val("stripPad")
                                 onMoved: v => page.set("stripPad", v)
                             }
                             BarSlider {
-                                label: "STRIP CORNER RADIUS"
+                                label: "РАДИУС УГЛОВ ПОЛОСЫ"
                                 visible: page.val("stripCorner") !== "square"
                                 from: 0; to: 40; step: 1; unit: " px"
                                 value: page.val("stripRadius")
                                 onMoved: v => page.set("stripRadius", v)
                             }
                             BarSlider {
-                                label: "STRIP ANGLE"
+                                label: "УГОЛ ПОЛОСЫ"
                                 visible: page.val("stripCorner") === "angle"
                                 from: 10; to: 60; step: 1; unit: "°"
                                 value: page.val("stripAngle")
                                 onMoved: v => page.set("stripAngle", v)
                             }
                             BarSlider {
-                                label: "STRIP FLARE SIZE"
+                                label: "РАЗМЕР ВКЛАДКИ"
                                 visible: page.val("stripCorner") === "tab"
                                 from: 0; to: 40; step: 1; unit: " px"
                                 value: page.val("stripFlare")
                                 onMoved: v => page.set("stripFlare", v)
                             }
                             BarSlider {
-                                label: "FRAME CORNER RADIUS"
+                                label: "РАДИУС УГЛОВ РАМКИ"
                                 visible: page.val("stripFrame")
                                 from: 0; to: 20; step: 1; unit: " px"
                                 value: page.val("frameRadius")
                                 onMoved: v => page.set("frameRadius", v)
                             }
                             BarSlider {
-                                label: "FRAME MARGIN"
+                                label: "ОТСТУП РАМКИ"
                                 visible: page.val("stripFrame")
                                 from: 0; to: 20; step: 1; unit: " px"
                                 value: page.val("frameMargin")
@@ -677,82 +677,82 @@ Item {
                     }
 
                     Divider {}
-                    GroupLabel { text: "MAIN SETTINGS" }
+                    GroupLabel { text: "ОСНОВНЫЕ НАСТРОЙКИ" }
 
                     Cols {
                         BarSlider {
-                            label: "BAR SCALE"
+                            label: "МАСШТАБ БАРА"
                             from: 0.8; to: 1.1; step: 0.05; unit: "×"; decimals: 2
                             value: page.val("barScale")
                             onMoved: v => page.set("barScale", v)
                         }
                         BarSlider {
-                            label: "BG OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ ФОНА"
                             enabled: !page.val("syncOpacity")
                             from: 0; to: 1; step: 0.05; unit: "%"; displayScale: 100
                             value: page.val("bgOpacity")
                             onMoved: v => page.set("bgOpacity", v)
                         }
                         BarSlider {
-                            label: "MODULE PADDING"
+                            label: "ОТСТУП МОДУЛЕЙ"
                             from: 0; to: 40; step: 1; unit: " px"
                             value: page.val("modPad")
                             onMoved: v => page.set("modPad", v)
                         }
                         BarSlider {
-                            label: "ISLAND GAP"
+                            label: "ЗАЗОР МЕЖДУ ОСТРОВАМИ"
                             enabled: page.val("style") === "islands" && !page.val("autoFit")
                             from: 0; to: 40; step: 1; unit: " px"
                             value: page.val("islandGap")
                             onMoved: v => page.set("islandGap", v)
                         }
                         BarSlider {
-                            label: "CORNER RADIUS"
+                            label: "РАДИУС УГЛОВ"
                             enabled: !page.strip
                             from: 0; to: 40; step: 1; unit: " px"
                             value: page.val("radius")
                             onMoved: v => page.set("radius", v)
                         }
                         BarSlider {
-                            label: "THICKNESS"
+                            label: "ТОЛЩИНА"
                             from: 16; to: 40; step: 1; unit: " px"
                             value: page.val("thickness")
                             onMoved: v => page.set("thickness", v)
                         }
                         BarSlider {
-                            label: "H-BAR END INSET"
+                            label: "ОТСТУП КРАЁВ ГОРИЗ. БАРА"
                             from: -20; to: 600; step: 1; unit: " px"
                             value: page.val("insetH")
                             onMoved: v => page.set("insetH", v)
                         }
                         BarSlider {
-                            label: "V-BAR END INSET"
+                            label: "ОТСТУП КРАЁВ ВЕРТ. БАРА"
                             from: -20; to: 600; step: 1; unit: " px"
                             value: page.val("insetV")
                             onMoved: v => page.set("insetV", v)
                         }
                         BarSlider {
-                            label: "EDGE MARGIN"
+                            label: "ОТСТУП ОТ КРАЯ"
                             enabled: !page.strip && !page.val("autoFit")
                             from: 0; to: 16; step: 1; unit: " px"
                             value: page.val("margin")
                             onMoved: v => page.set("margin", v)
                         }
                         BarSlider {
-                            label: "TEXT SCALE"
+                            label: "МАСШТАБ ТЕКСТА"
                             from: 0.8; to: 1.1; step: 0.1; unit: "×"; decimals: 2
                             value: page.val("scale")
                             onMoved: v => page.set("scale", v)
                         }
                         BarSlider {
-                            label: "BORDER OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ ОБВОДКИ"
                             enabled: page.val("border")
                             from: 0; to: 1; step: 0.05; unit: "%"; displayScale: 100
                             value: page.val("borderOpacity")
                             onMoved: v => page.set("borderOpacity", v)
                         }
                         BarSlider {
-                            label: "BORDER WIDTH"
+                            label: "ТОЛЩИНА ОБВОДКИ"
                             enabled: page.val("border")
                             from: 0.5; to: 4; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("borderWidth")
@@ -765,29 +765,29 @@ Item {
                     Cols {
                         cols: 3
                         ToggleRow {
-                            label: "BORDER"; checked: page.val("border")
+                            label: "ОБВОДКА"; checked: page.val("border")
                             onToggled: v => page.set("border", v)
                         }
 
                         ToggleRow {
-                            label: "ALL MONITORS"; checked: page.val("allScreens")
+                            label: "ВСЕ МОНИТОРЫ"; checked: page.val("allScreens")
                             onToggled: v => page.set("allScreens", v)
                         }
                         ToggleRow {
-                            label: "DRAG MODULES"; checked: page.val("dragModules")
+                            label: "ПЕРЕТАСКИВАНИЕ МОДУЛЕЙ"; checked: page.val("dragModules")
                             onToggled: v => page.set("dragModules", v)
                         }
                         ToggleRow {
-                            label: "SYNC BG OPACITY"; checked: page.val("syncOpacity")
+                            label: "СИНХР. ПРОЗРАЧНОСТЬ ФОНА"; checked: page.val("syncOpacity")
                             onToggled: v => page.set("syncOpacity", v)
                         }
                     }
                     Divider {}
-                    GroupLabel { text: "RESERVE SPACE" }
+                    GroupLabel { text: "РЕЗЕРВ МЕСТА" }
                     Cols {
                         cols: 1
                         ToggleRow {
-                            label: "KEEP WINDOWS CLEAR OF FRAME"; checked: page.val("frameClear")
+                            label: "ОКНА НЕ ЗАХОДЯТ НА РАМКУ"; checked: page.val("frameClear")
                             onToggled: v => page.set("frameClear", v)
                         }
                     }
@@ -818,7 +818,7 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "MODULES"; key: "modules" }
+                SectionHeader { title: "МОДУЛИ"; key: "modules" }
 
                 Card {
                     Grid {
@@ -849,7 +849,7 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "CLOCK"; key: "clock" }
+                SectionHeader { title: "ЧАСЫ"; key: "clock" }
 
                 Card {
                     enabled: page.isOn("clock")
@@ -857,30 +857,30 @@ Item {
                     Cols {
                         cols: 3
                         BarSlider {
-                            label: "CLOCK TEXT SCALE"
+                            label: "МАСШТАБ ЧАСОВ"
                             from: 0.6; to: 1.6; step: 0.05; unit: "×"; decimals: 2
                             value: page.val("clockScale")
                             onMoved: v => page.set("clockScale", v)
                         }
                         ToggleRow {
-                            label: "BOLD TIME"; checked: page.val("clockBold")
+                            label: "ЖИРНОЕ ВРЕМЯ"; checked: page.val("clockBold")
                             onToggled: v => page.set("clockBold", v)
                         }
                         ToggleRow {
-                            label: "BOLD DATE"; checked: page.val("dateBold")
+                            label: "ЖИРНАЯ ДАТА"; checked: page.val("dateBold")
                             enabled: page.val("clockDate")
                             onToggled: v => page.set("dateBold", v)
                         }
                         ToggleRow {
-                            label: "24-HOUR"; checked: page.val("clock24")
+                            label: "24 ЧАСА"; checked: page.val("clock24")
                             onToggled: v => page.set("clock24", v)
                         }
                         ToggleRow {
-                            label: "SECONDS"; checked: page.val("clockSeconds")
+                            label: "СЕКУНДЫ"; checked: page.val("clockSeconds")
                             onToggled: v => page.set("clockSeconds", v)
                         }
                         ToggleRow {
-                            label: "LEADING 0"; checked: page.val("clockPadHour")
+                            label: "ВЕДУЩИЙ 0"; checked: page.val("clockPadHour")
                             onToggled: v => page.set("clockPadHour", v)
                         }
                         ToggleRow {
@@ -889,21 +889,21 @@ Item {
                             onToggled: v => page.set("clockAmPm", v)
                         }
                         ToggleRow {
-                            label: "SHOW DATE"; checked: page.val("clockDate")
+                            label: "ПОКАЗЫВАТЬ ДАТУ"; checked: page.val("clockDate")
                             onToggled: v => page.set("clockDate", v)
                         }
                         ToggleRow {
-                            label: "WEEKDAY"; checked: page.val("clockDay")
+                            label: "ДЕНЬ НЕДЕЛИ"; checked: page.val("clockDay")
                             enabled: page.val("clockDate")
                             onToggled: v => page.set("clockDay", v)
                         }
                         ToggleRow {
-                            label: "DOT"; checked: page.val("clockDot")
+                            label: "ТОЧКА"; checked: page.val("clockDot")
                             enabled: page.val("clockDate")
                             onToggled: v => page.set("clockDot", v)
                         }
                         ToggleRow {
-                            label: "DAY NUMBER ONLY"; checked: page.val("clockDayOnly")
+                            label: "ТОЛЬКО ЧИСЛО"; checked: page.val("clockDayOnly")
                             enabled: page.val("clockDate")
                             onToggled: v => page.set("clockDayOnly", v)
                         }
@@ -921,7 +921,7 @@ Item {
                             onPicked: v => page.set("clockCase", v)
                         }
                         CycleChoice {
-                            label: "DATE ORDER"
+                            label: "ПОРЯДОК ДАТЫ"
                             enabled: page.val("clockDate") && !page.val("clockDayOnly")
                             options: page.dateOrderOptions; labels: page.dateOrderLabels
                             current: page.val("dateOrder")
@@ -936,7 +936,7 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "WEATHER"; key: "weather" }
+                SectionHeader { title: "ПОГОДА"; key: "weather" }
 
                 Card {
                     enabled: page.isOn("weather")
@@ -944,26 +944,26 @@ Item {
                     Cols {
                         cols: 3
                         ToggleRow {
-                            label: "FAHRENHEIT"; checked: page.val("weatherF")
+                            label: "ФАРЕНГЕЙТ"; checked: page.val("weatherF")
                             onToggled: v => page.set("weatherF", v)
                         }
                         ToggleRow {
-                            label: "° SYMBOL"; checked: page.val("weatherSymbol")
+                            label: "СИМВОЛ °"; checked: page.val("weatherSymbol")
                             enabled: page.val("weatherNumber")
                             onToggled: v => page.set("weatherSymbol", v)
                         }
                         ToggleRow {
-                            label: "NUMBER"; checked: page.val("weatherNumber")
+                            label: "ЧИСЛО"; checked: page.val("weatherNumber")
                             onToggled: v => page.set("weatherNumber", v)
                         }
                     }
                     Cols {
                         CycleChoice {
-                            label: "CONDITION DISPLAY"
+                            label: "ОТОБРАЖЕНИЕ ПОГОДЫ"
                             options: ["text", "icon"]
                             labels: ({
-                                text: page.val("weatherCase") === "upper" ? "OVERCAST"
-                                    : page.val("weatherCase") === "lower" ? "overcast" : "Overcast",
+                                text: page.val("weatherCase") === "upper" ? "ПАСМУРНО"
+                                    : page.val("weatherCase") === "lower" ? "overcast" : "Пасмурно",
                                 icon: "\uDB81\uDD90"
                             })
                             valueFont: page.val("weatherIcon") ? Theme.iconFont : Theme.fontFamily
@@ -971,10 +971,10 @@ Item {
                             onPicked: v => page.set("weatherIcon", v === "icon")
                         }
                         CycleChoice {
-                            label: "CONDITION TEXT CASE"
+                            label: "РЕГИСТР ПОГОДЫ"
                             enabled: !page.val("weatherIcon")
                             options: ["upper", "normal", "lower"]
-                            labels: ({ upper: "OVERCAST", normal: "Overcast", lower: "overcast" })
+                            labels: ({ upper: "ПАСМУРНО", normal: "Пасмурно", lower: "overcast" })
                             current: page.val("weatherCase")
                             onPicked: v => page.set("weatherCase", v)
                         }
@@ -987,7 +987,7 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "WORKSPACES & OPEN APPS"; key: "workspaces" }
+                SectionHeader { title: "РАБОЧИЕ СТОЛЫ И ПРИЛОЖЕНИЯ"; key: "workspaces" }
 
                 Card {
                     Column {
@@ -995,36 +995,36 @@ Item {
                         enabled: page.isOn("ws")
                         opacity: enabled ? 1.0 : 0.45
 
-                        GroupLabel { text: page.isOn("ws") ? "WORKSPACES" : "WORKSPACES  (turn the module on in MODULES)" }
+                        GroupLabel { text: page.isOn("ws") ? "РАБОЧИЕ СТОЛЫ" : "РАБОЧИЕ СТОЛЫ  (включи модуль в МОДУЛЯХ)" }
                         Cols {
                             verticalItemAlignment: Grid.AlignBottom
                             CycleChoice {
-                                label: "STYLE"
+                                label: "СТИЛЬ"
                                 options: ["dots", "numbers", "minimal"]
-                                labels: ({ dots: "DOTS", numbers: "BUBBLES", minimal: "MINIMAL" })
+                                labels: ({ dots: "ТОЧКИ", numbers: "ПУЗЫРИ", minimal: "МИНИМАЛ" })
                                 current: page.val("wsStyle")
                                 onPicked: v => page.set("wsStyle", v)
                             }
                             ToggleRow {
-                                label: "SHOW NUMBER"
+                                label: "ПОКАЗЫВАТЬ НОМЕР"
                                 checked: page.val("wsText")
                                 onToggled: v => page.set("wsText", v)
                             }
                             BarSlider {
-                                label: "TEXT SCALE"
+                                label: "МАСШТАБ ТЕКСТА"
                                 enabled: page.val("wsText")
                                 from: 0.5; to: 2.0; step: 0.05; unit: "×"; decimals: 2
                                 value: page.val("wsTextScale")
                                 onMoved: v => page.set("wsTextScale", v)
                             }
                             BarSlider {
-                                label: "DOT SIZE"
+                                label: "РАЗМЕР ТОЧЕК"
                                 from: 6; to: 30; step: 1; unit: " px"
                                 value: page.val("wsDot")
                                 onMoved: v => page.set("wsDot", v)
                             }
                             BarSlider {
-                                label: "DOT SPACING"
+                                label: "ОТСТУП ТОЧЕК"
                                 from: 0; to: 20; step: 1; unit: " px"
                                 value: page.val("wsGap")
                                 onMoved: v => page.set("wsGap", v)
@@ -1039,22 +1039,22 @@ Item {
                         enabled: page.isOn("tasks")
                         opacity: enabled ? 1.0 : 0.45
 
-                        GroupLabel { text: page.isOn("tasks") ? "OPEN APPS" : "OPEN APPS  (turn the module on in MODULES)" }
+                        GroupLabel { text: page.isOn("tasks") ? "ОТКРЫТЫЕ ПРИЛОЖЕНИЯ" : "ОТКРЫТЫЕ ПРИЛОЖЕНИЯ  (включи модуль в МОДУЛЯХ)" }
                         Cols {
                             BarSlider {
-                                label: "ICON SCALE"
+                                label: "МАСШТАБ ЗНАЧКОВ"
                                 from: 0.5; to: 1.5; step: 0.05; unit: "×"; decimals: 2
                                 value: page.val("tasksScale")
                                 onMoved: v => page.set("tasksScale", v)
                             }
                             BarSlider {
-                                label: "ICON SPACING"
+                                label: "ОТСТУП ЗНАЧКОВ"
                                 from: 0; to: 16; step: 1; unit: " px"
                                 value: page.val("tasksGap")
                                 onMoved: v => page.set("tasksGap", v)
                             }
                             CycleChoice {
-                                label: "ICON COLOR"
+                                label: "ЦВЕТ ЗНАЧКОВ"
                                 options: ["normal", "accent"]
                                 current: page.val("tasksColor")
                                 onPicked: v => page.set("tasksColor", v)
@@ -1069,22 +1069,22 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "MEDIA"; key: "media" }
+                SectionHeader { title: "МЕДИА"; key: "media" }
 
                 Card {
                     enabled: page.isOn("media")
 
                     Cols {
                         ToggleRow {
-                            label: "MARQUEE EFFECT ON/OFF"; checked: page.val("mediaScroll")
+                            label: "БЕГУЩАЯ СТРОКА ВКЛ/ВЫКЛ"; checked: page.val("mediaScroll")
                             onToggled: v => page.set("mediaScroll", v)
                         }
                         ToggleRow {
-                            label: "MUSIC ONLY"; checked: page.val("mediaMusicOnly")
+                            label: "ТОЛЬКО МУЗЫКА"; checked: page.val("mediaMusicOnly")
                             onToggled: v => page.set("mediaMusicOnly", v)
                         }
                         BarSlider {
-                            label: "MAX WIDTH"
+                            label: "МАКС. ШИРИНА"
                             from: 60; to: 400; step: 10; unit: " px"
                             value: page.val("mediaMaxW")
                             onMoved: v => page.set("mediaMaxW", v)
@@ -1098,14 +1098,14 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "SYSTEM TRAY"; key: "tray" }
+                SectionHeader { title: "СИСТЕМНЫЙ ТРЕЙ"; key: "tray" }
 
                 Card {
                     enabled: page.isOn("tray")
 
                     Cols {
                         ToggleRow {
-                            label: "ARROW + FLYOUT"; checked: page.val("trayArrow")
+                            label: "СТРЕЛКА + ВЫПАДАЮЩЕЕ"; checked: page.val("trayArrow")
                             onToggled: v => page.set("trayArrow", v)
                         }
                     }
@@ -1118,18 +1118,18 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "SYSTEM STATS"; key: "stats" }
+                SectionHeader { title: "СИСТЕМНАЯ СТАТИСТИКА"; key: "stats" }
 
                 Card {
                     enabled: page.statsOn
 
                     Cols {
                         ToggleRow {
-                            label: "RING GAUGE"; checked: page.val("statsRing")
+                            label: "КОЛЬЦЕВОЙ ИНДИКАТОР"; checked: page.val("statsRing")
                             onToggled: v => page.set("statsRing", v)
                         }
                         ToggleRow {
-                            label: "NUMBERS"; checked: page.val("statsNumbers")
+                            label: "ЧИСЛА"; checked: page.val("statsNumbers")
                             onToggled: v => page.set("statsNumbers", v)
                         }
                         ToggleRow {
@@ -1138,43 +1138,43 @@ Item {
                             onToggled: v => page.set("statsIcons", v)
                         }
                         ToggleRow {
-                            label: "% / °C SYMBOLS"; checked: page.val("statsPercent")
+                            label: "СИМВОЛЫ % / °C"; checked: page.val("statsPercent")
                             enabled: page.val("statsNumbers")
                             onToggled: v => page.set("statsPercent", v)
                         }
                         ToggleRow {
-                            label: "BADGE BORDER"; checked: page.val("statsBorder")
+                            label: "ОБВОДКА ЗНАЧКА"; checked: page.val("statsBorder")
                             onToggled: v => page.set("statsBorder", v)
                         }
                     }
 
                     Cols {
                         BarSlider {
-                            label: "TEXT SCALE"
+                            label: "МАСШТАБ ТЕКСТА"
                             from: 0.5; to: 2.0; step: 0.05; unit: "×"; decimals: 2
                             value: page.val("statsScale")
                             onMoved: v => page.set("statsScale", v)
                         }
                         BarSlider {
-                            label: "CORNER RADIUS"
+                            label: "РАДИУС УГЛОВ"
                             from: 0; to: 40; step: 1; unit: " px"
                             value: page.val("statsRadius")
                             onMoved: v => page.set("statsRadius", v)
                         }
                         BarSlider {
-                            label: "SPACING"
+                            label: "ОТСТУП"
                             from: 0; to: 24; step: 1; unit: " px"
                             value: page.val("statsGap")
                             onMoved: v => page.set("statsGap", v)
                         }
                         BarSlider {
-                            label: "HIGH LOAD WARNING"
+                            label: "ПРЕДУПРЕЖДЕНИЕ О НАГРУЗКЕ"
                             from: 50; to: 100; step: 5; unit: "%"
                             value: page.val("statsWarn")
                             onMoved: v => page.set("statsWarn", v)
                         }
                         BarSlider {
-                            label: "HIGH TEMP WARNING"
+                            label: "ПРЕДУПРЕЖДЕНИЕ О ТЕМПЕРАТУРЕ"
                             from: 50; to: 110; step: 5; unit: " °"
                             value: page.val("tempWarn")
                             onMoved: v => page.set("tempWarn", v)
@@ -1189,7 +1189,7 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "BATTERY & VOLUME"; key: "battvol" }
+                SectionHeader { title: "БАТАРЕЯ И ГРОМКОСТЬ"; key: "battvol" }
 
                 Card {
                     Cols {
@@ -1197,36 +1197,36 @@ Item {
                             width: parent.cellWidth ?? parent.width
                             spacing: 6
 
-                            GroupLabel { text: "BATTERY" }
+                            GroupLabel { text: "БАТАРЕЯ" }
                             ToggleRow {
-                                label: "RING GAUGE"; checked: page.val("batRing")
+                                label: "КОЛЬЦЕВОЙ ИНДИКАТОР"; checked: page.val("batRing")
                                 enabled: page.isOn("battery")
                                 onToggled: v => page.set("batRing", v)
                             }
                             ToggleRow {
-                                label: "TEXT LABEL"; checked: page.val("batLabel")
+                                label: "ТЕКСТОВАЯ ПОДПИСЬ"; checked: page.val("batLabel")
                                 enabled: page.isOn("battery") && !page.val("batRing")
                                 onToggled: v => page.set("batLabel", v)
                             }
                             ToggleRow {
-                                label: "NUMBER"; checked: page.val("batNumber")
+                                label: "ЧИСЛО"; checked: page.val("batNumber")
                                 enabled: page.isOn("battery")
                                 onToggled: v => page.set("batNumber", v)
                             }
                             ToggleRow {
-                                label: "% SYMBOL"; checked: page.val("batPercent")
+                                label: "СИМВОЛ %"; checked: page.val("batPercent")
                                 enabled: page.isOn("battery") && page.val("batNumber")
                                 onToggled: v => page.set("batPercent", v)
                             }
                             BarSlider {
-                                label: "SIZE"
+                                label: "РАЗМЕР"
                                 enabled: page.isOn("battery")
                                 from: 0.6; to: 1.6; step: 0.05; unit: "×"; decimals: 2
                                 value: page.val("batScale")
                                 onMoved: v => page.set("batScale", v)
                             }
                             BarSlider {
-                                label: "LOW WARNING"
+                                label: "ПРЕДУПРЕЖДЕНИЕ О НИЗКОМ ЗАРЯДЕ"
                                 enabled: page.isOn("battery")
                                 from: 5; to: 50; step: 5; unit: "%"
                                 value: page.val("batLowPct")
@@ -1238,43 +1238,43 @@ Item {
                             width: parent.cellWidth ?? parent.width
                             spacing: 6
 
-                            GroupLabel { text: "VOLUME" }
+                            GroupLabel { text: "ГРОМКОСТЬ" }
                             ToggleRow {
-                                label: "RING GAUGE"; checked: page.val("volRing")
+                                label: "КОЛЬЦЕВОЙ ИНДИКАТОР"; checked: page.val("volRing")
                                 enabled: page.isOn("volume")
                                 onToggled: v => page.set("volRing", v)
                             }
                             ToggleRow {
-                                label: "TEXT LABEL"; checked: page.val("volLabel")
+                                label: "ТЕКСТОВАЯ ПОДПИСЬ"; checked: page.val("volLabel")
                                 enabled: page.isOn("volume") && !page.val("volRing")
                                 onToggled: v => page.set("volLabel", v)
                             }
                             ToggleRow {
-                                label: "NUMBER"; checked: page.val("volNumber")
+                                label: "ЧИСЛО"; checked: page.val("volNumber")
                                 enabled: page.isOn("volume")
                                 onToggled: v => page.set("volNumber", v)
                             }
                             ToggleRow {
-                                label: "% SYMBOL"; checked: page.val("volPercent")
+                                label: "СИМВОЛ %"; checked: page.val("volPercent")
                                 enabled: page.isOn("volume") && page.val("volNumber")
                                 onToggled: v => page.set("volPercent", v)
                             }
                             BarSlider {
-                                label: "SIZE"
+                                label: "РАЗМЕР"
                                 enabled: page.isOn("volume")
                                 from: 0.6; to: 1.6; step: 0.05; unit: "×"; decimals: 2
                                 value: page.val("volScale")
                                 onMoved: v => page.set("volScale", v)
                             }
                             BarSlider {
-                                label: "SCROLL STEP"
+                                label: "ШАГ КОЛЕСА"
                                 enabled: page.isOn("volume")
                                 from: 1; to: 10; step: 1; unit: "%"
                                 value: page.val("volStep")
                                 onMoved: v => page.set("volStep", v)
                             }
                             BarSlider {
-                                label: "MAX VOLUME"
+                                label: "МАКС. ГРОМКОСТЬ"
                                 enabled: page.isOn("volume")
                                 from: 100; to: 150; step: 5; unit: "%"
                                 value: page.val("volMax")
@@ -1289,40 +1289,40 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "BRIGHTNESS & NIGHT LIGHT"; key: "light" }
+                SectionHeader { title: "ЯРКОСТЬ И НОЧНОЙ РЕЖИМ"; key: "light" }
 
                 Card {
                     BarChoice {
-                        label: "ICONS"
+                        label: "ЗНАЧКИ"
                         enabled: page.isOn("bright") || page.isOn("night")
                         options: ["normal", "star"]
-                        labels: ({ normal: "SUN / MOON", star: "STARS"})
+                        labels: ({ normal: "СОЛНЦЕ / ЛУНА", star: "ЗВЁЗДЫ"})
                         maxCols: 2
                         current: page.val("lightIcons")
                         onPicked: v => page.set("lightIcons", v)
                     }
                     Cols {
                         ToggleRow {
-                            label: "BRIGHTNESS RING"; checked: page.val("brightRing")
+                            label: "КОЛЬЦО ЯРКОСТИ"; checked: page.val("brightRing")
                             enabled: page.isOn("bright")
                             onToggled: v => page.set("brightRing", v)    
                         }
                         ToggleRow {
-                            label: "NIGHT RING"; checked: page.val("nightRing")
+                            label: "КОЛЬЦО НОЧНОГО РЕЖИМА"; checked: page.val("nightRing")
                             enabled: page.isOn("night")
                             onToggled: v => page.set("nightRing", v)
                         }
                     }
                     Cols {
                         BarSlider {
-                            label: "BRIGHTNESS STEP"
+                            label: "ШАГ ЯРКОСТИ"
                             enabled: page.isOn("bright")
                             from: 1; to: 20; step: 1; unit: "%"
                             value: page.val("brightStep")
                             onMoved: v => page.set("brightStep", v)
                         }
                         BarSlider {
-                            label: "NIGHT STEP"
+                            label: "ШАГ НОЧНОГО РЕЖИМА"
                             enabled: page.isOn("night")
                             from: 50; to: 500; step: 50; unit: " K"
                             value: page.val("nightStep")
@@ -1337,32 +1337,32 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "ICON POSITION"; key: "nudge" }
+                SectionHeader { title: "ПОЛОЖЕНИЕ ЗНАЧКОВ"; key: "nudge" }
 
                 Card {
-                    Note { text: "Moves every icon and label on that bar together, on top of the per-module values in IconTune. Top / bottom bars move up / down (+ is down). Left / right bars move sideways (+ is right)." }
+                    Note { text: "Сдвигает все значки и подписи на этом баре вместе, поверх значений для каждого модуля из IconTune. Верхний / нижний бар — вверх / вниз (+ вниз). Левый / правый — вбок (+ вправо)." }
 
                     Cols {
                         BarSlider {
-                            label: "TOP BAR (Y)"
+                            label: "ВЕРХНИЙ БАР (Y)"
                             from: -10; to: 10; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("posTop")
                             onMoved: v => page.set("posTop", v)
                         }
                         BarSlider {
-                            label: "BOTTOM BAR (Y)"
+                            label: "НИЖНИЙ БАР (Y)"
                             from: -10; to: 10; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("posBottom")
                             onMoved: v => page.set("posBottom", v)
                         }
                         BarSlider {
-                            label: "LEFT BAR (X)"
+                            label: "ЛЕВЫЙ БАР (X)"
                             from: -10; to: 10; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("posLeft")
                             onMoved: v => page.set("posLeft", v)
                         }
                         BarSlider {
-                            label: "RIGHT BAR (X)"
+                            label: "ПРАВЫЙ БАР (X)"
                             from: -10; to: 10; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("posRight")
                             onMoved: v => page.set("posRight", v)
@@ -1376,18 +1376,18 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "HOVER ANIMATION"; key: "hover" }
+                SectionHeader { title: "АНИМАЦИЯ НАВЕДЕНИЯ"; key: "hover" }
 
                 Card {
                     BarChoice {
-                        label: "EFFECT"
+                        label: "ЭФФЕКТ"
                         options: ["off", "line", "dot"]
-                        labels: ({ off: "OFF", line: "LINE", dot: "DOT" })
+                        labels: ({ off: "ВЫКЛ", line: "LINE", dot: "DOT" })
                         maxCols: 4
                         current: page.val("hoverFx")
                         onPicked: v => page.set("hoverFx", v)
                     }
-                    Note { text: "Hover effect on bar modules. LINE: accent line on the inner edge. DOT: small accent dot on the inner edge." }
+                    Note { text: "Эффект при наведении на модули бара. LINE: акцентная линия по внутреннему краю. DOT: маленькая акцентная точка по внутреннему краю." }
                 }
             }
             // ---------------- TOOLTIPS ----------------
@@ -1396,22 +1396,22 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "TOOLTIPS"; key: "tooltips" }
+                SectionHeader { title: "ПОДСКАЗКИ"; key: "tooltips" }
 
                 Card {
                     Cols {
                         cols: 3
                         ToggleRow {
-                            label: "SHOW"; checked: page.val("tooltips")
+                            label: "ПОКАЗЫВАТЬ"; checked: page.val("tooltips")
                             onToggled: v => page.set("tooltips", v)
                         }
                         ToggleRow {
-                            label: "HINTS"; checked: page.val("tooltipHints")
+                            label: "ПОДСКАЗКИ ПО КЛИКАМ"; checked: page.val("tooltipHints")
                             enabled: page.val("tooltips")
                             onToggled: v => page.set("tooltipHints", v)
                         }
                         ToggleRow {
-                            label: "BORDER"; checked: page.val("tooltipBorder")
+                            label: "ОБВОДКА"; checked: page.val("tooltipBorder")
                             enabled: page.val("tooltips")
                             onToggled: v => page.set("tooltipBorder", v)
                         }
@@ -1419,14 +1419,14 @@ Item {
 
                     Cols {
                         BarSlider {
-                            label: "DELAY"
+                            label: "ЗАДЕРЖКА"
                             enabled: page.val("tooltips")
                             from: 0; to: 1500; step: 50; unit: " ms"
                             value: page.val("tipDelay")
                             onMoved: v => page.set("tipDelay", v)
                         }
                         BarSlider {
-                            label: "SCALE"
+                            label: "МАСШТАБ"
                             enabled: page.val("tooltips")
                             from: 0.7; to: 2.0; step: 0.05; unit: "×"; decimals: 2
                             value: page.val("tooltipScale")
@@ -1442,27 +1442,27 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "CLICK ACTIONS"; key: "actions" }
+                SectionHeader { title: "ДЕЙСТВИЯ ПО КЛИКУ"; key: "actions" }
 
                 Card {
-                    GroupLabel { text: "CLOCK" }
+                    GroupLabel { text: "ЧАСЫ" }
                     Cols {
                         cols: 3
                         enabled: page.isOn("clock")
                         CycleChoice {
-                            label: "LEFT"
+                            label: "ЛКМ"
                             options: page.clockActions; labels: page.actionLabels
                             current: page.val("clockPrimary")
                             onPicked: v => page.set("clockPrimary", v)
                         }
                         CycleChoice {
-                            label: "RIGHT"
+                            label: "ПКМ"
                             options: page.clockActions; labels: page.actionLabels
                             current: page.val("clockSecondary")
                             onPicked: v => page.set("clockSecondary", v)
                         }
                         CycleChoice {
-                            label: "MIDDLE"
+                            label: "СКМ"
                             options: page.clockActions; labels: page.actionLabels
                             current: page.val("clockTertiary")
                             onPicked: v => page.set("clockTertiary", v)
@@ -1471,24 +1471,24 @@ Item {
 
                     Divider {}
 
-                    GroupLabel { text: "SETTINGS BUTTON" }
+                    GroupLabel { text: "КНОПКА НАСТРОЕК" }
                     Cols {
                         cols: 3
                         enabled: page.isOn("settings")
                         CycleChoice {
-                            label: "LEFT"
+                            label: "ЛКМ"
                             options: page.settingsActions; labels: page.actionLabels
                             current: page.val("settingsPrimary")
                             onPicked: v => page.set("settingsPrimary", v)
                         }
                         CycleChoice {
-                            label: "RIGHT"
+                            label: "ПКМ"
                             options: page.settingsActions; labels: page.actionLabels
                             current: page.val("settingsSecondary")
                             onPicked: v => page.set("settingsSecondary", v)
                         }
                         CycleChoice {
-                            label: "MIDDLE"
+                            label: "СКМ"
                             options: page.settingsActions; labels: page.actionLabels
                             current: page.val("settingsTertiary")
                             onPicked: v => page.set("settingsTertiary", v)

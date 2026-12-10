@@ -209,7 +209,7 @@ Scope {
     // add a note that already has a reminder (called from the side panel's calendar)
     function addReminderNote(t, ts) {
         t = t.trim()
-        if (t === "") t = "Reminder"
+        if (t === "") t = "Напоминание"
         if (!(ts > 0) || todos.count >= root.maxItems) return false
         todos.insert(0, {
             heading: "",
@@ -395,7 +395,7 @@ Scope {
             if (root.tMode === "timer" && root.tNow >= root.tEndAt) {
                 root.tRunning = false
                 root.tLeft = root.tDur
-                root.notify("Timer finished")
+                root.notify("Таймер завершён")
             }
         }
     }
@@ -492,8 +492,8 @@ Scope {
         var tom = new Date()
         tom.setDate(now.getDate() + 1)
         var hm = Qt.formatTime(d, d.getSeconds() !== 0 ? "HH:mm:ss" : "HH:mm")
-        if (d.toDateString() === now.toDateString()) return "Today " + hm
-        if (d.toDateString() === tom.toDateString()) return "Tomorrow " + hm
+        if (d.toDateString() === now.toDateString()) return "Сегодня " + hm
+        if (d.toDateString() === tom.toDateString()) return "Завтра " + hm
         return Qt.formatDate(d, "d MMM") + " " + hm
     }
 
@@ -503,7 +503,7 @@ Scope {
             "-a", "Todo",
             "-u", "critical",
             "--",
-            "Reminder",
+            "Напоминание",
             title
         ])
     }
@@ -881,7 +881,7 @@ Scope {
                                 anchors.left: parent.left
                                 anchors.leftMargin: root.px(12)
                                 anchors.verticalCenter: parent.verticalCenter
-                                label: root.tMode === "timer" ? "Timer" : "Stopwatch"
+                                label: root.tMode === "timer" ? "Таймер" : "Секундомер"
                                 onClicked: root.tSetMode(root.tMode === "timer" ? "stopwatch" : "timer")
                             }
 
@@ -896,13 +896,13 @@ Scope {
                                     ui: root.ui
                                     tx: root.tx
                                     visible: root.tRunning || root.tAccum > 0 || root.tLeft !== root.tDur
-                                    label: "Reset"
+                                    label: "Сброс"
                                     onClicked: root.tReset()
                                 }
                                 ChipBtn {
                                     ui: root.ui
                                     tx: root.tx
-                                    label: root.tRunning ? "Pause" : "Start"
+                                    label: root.tRunning ? "Пауза" : "Старт"
                                     onClicked: {
                                         tIn.apply()        // take any typed duration first
                                         root.tToggle()
@@ -989,7 +989,7 @@ Scope {
                                 solid: true
                                 ui: root.ui
                                 tx: root.tx
-                                label: "All"
+                                label: "Все"
                                 active: root.activeCat === ""
                                 onClicked: root.setActiveCat("")
                             }
@@ -1049,7 +1049,7 @@ Scope {
                                     Text {
                                         visible: catIn.text === ""
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: "Name…"
+                                        text: "Название…"
                                         font.pixelSize: root.fpx(11)
                                         color: Theme.textDim
                                         opacity: 0.7
@@ -1114,7 +1114,7 @@ Scope {
                             height: root.px(40)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
-                            text: "Nothing to do"
+                            text: "Дел нет"
                             font.pixelSize: root.fpx(11)
                             color: Theme.textDim
                         }
@@ -1574,7 +1574,7 @@ Scope {
                                                 visible: titleEdit.text === "" && !entry.collapsed
                                                          && !titleEdit.inputMethodComposing
                                                 anchors.verticalCenter: parent.verticalCenter
-                                                text: "Title"
+                                                text: "Заголовок"
                                                 font.pixelSize: root.fpx(11)
                                                 font.bold: false
                                                 color: Theme.textDim
@@ -1586,7 +1586,7 @@ Scope {
                                         Text {
                                             visible: entry.collapsed && entry.heading === ""
                                             width: content.width
-                                            text: entry.title.split("\n")[0] !== "" ? entry.title.split("\n")[0] : "(empty)"
+                                            text: entry.title.split("\n")[0] !== "" ? entry.title.split("\n")[0] : "(пусто)"
                                             elide: Text.ElideRight
                                             maximumLineCount: 1
                                             font.pixelSize: root.fpx(11)
@@ -1654,7 +1654,7 @@ Scope {
                                                 ChipBtn {
                                                     ui: root.ui
                                                     tx: root.tx
-                                                    label: "None"
+                                                    label: "Нет"
                                                     active: entry.category === ""
                                                     onClicked: { root.setCategory(entry.index, ""); entry.tagging = false }
                                                 }
@@ -1708,7 +1708,7 @@ Scope {
                                                     visible: entry.remindAt > 0
                                                     ui: root.ui
                                                     tx: root.tx
-                                                    label: "Clear"
+                                                    label: "Очистить"
                                                     onClicked: {
                                                         root.clearReminder(entry.index)
                                                         entry.picking = false
@@ -1763,7 +1763,7 @@ Scope {
                                                     Text {
                                                         visible: customInput.text === ""
                                                         anchors.verticalCenter: parent.verticalCenter
-                                                        text: "e.g. 15m · 20:10 · 9am · 2:30pm · fri 14:30"
+                                                        text: "напр. 15m · 20:10 · 9am · 2:30pm · fri 14:30"
                                                         font.pixelSize: root.fpx(11)
                                                         color: Theme.textDim
                                                         opacity: 0.7

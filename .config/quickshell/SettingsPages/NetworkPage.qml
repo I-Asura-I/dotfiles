@@ -428,7 +428,7 @@ Item {
                 page.dbg("pConnect stderr: " + JSON.stringify(text.trim()))
                 var msg = text.trim()
                 if (msg.indexOf("Secrets were required") !== -1)
-                    msg = "Password rejected by the network (wrong password?). Try again."
+                    msg = "Сеть отклонила пароль (неверный?). Попробуй ещё раз."
                 else
                     msg = msg.replace(/^Error:\s*/, "")
                 page.statusMsg = msg
@@ -555,7 +555,7 @@ Item {
 
             // top bar: title, scrolls away with the content
             Text {
-                text: "NETWORK"
+                text: "СЕТЬ"
                 color: Theme.text
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textSizeTitle
@@ -595,7 +595,7 @@ Item {
 
                         Text {
                             anchors.centerIn: parent
-                            text: page.wifiEnabled ? "WI-FI ON" : "WI-FI OFF"
+                            text: page.wifiEnabled ? "WI-FI ВКЛ" : "WI-FI ВЫКЛ"
                             color: page.wifiEnabled ? Theme.accent : Theme.textFaint
                             font.family: page.mono
                             font.pixelSize: Theme.textSizeSmall
@@ -647,7 +647,7 @@ Item {
                 visible: page.connecting || page.statusMsg.length > 0
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: page.connecting ? "CONNECTING…" : page.statusMsg
+                text: page.connecting ? "ПОДКЛЮЧЕНИЕ…" : page.statusMsg
                 color: page.connecting ? Theme.accent : Theme.danger
                 font.family: page.mono
                 font.pixelSize: Theme.textSizeSmall
@@ -660,9 +660,9 @@ Item {
                 label: "ETHERNET"
                 info: page.ethernet.state === "connected"
                     ? (page.ethernet.connection || page.ethernet.device)
-                    : "Disconnected"
+                    : "Не подключено"
                 badges: page.wifiEnabled && page.networks.length > 0
-                    ? ["NETWORKS " + page.networks.length]
+                    ? ["СЕТИ " + page.networks.length]
                     : []
             }
 
@@ -671,13 +671,13 @@ Item {
             EmptyState {
                 visible: !page.wifiEnabled
                 icon: page.icWifi
-                title: "WI-FI IS DISABLED"
+                title: "WI-FI ВЫКЛЮЧЕН"
             }
 
             EmptyState {
                 visible: page.wifiEnabled && page.networks.length === 0
                 icon: page.icWifi
-                title: "SCANNING WI-FI NETWORKS..."
+                title: "ПОИСК СЕТЕЙ WI-FI..."
             }
 
             Column {
@@ -719,7 +719,7 @@ Item {
 
                                 TextButton {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: entry.modelData.connected ? "DISCONNECT" : "CONNECT"
+                                    text: entry.modelData.connected ? "ОТКЛЮЧИТЬ" : "ПОДКЛЮЧИТЬ"
                                     baseColor: entry.modelData.connected ? Theme.danger : Theme.accent
                                     hoverColor: baseColor
                                     clickable: !page.connecting
@@ -801,7 +801,7 @@ Item {
 
                             TextButton {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "CONNECT"
+                                text: "ПОДКЛЮЧИТЬ"
                                 baseColor: Theme.accent
                                 hoverColor: baseColor
                                 clickable: !page.connecting
@@ -810,7 +810,7 @@ Item {
 
                             TextButton {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "CANCEL"
+                                text: "ОТМЕНА"
                                 onClicked: page.pendingSsid = ""
                             }
                         }

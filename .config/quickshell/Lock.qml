@@ -166,15 +166,15 @@ Scope {
     })
 
     readonly property var colorChoices: [
-        { id: "accent",  label: "Accent" },
-        { id: "accent2", label: "Accent 2" },
-        { id: "text",    label: "Text" },
-        { id: "textDim", label: "Dim text" },
-        { id: "danger",  label: "Danger" },
-        { id: "ok",      label: "OK" },
-        { id: "bg",      label: "Background" },
-        { id: "black",   label: "Black" },
-        { id: "white",   label: "White" }
+        { id: "accent",  label: "Акцент" },
+        { id: "accent2", label: "Акцент 2" },
+        { id: "text",    label: "Текст" },
+        { id: "textDim", label: "Приглушённый текст" },
+        { id: "danger",  label: "Опасность" },
+        { id: "ok",      label: "Успех" },
+        { id: "bg",      label: "Фон" },
+        { id: "black",   label: "Чёрный" },
+        { id: "white",   label: "Белый" }
     ]
 
     readonly property var colorDefaults: ({
@@ -196,7 +196,7 @@ Scope {
         { id: "JetBrains Mono",          label: "JetBrains" },
         { id: "JetBrainsMono Nerd Font", label: "JetBrains NF" },
         { id: "Iosevka Nerd Font",       label: "Iosevka NF" },
-        { id: "theme",                   label: "Theme font" }
+        { id: "theme",                   label: "Шрифт темы" }
     ]
 
     readonly property var defaults: {
@@ -555,17 +555,17 @@ Scope {
     property string wxCity: ""
 
     readonly property var wxNames: ({
-        0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-        45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
-        56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
-        66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
-        77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Heavy showers",
-        85: "Snow showers", 86: "Snow showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm"
+        0: "Ясно", 1: "Преимущественно ясно", 2: "Переменная облачность", 3: "Пасмурно",
+        45: "Туман", 48: "Туман", 51: "Слабая морось", 53: "Морось", 55: "Сильная морось",
+        56: "Ледяная морось", 57: "Ледяная морось", 61: "Небольшой дождь", 63: "Дождь", 65: "Сильный дождь",
+        66: "Ледяной дождь", 67: "Ледяной дождь", 71: "Небольшой снег", 73: "Снег", 75: "Сильный снег",
+        77: "Снежная крупа", 80: "Ливень", 81: "Ливень", 82: "Сильный ливень",
+        85: "Снегопад", 86: "Снегопад", 95: "Гроза", 96: "Гроза", 99: "Гроза"
     })
     function wxCond(c, day) {
-        if (c === 0) return day ? "Sunny" : "Clear"
-        if (c === 1) return day ? "Mostly sunny" : "Mostly clear"
-        if (c === 3) return "Cloudy"
+        if (c === 0) return day ? "Солнечно" : "Ясно"
+        if (c === 1) return day ? "В основном солнечно" : "В основном ясно"
+        if (c === 3) return "Облачно"
         return wxNames[c] ?? ""
     }
     function wxGlyph(c, day) {
@@ -811,7 +811,7 @@ Scope {
         interval: 700
         onTriggered: {
             root.checking = false
-            root.failText = "Authentication failed (preview)"
+            root.failText = "Ошибка входа (превью)"
             root.buffer = ""
             root.failed = true
         }
@@ -831,13 +831,13 @@ Scope {
                 root.unlock()
                 return
             }
-            root.failText = (pam.message && pam.message !== "") ? pam.message : "Authentication failed"
+            root.failText = (pam.message && pam.message !== "") ? pam.message : "Неверный пароль"
             root.buffer = ""
             root.checking = false
             root.failed = true
         }
         onError: {
-            root.failText = "Authentication error"
+            root.failText = "Ошибка авторизации"
             root.buffer = ""
             root.checking = false
             root.failed = true
@@ -1094,7 +1094,7 @@ Scope {
         Text {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            text: "Font"
+            text: "Шрифт"
             font.family: Theme.fontFamily
             font.pixelSize: Theme.textSizeBody * fr.u
             color: Theme.text
@@ -1303,7 +1303,7 @@ Scope {
 
             Text {
                 x: 20 * card.u; y: 8 * card.u
-                text: "Lock screen settings"
+                text: "Настройки экрана блокировки"
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textSizeSection * card.u
                 font.bold: true
@@ -1311,7 +1311,7 @@ Scope {
             }
             Text {
                 x: 20 * card.u; y: 30 * card.u
-                text: "Drag · Shift+scroll · Esc"
+                text: "Перетащить · Shift+колесо · Esc"
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textSizeSmall * card.u
                 color: Theme.textDim
@@ -1356,52 +1356,52 @@ Scope {
                 width: flick.width - 48 * card.u
 
                 // ---------------- GENERAL ----------------
-                SecHeader { skey: "general"; label: "General" }
+                SecHeader { skey: "general"; label: "Общее" }
                 Grid {
                     visible: !root.isCollapsed("general")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    SliderRow { key: "fadeMs"; label: "Fade-in" }
-                    SliderRow { key: "fadeOutMs"; label: "Fade-out" }
-                    SliderRow { key: "blur"; label: "Blur"; enabled: root.cfg.useScreenshot }
-                    SliderRow { key: "dim"; label: "Dim" }
-                    ToggleRow { key: "useScreenshot"; label: "Image background" }
-                    ToggleRow { key: "useWallpaper"; label: "Use wallpaper"; enabled: root.cfg.useScreenshot }
-                    ToggleRow { key: "clock24"; label: "24-hour clock" }
-                    ToggleRow { key: "clockSeconds"; label: "Seconds" }
-                    ToggleRow { key: "clockVertical"; label: "Vertical clock" }
-                    ToggleRow { key: "dateMonthFirst"; label: "Month first (date)" }
+                    SliderRow { key: "fadeMs"; label: "Появление" }
+                    SliderRow { key: "fadeOutMs"; label: "Исчезание" }
+                    SliderRow { key: "blur"; label: "Размытие"; enabled: root.cfg.useScreenshot }
+                    SliderRow { key: "dim"; label: "Затемнение" }
+                    ToggleRow { key: "useScreenshot"; label: "Фон-картинка" }
+                    ToggleRow { key: "useWallpaper"; label: "Использовать обои"; enabled: root.cfg.useScreenshot }
+                    ToggleRow { key: "clock24"; label: "24-часовой формат" }
+                    ToggleRow { key: "clockSeconds"; label: "Секунды" }
+                    ToggleRow { key: "clockVertical"; label: "Вертикальные часы" }
+                    ToggleRow { key: "dateMonthFirst"; label: "Сначала месяц (дата)" }
                     ToggleRow { key: "ampmLower"; label: "Lowercase am/pm"; enabled: !root.cfg.clock24 }
                     FontPickRow {}
                 }
 
                 // ---------------- ELEMENTS ----------------
-                SecHeader { skey: "elements"; label: "Elements" }
+                SecHeader { skey: "elements"; label: "Элементы" }
                 Grid {
                     visible: !root.isCollapsed("elements")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    ToggleRow { key: "showTime"; label: "Time" }
-                    ToggleRow { key: "showDate"; label: "Date" }
-                    ToggleRow { key: "showLayout"; label: "Layout label" }
-                    ToggleRow { key: "showCaps"; label: "Caps Lock hint" }
-                    ToggleRow { key: "showMedia"; label: "Now playing" }
-                    ToggleRow { key: "showControls"; label: "Media controls" }
-                    ToggleRow { key: "showWeather"; label: "Weather" }
-                    ToggleRow { key: "showWeatherCity"; label: "Weather city" }
-                    ToggleRow { key: "showWeatherCond"; label: "Weather forecast" }
+                    ToggleRow { key: "showTime"; label: "Время" }
+                    ToggleRow { key: "showDate"; label: "Дата" }
+                    ToggleRow { key: "showLayout"; label: "Раскладка" }
+                    ToggleRow { key: "showCaps"; label: "Подсказка Caps Lock" }
+                    ToggleRow { key: "showMedia"; label: "Сейчас играет" }
+                    ToggleRow { key: "showControls"; label: "Управление медиа" }
+                    ToggleRow { key: "showWeather"; label: "Погода" }
+                    ToggleRow { key: "showWeatherCity"; label: "Город погоды" }
+                    ToggleRow { key: "showWeatherCond"; label: "Прогноз погоды" }
                 }
 
                 // ---------------- PROFILE ----------------
-                SecHeader { skey: "profile"; label: "Profile" }
+                SecHeader { skey: "profile"; label: "Профиль" }
                 Grid {
                     visible: !root.isCollapsed("profile")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    ToggleRow { key: "showPfp"; label: "Profile picture" }
-                    ToggleRow { key: "showUser"; label: "Name" }
-                    SliderRow { key: "pfpSize"; label: "Picture size"; enabled: root.cfg.showPfp }
-                    SliderRow { key: "pfpOpacity"; label: "Picture opacity"; enabled: root.cfg.showPfp }
-                    SliderRow { key: "userSize"; label: "Name size"; enabled: root.cfg.showUser }
-                    SliderRow { key: "userGap"; label: "Name spacing"; enabled: root.cfg.showUser && root.cfg.showPfp }
-                    SliderRow { key: "pfpY"; label: "Position (min. from top)" }
+                    ToggleRow { key: "showPfp"; label: "Аватар" }
+                    ToggleRow { key: "showUser"; label: "Имя" }
+                    SliderRow { key: "pfpSize"; label: "Размер аватара"; enabled: root.cfg.showPfp }
+                    SliderRow { key: "pfpOpacity"; label: "Прозрачность аватара"; enabled: root.cfg.showPfp }
+                    SliderRow { key: "userSize"; label: "Размер имени"; enabled: root.cfg.showUser }
+                    SliderRow { key: "userGap"; label: "Отступ имени"; enabled: root.cfg.showUser && root.cfg.showPfp }
+                    SliderRow { key: "pfpY"; label: "Положение (мин. сверху)" }
                 }
                 Item {
                     visible: !root.isCollapsed("profile")
@@ -1412,7 +1412,7 @@ Scope {
                     Text {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Name text"
+                        text: "Текст имени"
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.textSizeBody * card.u
                         color: Theme.text
@@ -1465,81 +1465,81 @@ Scope {
                 }
 
                 // ---------------- HIDE UNTIL KEY ----------------
-                SecHeader { skey: "idle"; label: "Hide until key press" }
+                SecHeader { skey: "idle"; label: "Скрывать до нажатия клавиши" }
                 Grid {
                     visible: !root.isCollapsed("idle")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    ToggleRow { key: "hideUntilKey"; label: "Enable" }
-                    ToggleRow { key: "hideInput"; label: "Input field"; enabled: root.cfg.hideUntilKey }
-                    ToggleRow { key: "hidePfp"; label: "Picture + name"; enabled: root.cfg.hideUntilKey }
-                    ToggleRow { key: "hideLayout"; label: "Layout label"; enabled: root.cfg.hideUntilKey }
-                    SliderRow { key: "idleHideSec"; label: "Hide after"; enabled: root.cfg.hideUntilKey }
-                    SliderRow { key: "revealMs"; label: "Animation"; enabled: root.cfg.hideUntilKey }
+                    ToggleRow { key: "hideUntilKey"; label: "Включить" }
+                    ToggleRow { key: "hideInput"; label: "Поле ввода"; enabled: root.cfg.hideUntilKey }
+                    ToggleRow { key: "hidePfp"; label: "Аватар + имя"; enabled: root.cfg.hideUntilKey }
+                    ToggleRow { key: "hideLayout"; label: "Раскладка"; enabled: root.cfg.hideUntilKey }
+                    SliderRow { key: "idleHideSec"; label: "Скрыть через"; enabled: root.cfg.hideUntilKey }
+                    SliderRow { key: "revealMs"; label: "Анимация"; enabled: root.cfg.hideUntilKey }
                 }
 
                 // ---------------- INPUT FIELD ----------------
-                SecHeader { skey: "field"; label: "Input field" }
+                SecHeader { skey: "field"; label: "Поле ввода" }
                 Grid {
                     visible: !root.isCollapsed("field")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    SliderRow { key: "fieldScale"; label: "Scale" }
-                    SliderRow { key: "fieldWidth"; label: "Width" }
-                    SliderRow { key: "fieldHeight"; label: "Height" }
-                    SliderRow { key: "outlineWidth"; label: "Outline" }
-                    SliderRow { key: "fieldRadius"; label: "Roundness" }
-                    SliderRow { key: "dotSize"; label: "Dot size" }
-                    SliderRow { key: "dotSpacing"; label: "Dot spacing" }
-                    SliderRow { key: "fieldOffsetY"; label: "Vertical offset" }
-                    ToggleRow { key: "fadeOnEmpty"; label: "Fade when empty" }
-                    ToggleRow { key: "showFailText"; label: "Fail text" }
-                    ToggleRow { key: "showSwitchUser"; label: "Switch user button" }
+                    SliderRow { key: "fieldScale"; label: "Масштаб" }
+                    SliderRow { key: "fieldWidth"; label: "Ширина" }
+                    SliderRow { key: "fieldHeight"; label: "Высота" }
+                    SliderRow { key: "outlineWidth"; label: "Обводка" }
+                    SliderRow { key: "fieldRadius"; label: "Скругление" }
+                    SliderRow { key: "dotSize"; label: "Размер точек" }
+                    SliderRow { key: "dotSpacing"; label: "Отступ точек" }
+                    SliderRow { key: "fieldOffsetY"; label: "Вертикальный сдвиг" }
+                    ToggleRow { key: "fadeOnEmpty"; label: "Тускнеть, когда пусто" }
+                    ToggleRow { key: "showFailText"; label: "Текст ошибки" }
+                    ToggleRow { key: "showSwitchUser"; label: "Кнопка смены пользователя" }
                 }
 
                 // ---------------- TEXT SIZES (folded) ----------------
-                SecHeader { skey: "sizes"; label: "Text sizes" }
+                SecHeader { skey: "sizes"; label: "Размеры текста" }
                 Grid {
                     visible: !root.isCollapsed("sizes")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    SliderRow { key: "timeSize"; label: "Time" }
-                    SliderRow { key: "dateSize"; label: "Date" }
-                    SliderRow { key: "layoutSize"; label: "Layout label" }
-                    SliderRow { key: "mediaSize"; label: "Now playing" }
-                    SliderRow { key: "controlSize"; label: "Media controls" }
-                    SliderRow { key: "weatherSize"; label: "Weather" }
+                    SliderRow { key: "timeSize"; label: "Время" }
+                    SliderRow { key: "dateSize"; label: "Дата" }
+                    SliderRow { key: "layoutSize"; label: "Раскладка" }
+                    SliderRow { key: "mediaSize"; label: "Сейчас играет" }
+                    SliderRow { key: "controlSize"; label: "Управление медиа" }
+                    SliderRow { key: "weatherSize"; label: "Погода" }
                 }
 
                 // ---------------- POSITIONS (folded) ----------------
-                SecHeader { skey: "positions"; label: "Positions" }
+                SecHeader { skey: "positions"; label: "Положения" }
                 Grid {
                     visible: !root.isCollapsed("positions")
                     width: parent.width; columns: 2; columnSpacing: 18 * card.u
-                    SliderRow { key: "timeY"; label: "Time (from top)" }
-                    SliderRow { key: "dateY"; label: "Date (min. from top)" }
-                    SliderRow { key: "layoutY"; label: "Layout (from mid)" }
-                    SliderRow { key: "mediaY"; label: "Now playing" }
-                    SliderRow { key: "controlsY"; label: "Controls" }
-                    SliderRow { key: "mediaWidth"; label: "Marquee width" }
-                    SliderRow { key: "controlSpacing"; label: "Control spacing" }
-                    SliderRow { key: "weatherY"; label: "Weather (min. from top)" }
-                    SliderRow { key: "stackGap"; label: "Spacing below clock" }
+                    SliderRow { key: "timeY"; label: "Время (сверху)" }
+                    SliderRow { key: "dateY"; label: "Дата (мин. сверху)" }
+                    SliderRow { key: "layoutY"; label: "Раскладка (от центра)" }
+                    SliderRow { key: "mediaY"; label: "Сейчас играет" }
+                    SliderRow { key: "controlsY"; label: "Управление" }
+                    SliderRow { key: "mediaWidth"; label: "Ширина бегущей строки" }
+                    SliderRow { key: "controlSpacing"; label: "Отступ кнопок" }
+                    SliderRow { key: "weatherY"; label: "Погода (мин. сверху)" }
+                    SliderRow { key: "stackGap"; label: "Отступ под часами" }
                     SliderRow { key: "ampmGap"; label: "AM/PM spacing" }
                 }
 
                 // ---------------- COLORS (folded) ----------------
-                SecHeader { skey: "colors"; label: "Colors" }
+                SecHeader { skey: "colors"; label: "Цвета" }
                 Grid {
                     visible: !root.isCollapsed("colors")
                     width: parent.width; columns: 1
-                    ColorPickRow { key: "outlineColor"; label: "Outline" }
-                    ColorPickRow { key: "checkColor"; label: "Checking" }
-                    ColorPickRow { key: "failColor"; label: "Failed" }
-                    ColorPickRow { key: "dotColor"; label: "Dots" }
-                    ColorPickRow { key: "timeColor"; label: "Time" }
-                    ColorPickRow { key: "dateColor"; label: "Date" }
-                    ColorPickRow { key: "layoutColor"; label: "Layout label" }
-                    ColorPickRow { key: "mediaColor"; label: "Now playing / controls" }
-                    ColorPickRow { key: "weatherColor"; label: "Weather" }
-                    ColorPickRow { key: "userColor"; label: "Name" }
+                    ColorPickRow { key: "outlineColor"; label: "Обводка" }
+                    ColorPickRow { key: "checkColor"; label: "Проверка" }
+                    ColorPickRow { key: "failColor"; label: "Ошибка" }
+                    ColorPickRow { key: "dotColor"; label: "Точки" }
+                    ColorPickRow { key: "timeColor"; label: "Время" }
+                    ColorPickRow { key: "dateColor"; label: "Дата" }
+                    ColorPickRow { key: "layoutColor"; label: "Раскладка" }
+                    ColorPickRow { key: "mediaColor"; label: "Сейчас играет / кнопки" }
+                    ColorPickRow { key: "weatherColor"; label: "Погода" }
+                    ColorPickRow { key: "userColor"; label: "Имя" }
                 }
             }
         }
@@ -1576,12 +1576,12 @@ Scope {
                 spacing: 8 * card.u
 
                 ActionButton {
-                    label: "Reset all"
+                    label: "Сбросить всё"
                     enabled: root.modified
                     onClicked: root.resetAll()
                 }
                 ActionButton {
-                    label: "Reset window"
+                    label: "Сбросить окно"
                     enabled: root.settingsPosSet || root.settingsZoom !== 1.0
                     onClicked: root.resetSettingsWindow()
                 }
@@ -1591,7 +1591,7 @@ Scope {
                 anchors.right: parent.right
                 anchors.rightMargin: 20 * card.u
                 anchors.verticalCenter: parent.verticalCenter
-                label: "Done"
+                label: "Готово"
                 primary: true
                 onClicked: root.closeSettings()
             }
@@ -2031,7 +2031,7 @@ Scope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 24 * lv.ui
-                text: "Preview · right-click: settings · Enter: fake attempt · Esc: close"
+                text: "Превью · ПКМ: настройки · Enter: пробная попытка · Esc: закрыть"
                 font.family: Theme.fontFamily
                 font.pixelSize: 12 * lv.ui
                 color: Theme.textDim

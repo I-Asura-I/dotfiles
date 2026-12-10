@@ -59,7 +59,7 @@ Item {
 
     readonly property string memoryText: SystemStats.memTotalKb > 0
         ? formatMemory(SystemStats.memUsedKb) + " / " + formatMemory(SystemStats.memTotalKb)
-        : "Loading..."
+        : "Загрузка..."
 
     // Network graph scale: peak of the visible history (at least 100 KB/s)
     function netScaleOf(down, up) {
@@ -548,7 +548,7 @@ Process {
                     id: titleText
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "SYSTEM"
+                    text: "СИСТЕМА"
                     color: Theme.text
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.textSizeTitle
@@ -671,9 +671,9 @@ Process {
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 14
-                    InfoRow { icon: "󰣇"; label: "OS"; value: page.os }
+                    InfoRow { icon: "󰣇"; label: "ОС"; value: page.os }
                     InfoRow { icon: "󱂬"; label: "WM"; value: page.wm }
-                    InfoRow { icon: "󰔛"; label: "UPTIME"; value: page.uptime }
+                    InfoRow { icon: "󰔛"; label: "АПТАЙМ"; value: page.uptime }
                 }
             }
             HardwareGraph {
@@ -689,13 +689,13 @@ Process {
                 history: SystemStats.gpuHistory
             }
             HardwareGraph {
-                label: "MEMORY"
+                label: "ПАМЯТЬ"
                 valueText: page.memoryText
                 badges: [SystemStats.ramSpeed, Math.round(SystemStats.memPercent) + "%"]
                 history: SystemStats.memHistory
             }
             HardwareGraph {
-                label: "NETWORK"
+                label: "СЕТЬ"
                 valueText: "↓ " + page.formatBytes(SystemStats.netTotalDown) + "   ↑ " + page.formatBytes(SystemStats.netTotalUp)
                 badges: ["↓ " + page.formatRate(SystemStats.netDown), "↑ " + page.formatRate(SystemStats.netUp)]
                 dual: true

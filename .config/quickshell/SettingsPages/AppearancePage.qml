@@ -180,8 +180,8 @@ Item {
         "Iosevka Nerd Font": "IOSEVKA NF",
         "Roboto Mono": "ROBOTO MONO"
     })
-    readonly property var profileLabels: ({ "power-saver": "POWER SAVER", balanced: "BALANCED", performance: "PERFORMANCE" })
-    readonly property var workspaceStyleLabels: ({ slide: "SLIDE", slidefade: "FADE", slidevert: "VERT", slidefadevert: "VERT FADE" })
+    readonly property var profileLabels: ({ "power-saver": "ЭНЕРГОСБЕРЕЖЕНИЕ", balanced: "СБАЛАНСИРОВАННЫЙ", performance: "ПРОИЗВОДИТЕЛЬНОСТЬ" })
+    readonly property var workspaceStyleLabels: ({ slide: "СДВИГ", slidefade: "ЗАТУХАНИЕ", slidevert: "ВЕРТ.", slidefadevert: "ВЕРТ. ЗАТУХАНИЕ" })
 
     // Profiles the system can't provide are shown dimmed instead of hidden
     readonly property var unavailableProfiles: profileOptions.filter(p => availableProfiles.indexOf(p) < 0)
@@ -200,20 +200,20 @@ Item {
         "haze", "heat_shimmer", "ripple", "water"
     ]
     readonly property var blurVariantLabels: ({
-        kawase: "KAWASE", acrylic: "ACRYLIC", aurora: "AURORA", drops: "DROPS",
-        frost: "FROST", haze: "HAZE", heat_shimmer: "HEAT SHIMMER",
-        ripple: "RIPPLE", water: "WATER"
+        kawase: "KAWASE", acrylic: "АКРИЛ", aurora: "СИЯНИЕ", drops: "КАПЛИ",
+        frost: "ИНЕЙ", haze: "ДЫМКА", heat_shimmer: "МАРЕВО",
+        ripple: "РЯБЬ", water: "ВОДА"
     })
     readonly property var variantNotes: ({
-        kawase: "Default Hyprland blur. Uses SIZE, PASSES and VIBRANCY above.",
-        acrylic: "Frosted acrylic glass with refraction and a colour tint. Still uses the base blur options above.",
-        aurora: "Aurora-like light streaks. Animated; speed 0 freezes it.",
-        drops: "Rain on a window pane. Animated; speed 0 disables the animation.",
-        frost: "Cracked ice. No extra options.",
-        haze: "A diffused, pearlescent effect.",
-        heat_shimmer: "A small shimmer with aberration. Animated; speed 0 disables it.",
-        ripple: "Ripple on click. Reacts to clicks only.",
-        water: "Ripple on a heightmap. Reacts to clicks and drags; each click keeps blurred surfaces redrawing for about 12 s."
+        kawase: "Стандартное размытие Hyprland. Использует РАЗМЕР, ПРОХОДЫ и НАСЫЩЕННОСТЬ выше.",
+        acrylic: "Матовое акриловое стекло с преломлением и цветным оттенком. Использует базовые параметры размытия выше.",
+        aurora: "Световые полосы как северное сияние. Анимировано; скорость 0 замораживает.",
+        drops: "Дождь на стекле. Анимировано; скорость 0 отключает анимацию.",
+        frost: "Треснувший лёд. Без доп. параметров.",
+        haze: "Рассеянный перламутровый эффект.",
+        heat_shimmer: "Лёгкое марево с аберрацией. Анимировано; скорость 0 отключает.",
+        ripple: "Рябь от клика. Реагирует только на клики.",
+        water: "Рябь по карте высот. Реагирует на клики и перетаскивание; каждый клик заставляет размытые поверхности перерисовываться около 12 с."
     })
 
     // type "float" -> BarSlider, type "color" -> HexInput.
@@ -222,41 +222,41 @@ Item {
         kawase: [],
         frost: [],
         acrylic: [
-            { key: "aberration", label: "ABERRATION", type: "float", from: 0, to: 0.5, step: 0.01, dec: 2, unit: "", def: 0.04 },
-            { key: "bulb",       label: "BULB",       type: "float", from: 0, to: 200, step: 1,    dec: 0, unit: "", def: 48 },
-            { key: "clarity",    label: "CLARITY",    type: "float", from: 0, to: 1,   step: 0.01, dec: 2, unit: "", def: 0.82 },
-            { key: "refraction", label: "REFRACTION", type: "float", from: 0, to: 100, step: 1,    dec: 0, unit: "", def: 24 },
+            { key: "aberration", label: "АБЕРРАЦИЯ", type: "float", from: 0, to: 0.5, step: 0.01, dec: 2, unit: "", def: 0.04 },
+            { key: "bulb",       label: "ВЫПУКЛОСТЬ",       type: "float", from: 0, to: 200, step: 1,    dec: 0, unit: "", def: 48 },
+            { key: "clarity",    label: "ЧЁТКОСТЬ",    type: "float", from: 0, to: 1,   step: 0.01, dec: 2, unit: "", def: 0.82 },
+            { key: "refraction", label: "ПРЕЛОМЛЕНИЕ", type: "float", from: 0, to: 100, step: 1,    dec: 0, unit: "", def: 24 },
             // Stored as #rrggbbaa; written to Lua as 0xAARRGGBB (0x20FFFFFF = #ffffff20)
-            { key: "tint", label: "TINT (RRGGBBAA)", type: "color", fmt: "argb", def: "#ffffff20" }
+            { key: "tint", label: "ОТТЕНОК (RRGGBBAA)", type: "color", fmt: "argb", def: "#ffffff20" }
         ],
         aurora: [
-            { key: "speed",     label: "SPEED",     type: "float", from: 0, to: 10, step: 0.1,  dec: 1, unit: "", def: 1.0 },
-            { key: "intensity", label: "INTENSITY", type: "float", from: 0, to: 1,  step: 0.01, dec: 2, unit: "", def: 0.35 },
-            { key: "color1",    label: "COLOR 1 (RRGGBBAA)", type: "color", def: "#29f0a0ff" },
-            { key: "color2",    label: "COLOR 2 (RRGGBBAA)", type: "color", def: "#7a4dffff" }
+            { key: "speed",     label: "СКОРОСТЬ",     type: "float", from: 0, to: 10, step: 0.1,  dec: 1, unit: "", def: 1.0 },
+            { key: "intensity", label: "ИНТЕНСИВНОСТЬ", type: "float", from: 0, to: 1,  step: 0.01, dec: 2, unit: "", def: 0.35 },
+            { key: "color1",    label: "ЦВЕТ 1 (RRGGBBAA)", type: "color", def: "#29f0a0ff" },
+            { key: "color2",    label: "ЦВЕТ 2 (RRGGBBAA)", type: "color", def: "#7a4dffff" }
         ],
         drops: [
-            { key: "speed", label: "SPEED", type: "float", from: 0, to: 10, step: 0.1, dec: 1, unit: "", def: 3.0 }
+            { key: "speed", label: "СКОРОСТЬ", type: "float", from: 0, to: 10, step: 0.1, dec: 1, unit: "", def: 3.0 }
         ],
         haze: [
-            { key: "intensity",   label: "INTENSITY",   type: "float", from: 0, to: 1, step: 0.01, dec: 2, unit: "", def: 0.35 },
-            { key: "iridescence", label: "IRIDESCENCE", type: "float", from: 0, to: 1, step: 0.01, dec: 2, unit: "", def: 0.7 }
+            { key: "intensity",   label: "ИНТЕНСИВНОСТЬ",   type: "float", from: 0, to: 1, step: 0.01, dec: 2, unit: "", def: 0.35 },
+            { key: "iridescence", label: "ПЕРЕЛИВ", type: "float", from: 0, to: 1, step: 0.01, dec: 2, unit: "", def: 0.7 }
         ],
         heat_shimmer: [
-            { key: "speed", label: "SPEED", type: "float", from: 0, to: 10, step: 0.1, dec: 1, unit: "", def: 1.0 }
+            { key: "speed", label: "СКОРОСТЬ", type: "float", from: 0, to: 10, step: 0.1, dec: 1, unit: "", def: 1.0 }
         ],
         ripple: [
-            { key: "strength", label: "STRENGTH", type: "float", from: 0,    to: 32,   step: 1,    dec: 0, unit: " px", def: 30 },
-            { key: "radius",   label: "RADIUS",   type: "float", from: 1,    to: 1000, step: 1,    dec: 0, unit: " px", def: 400 },
-            { key: "width",    label: "WAVE WIDTH", type: "float", from: 1,  to: 200,  step: 1,    dec: 0, unit: " px", def: 32 },
-            { key: "duration", label: "DURATION", type: "float", from: 0.05, to: 5,    step: 0.05, dec: 2, unit: " s",  def: 0.45 }
+            { key: "strength", label: "СИЛА", type: "float", from: 0,    to: 32,   step: 1,    dec: 0, unit: " px", def: 30 },
+            { key: "radius",   label: "РАДИУС",   type: "float", from: 1,    to: 1000, step: 1,    dec: 0, unit: " px", def: 400 },
+            { key: "width",    label: "ШИРИНА ВОЛНЫ", type: "float", from: 1,  to: 200,  step: 1,    dec: 0, unit: " px", def: 32 },
+            { key: "duration", label: "ДЛИТЕЛЬНОСТЬ", type: "float", from: 0.05, to: 5,    step: 0.05, dec: 2, unit: " s",  def: 0.45 }
         ],
         water: [
-            { key: "strength", label: "STRENGTH", type: "float", from: 0,   to: 32,   step: 1,    dec: 0, unit: " px", def: 32 },
-            { key: "radius",   label: "RADIUS",   type: "float", from: 1,   to: 1000, step: 1,    dec: 0, unit: " px", def: 20 },
-            { key: "speed",    label: "SPEED",    type: "float", from: 0,   to: 10,   step: 0.01, dec: 2, unit: "",    def: 0.76 },
-            { key: "damping",  label: "DAMPING",  type: "float", from: 0,   to: 1,    step: 0.01, dec: 2, unit: "",    def: 0.95 },
-            { key: "duration", label: "DURATION", type: "float", from: 0.5, to: 60,   step: 0.5,  dec: 1, unit: " s",  def: 12 }
+            { key: "strength", label: "СИЛА", type: "float", from: 0,   to: 32,   step: 1,    dec: 0, unit: " px", def: 32 },
+            { key: "radius",   label: "РАДИУС",   type: "float", from: 1,   to: 1000, step: 1,    dec: 0, unit: " px", def: 20 },
+            { key: "speed",    label: "СКОРОСТЬ",    type: "float", from: 0,   to: 10,   step: 0.01, dec: 2, unit: "",    def: 0.76 },
+            { key: "damping",  label: "ЗАТУХАНИЕ",  type: "float", from: 0,   to: 1,    step: 0.01, dec: 2, unit: "",    def: 0.95 },
+            { key: "duration", label: "ДЛИТЕЛЬНОСТЬ", type: "float", from: 0.5, to: 60,   step: 0.5,  dec: 1, unit: " s",  def: 12 }
         ]
     })
 
@@ -1102,7 +1102,7 @@ Item {
                 width: parent.width; height: 26
                 Text {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    text: "APPEARANCE"; color: Theme.text
+                    text: "ВНЕШНИЙ ВИД"; color: Theme.text
                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
                 }
             }
@@ -1115,18 +1115,18 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "PERFORMANCE"; key: "perf" }
+                SectionHeader { title: "ПРОИЗВОДИТЕЛЬНОСТЬ"; key: "perf" }
 
                 Card {
                     Cols {
                         BarChoice {
-                            label: "ANIMATIONS"
+                            label: "АНИМАЦИИ"
                             options: page.animationOptions
                             current: page.animationMode
                             onPicked: v => page.setAnimationMode(v)
                         }
                         BarChoice {
-                            label: "BLUR & SHADOWS"
+                            label: "РАЗМЫТИЕ И ТЕНИ"
                             options: page.effectsOptions
                             current: page.effectsLevel
                             onPicked: v => page.setEffectsLevel(v)
@@ -1134,7 +1134,7 @@ Item {
                     }
 
                     BarChoice {
-                        label: "POWER PROFILE"
+                        label: "ПРОФИЛЬ ПИТАНИЯ"
                         options: page.profileOptions
                         labels: page.profileLabels
                         disabledOptions: page.unavailableProfiles
@@ -1144,12 +1144,12 @@ Item {
 
                     Cols {
                         ToggleRow {
-                            label: "GAME MODE"; checked: page.gameMode
+                            label: "ИГРОВОЙ РЕЖИМ"; checked: page.gameMode
                             onToggled: v => page.setGameMode(v)
                         }
                     }
                     Note {
-                        text: "Turns off animations, blur, shadows, rounding, gaps and borders. Your saved look is kept and restored when you turn it off."
+                        text: "Отключает анимации, размытие, тени, скругления, отступы и обводки. Твой вид сохраняется и вернётся, когда выключишь."
                     }
                 }
             }
@@ -1162,14 +1162,14 @@ Item {
 
                 SectionHeader {
                     title: "HUB"; key: "hub"
-                    actionLabel: "RESET"
+                    actionLabel: "СБРОС"
                     onAction: Theme.resetHub()
                 }
 
                 Card {
                     Cols {
                         BarSlider {
-                            label: "BACKGROUND OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ ФОНА"
                             from: page.opacityMin; to: page.opacityMax; step: 0.01
                             unit: "%"; displayScale: 100
                             value: Theme.bgAlpha
@@ -1177,21 +1177,21 @@ Item {
                             onCommitted: v => Theme.setHub("bgAlpha", page.round2(v))
                         }
                         BarSlider {
-                            label: "CORNER RADIUS"
+                            label: "РАДИУС УГЛОВ"
                             from: page.radiusMin; to: page.radiusMax; step: 1; unit: " px"
                             value: Theme.radius
                             onMoved: v => Theme.radius = Math.round(v)
                             onCommitted: v => Theme.setHub("radius", Math.round(v))
                         }
                         BarSlider {
-                            label: "TILT STRENGTH"
+                            label: "СИЛА НАКЛОНА"
                             from: page.tiltMin; to: page.tiltMax; step: 0.1; decimals: 1
                             value: Theme.tiltStrength
                             onMoved: v => Theme.tiltStrength = v
                             onCommitted: v => Theme.setHub("tiltStrength", page.round2(v))
                         }
                         BarSlider {
-                            label: "WINDOW SCALE"
+                            label: "МАСШТАБ ОКНА"
                             from: page.scaleMin; to: page.scaleMax; step: 0.05
                             unit: "%"; displayScale: 100
                             value: Theme.settingsScale
@@ -1199,7 +1199,7 @@ Item {
                             onCommitted: v => Theme.setHub("settingsScale", page.round2(v))
                         }
                         BarSlider {
-                            label: "ACCENT COLOR OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ АКЦЕНТА"
                             from: page.borderOpacityMin; to: page.borderOpacityMax; step: 0.05
                             unit: "%"; displayScale: 100
                             value: Theme.borderOpacity
@@ -1207,7 +1207,7 @@ Item {
                             onCommitted: v => { Theme.setHub("borderOpacity", page.round2(v)); page.syncRofiBorder(v) }
                         }
                         BarSlider {
-                            label: "BORDER WIDTH"
+                            label: "ТОЛЩИНА ОБВОДКИ"
                             from: 1; to: 4; step: 1; unit: " px"
                             value: Theme.borderWidth
                             onMoved: v => Theme.borderWidth = Math.round(v)
@@ -1216,7 +1216,7 @@ Item {
                     }
 
                     BarChoice {
-                        label: "FONT"
+                        label: "ШРИФТ"
                         options: page.fontOptions
                         labels: page.fontLabels
                         maxCols: 4
@@ -1226,11 +1226,11 @@ Item {
 
                     Cols {
                         ToggleRow {
-                            label: "SYNC OPACITY"; checked: page.qsOpacityFollow
+                            label: "СИНХР. ПРОЗРАЧНОСТЬ"; checked: page.qsOpacityFollow
                             onToggled: v => page.setQsOpacityFollow(v)
                         }
                         ToggleRow {
-                            label: "WINDOW BORDER"; checked: Theme.settingsBorder
+                            label: "ОБВОДКА ОКНА"; checked: Theme.settingsBorder
                             onToggled: v => Theme.setHub("settingsBorder", v)
                         }
                     }
@@ -1242,11 +1242,11 @@ Item {
                 topPadding: 2
                 bottomPadding: 6
 
-                SectionHeader { title: "BACKGROUND IMAGE"; key: "image" }
+                SectionHeader { title: "ФОНОВАЯ КАРТИНКА"; key: "image" }
 
                 Note {
                     visible: !page.isCollapsed("image") && Theme.bgAlpha > 0.9
-                    text: "Lower BACKGROUND OPACITY above to see the picture."
+                    text: "Уменьши НЕПРОЗРАЧНОСТЬ ФОНА выше, чтобы увидеть картинку."
                 }
 
                 Card {
@@ -1256,7 +1256,7 @@ Item {
                         SmallButton {
                             id: useBtn
                             width: 110
-                            label: (Theme.bgImageEnabled ? "● " : "○ ") + "USE PICTURE"
+                            label: (Theme.bgImageEnabled ? "● " : "○ ") + "ИСПОЛЬЗОВАТЬ КАРТИНКУ"
                             current: Theme.bgImageEnabled
                             onClicked: Theme.setHub("bgImageEnabled", !Theme.bgImageEnabled)
                         }
@@ -1293,7 +1293,7 @@ Item {
                         SmallButton {
                             id: browseBtn
                             width: 80
-                            label: "BROWSE"
+                            label: "ОБЗОР"
                             onClicked: page.pickImage()
                         }
                     }
@@ -1302,49 +1302,49 @@ Item {
                         enabled: Theme.bgImageEnabled
 
                         BarSlider {
-                            label: "IMAGE OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ КАРТИНКИ"
                             from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImageOpacity
                             onMoved: v => Theme.bgImageOpacity = v
                             onCommitted: v => Theme.setHub("bgImageOpacity", page.round2(v))
                         }
                         BarSlider {
-                            label: "IMAGE ZOOM"
+                            label: "МАСШТАБ КАРТИНКИ"
                             from: 0.5; to: 3; step: 0.05; unit: "%"; displayScale: 100
                             value: Theme.bgImageZoom
                             onMoved: v => Theme.bgImageZoom = v
                             onCommitted: v => Theme.setHub("bgImageZoom", page.round2(v))
                         }
                         BarSlider {
-                            label: "FADE: TOP OPACITY"
+                            label: "ЗАТУХАНИЕ: СВЕРХУ"
                             from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImageFadeTop
                             onMoved: v => Theme.bgImageFadeTop = v
                             onCommitted: v => Theme.setHub("bgImageFadeTop", page.round2(v))
                         }
                         BarSlider {
-                            label: "FADE: BOTTOM OPACITY"
+                            label: "ЗАТУХАНИЕ: СНИЗУ"
                             from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImageFadeBottom
                             onMoved: v => Theme.bgImageFadeBottom = v
                             onCommitted: v => Theme.setHub("bgImageFadeBottom", page.round2(v))
                         }
                         BarSlider {
-                            label: "POSITION X"
+                            label: "ПОЛОЖЕНИЕ X"
                             from: -1; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImagePosX
                             onMoved: v => Theme.bgImagePosX = v
                             onCommitted: v => Theme.setHub("bgImagePosX", page.round2(v))
                         }
                         BarSlider {
-                            label: "POSITION Y"
+                            label: "ПОЛОЖЕНИЕ Y"
                             from: -1; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImagePosY
                             onMoved: v => Theme.bgImagePosY = v
                             onCommitted: v => Theme.setHub("bgImagePosY", page.round2(v))
                         }
                         BarSlider {
-                            label: "IMAGE BLUR"
+                            label: "РАЗМЫТИЕ КАРТИНКИ"
                             from: 0; to: 1; step: 0.01; unit: "%"; displayScale: 100
                             value: Theme.bgImageBlur
                             onMoved: v => Theme.bgImageBlur = v
@@ -1361,40 +1361,40 @@ Item {
                 topPadding: 2
 
                 SectionHeader {
-                    title: "WINDOWS & GAPS"; key: "windows"
-                    actionLabel: "RESET"
+                    title: "ОКНА И ОТСТУПЫ"; key: "windows"
+                    actionLabel: "СБРОС"
                     onAction: page.resetLook()
                 }
 
                 Card {
-                    GroupLabel { text: "GAPS" }
+                    GroupLabel { text: "ОТСТУПЫ" }
                     Cols {
                         BarSlider {
-                            label: "INNER"
+                            label: "ВНУТРЕННИЙ"
                             from: 0; to: 40; step: 1; unit: " px"
                             value: page.look.gapsIn
                             onMoved: v => page.setLook("gapsIn", v)
                         }
                         BarSlider {
-                            label: "OUTER TOP"
+                            label: "ВНЕШНИЙ СВЕРХУ"
                             from: 0; to: 60; step: 1; unit: " px"
                             value: page.look.gapsTop
                             onMoved: v => page.setLook("gapsTop", v)
                         }
                         BarSlider {
-                            label: "OUTER RIGHT"
+                            label: "ВНЕШНИЙ СПРАВА"
                             from: 0; to: 60; step: 1; unit: " px"
                             value: page.look.gapsRight
                             onMoved: v => page.setLook("gapsRight", v)
                         }
                         BarSlider {
-                            label: "OUTER BOTTOM"
+                            label: "ВНЕШНИЙ СНИЗУ"
                             from: 0; to: 60; step: 1; unit: " px"
                             value: page.look.gapsBottom
                             onMoved: v => page.setLook("gapsBottom", v)
                         }
                         BarSlider {
-                            label: "OUTER LEFT"
+                            label: "ВНЕШНИЙ СЛЕВА"
                             from: 0; to: 60; step: 1; unit: " px"
                             value: page.look.gapsLeft
                             onMoved: v => page.setLook("gapsLeft", v)
@@ -1403,22 +1403,22 @@ Item {
 
                     Divider {}
 
-                    GroupLabel { text: "WINDOWS" }
+                    GroupLabel { text: "ОКНА" }
                     Cols {
                         BarSlider {
-                            label: "BORDER WIDTH"
+                            label: "ТОЛЩИНА ОБВОДКИ"
                             from: 0; to: 8; step: 1; unit: " px"
                             value: page.look.borderSize
                             onMoved: v => page.setLook("borderSize", v)
                         }
                         BarSlider {
-                            label: "ROUNDING"
+                            label: "СКРУГЛЕНИЕ"
                             from: 0; to: 30; step: 1; unit: " px"
                             value: page.look.rounding
                             onMoved: v => page.setLook("rounding", v)
                         }
                         BarChoice {
-                            label: "BORDER STYLE"
+                            label: "СТИЛЬ ОБВОДКИ"
                             enabled: page.look.borderSize > 0
                             options: page.borderStyleOptions
                             current: Theme.hyprBorderStyle
@@ -1427,27 +1427,27 @@ Item {
                     }
                     Note {
                         visible: page.look.borderSize === 0
-                        text: "Set BORDER WIDTH above 0 to see the border style."
+                        text: "Поставь ТОЛЩИНУ ОБВОДКИ больше 0, чтобы увидеть стиль."
                     }
 
                     Cols {
                         cols: 3
                         ToggleRow {
-                            label: "RESIZE ON BORDER"; checked: page.look.resizeOnBorder
+                            label: "РАСТЯГИВАТЬ ЗА КРАЙ"; checked: page.look.resizeOnBorder
                             onToggled: v => page.setLook("resizeOnBorder", v)
                         }
                         ToggleRow {
-                            label: "ALLOW TEARING"; checked: page.look.allowTearing
+                            label: "РАЗРЕШИТЬ ТИРИНГ"; checked: page.look.allowTearing
                             onToggled: v => page.setLook("allowTearing", v)
                         }
                         ToggleRow {
-                            label: "EXPAND TEXTURES"; checked: page.look.expandUndersized
+                            label: "РАСШИРЯТЬ ТЕКСТУРЫ"; checked: page.look.expandUndersized
                             onToggled: v => page.setLook("expandUndersized", v)
                         }
                     }
 
                     BarChoice {
-                        label: "LAYOUT"
+                        label: "РАСКЛАДКА ОКОН"
                         options: page.layoutOptions
                         current: page.look.layout
                         onPicked: v => page.setLook("layout", v)
@@ -1460,30 +1460,30 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "ANIMATIONS & SPEED"; key: "anim" }
+                SectionHeader { title: "АНИМАЦИИ И СКОРОСТЬ"; key: "anim" }
 
                 Card {
                     Cols {
                         BarSlider {
-                            label: "WINDOWS"
+                            label: "ОКНА"
                             from: 1; to: 20; step: 1
                             value: page.look.speedWindows
                             onMoved: v => page.setLook("speedWindows", v)
                         }
                         BarSlider {
-                            label: "BORDER"
+                            label: "ОБВОДКА"
                             from: 1; to: 20; step: 1
                             value: page.look.speedBorder
                             onMoved: v => page.setLook("speedBorder", v)
                         }
                         BarSlider {
-                            label: "FADE"
+                            label: "ЗАТУХАНИЕ"
                             from: 1; to: 20; step: 1
                             value: page.look.speedFade
                             onMoved: v => page.setLook("speedFade", v)
                         }
                         BarSlider {
-                            label: "WORKSPACES"
+                            label: "РАБОЧИЕ СТОЛЫ"
                             from: 1; to: 20; step: 1
                             value: page.look.speedWorkspaces
                             onMoved: v => page.setLook("speedWorkspaces", v)
@@ -1491,7 +1491,7 @@ Item {
                     }
 
                     BarChoice {
-                        label: "WORKSPACE STYLE"
+                        label: "СТИЛЬ РАБОЧИХ СТОЛОВ"
                         options: page.workspaceStyleOptions
                         labels: page.workspaceStyleLabels
                         current: page.look.workspaceStyle
@@ -1505,11 +1505,11 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "BLUR & SHADOWS"; key: "blur" }
+                SectionHeader { title: "РАЗМЫТИЕ И ТЕНИ"; key: "blur" }
 
                 Note {
                     visible: !page.isCollapsed("blur") && page.effectsLevel === "off"
-                    text: "Blur and shadows are switched off in PERFORMANCE; these options apply once they are on."
+                    text: "В режиме ПРОИЗВОДИТЕЛЬНОСТЬ размытие и тени выключены; эти параметры заработают, когда они включены."
                 }
 
                 Card {
@@ -1517,55 +1517,55 @@ Item {
                         enabled: page.effectsLevel !== "off"
 
                         BarSlider {
-                            label: "BLUR SIZE"
+                            label: "РАЗМЕР РАЗМЫТИЯ"
                             from: 1; to: 20; step: 1
                             value: page.look.blurSize
                             onMoved: v => page.setLook("blurSize", v)
                         }
                         BarSlider {
-                            label: "BLUR PASSES"
+                            label: "ПРОХОДЫ РАЗМЫТИЯ"
                             from: 1; to: 6; step: 1
                             value: page.look.blurPasses
                             onMoved: v => page.setLook("blurPasses", v)
                         }
                         BarSlider {
-                            label: "VIBRANCY"
+                            label: "НАСЫЩЕННОСТЬ"
                             from: 0; to: 1; step: 0.05; decimals: 2
                             value: page.look.blurVibrancy
                             onMoved: v => page.setLook("blurVibrancy", v)
                         }
                         BarSlider {
-                            label: "VIBRANCY DARKNESS"
+                            label: "НАСЫЩЕННОСТЬ ТЁМНЫХ"
                             from: 0; to: 1; step: 0.05; decimals: 2
                             value: page.look.blurVibrancyDarkness
                             onMoved: v => page.setLook("blurVibrancyDarkness", v)
                         }
                         BarSlider {
-                            label: "NOISE"
+                            label: "ШУМ"
                             from: 0; to: 1; step: 0.005; decimals: 3
                             value: page.look.blurNoise
                             onMoved: v => page.setLook("blurNoise", v)
                         }
                         BarSlider {
-                            label: "CONTRAST"
+                            label: "КОНТРАСТ"
                             from: 0; to: 2; step: 0.01; decimals: 2
                             value: page.look.blurContrast
                             onMoved: v => page.setLook("blurContrast", v)
                         }
                         BarSlider {
-                            label: "BRIGHTNESS"
+                            label: "ЯРКОСТЬ"
                             from: 0; to: 2; step: 0.01; decimals: 2
                             value: page.look.blurBrightness
                             onMoved: v => page.setLook("blurBrightness", v)
                         }
                         BarSlider {
-                            label: "SHADOW RANGE"
+                            label: "РАЗМЕР ТЕНИ"
                             from: 0; to: 50; step: 1
                             value: page.look.shadowRange
                             onMoved: v => page.setLook("shadowRange", v)
                         }
                         BarSlider {
-                            label: "SHADOW POWER"
+                            label: "СИЛА ТЕНИ"
                             from: 1; to: 4; step: 1
                             value: page.look.shadowPower
                             onMoved: v => page.setLook("shadowPower", v)
@@ -1576,19 +1576,19 @@ Item {
                         enabled: page.effectsLevel !== "off"
 
                         ToggleRow {
-                            label: "IGNORE OPACITY"; checked: page.look.blurIgnoreOpacity
+                            label: "ИГНОРИРОВАТЬ ПРОЗРАЧНОСТЬ"; checked: page.look.blurIgnoreOpacity
                             onToggled: v => page.setLook("blurIgnoreOpacity", v)
                         }
                         ToggleRow {
-                            label: "NEW OPTIMIZATIONS"; checked: page.look.blurNewOptimizations
+                            label: "НОВЫЕ ОПТИМИЗАЦИИ"; checked: page.look.blurNewOptimizations
                             onToggled: v => page.setLook("blurNewOptimizations", v)
                         }
                         ToggleRow {
-                            label: "SPECIAL WORKSPACE"; checked: page.look.blurSpecial
+                            label: "СПЕЦ. РАБОЧИЙ СТОЛ"; checked: page.look.blurSpecial
                             onToggled: v => page.setLook("blurSpecial", v)
                         }
                         ToggleRow {
-                            label: "BLUR POPUPS"; checked: page.look.blurPopups
+                            label: "РАЗМЫВАТЬ ПОПАПЫ"; checked: page.look.blurPopups
                             onToggled: v => page.setLook("blurPopups", v)
                         }
                     }
@@ -1596,11 +1596,11 @@ Item {
                     Divider {}
 
                     // ---- Blur variant (Hyprland 0.57+) ----
-                    GroupLabel { text: "BLUR STYLE" }
+                    GroupLabel { text: "СТИЛЬ РАЗМЫТИЯ" }
 
                     BarChoice {
                         enabled: page.effectsLevel !== "off"
-                        label: "VARIANT"
+                        label: "ВАРИАНТ"
                         options: page.blurVariantOptions
                         labels: page.blurVariantLabels
                         maxCols: 4
@@ -1611,7 +1611,7 @@ Item {
                     Note {
                         text: (page.variantNotes[page.look.blurVariant] ?? "")
                             + (page.look.blurVariant !== "kawase"
-                                ? " Non-default styles can significantly increase GPU and CPU usage, animated ones the most."
+                                ? " Нестандартные стили могут заметно нагружать GPU и CPU, особенно анимированные."
                                 : "")
                     }
 
@@ -1619,13 +1619,13 @@ Item {
                         enabled: page.effectsLevel !== "off"
 
                         ToggleRow {
-                            label: "PROPORTIONAL BLUR"; checked: page.look.blurProportional
+                            label: "ПРОПОРЦИОНАЛЬНОЕ РАЗМЫТИЕ"; checked: page.look.blurProportional
                             onToggled: v => page.setLook("blurProportional", v)
                         }
                     }
                     Note {
                         visible: page.look.blurProportional
-                        text: "Blur strength follows each pixel's opacity (render:use_shader_blur_blend is enabled for you). It can weaken blur on low-opacity panels, so check PANEL BLUR THRESHOLD below."
+                        text: "Сила размытия зависит от прозрачности каждого пикселя (render:use_shader_blur_blend включён автоматически). На сильно прозрачных панелях размытие может ослабнуть — проверь ПОРОГ РАЗМЫТИЯ ПАНЕЛЕЙ ниже."
                     }
 
                     // Sliders for the selected variant
@@ -1668,11 +1668,11 @@ Item {
                         enabled: page.effectsLevel !== "off"
 
                         ToggleRow {
-                            label: "BLUR PANELS"; checked: page.look.blurLayers
+                            label: "РАЗМЫВАТЬ ПАНЕЛИ"; checked: page.look.blurLayers
                             onToggled: v => page.setLook("blurLayers", v)
                         }
                         BarSlider {
-                            label: "PANEL BLUR THRESHOLD"
+                            label: "ПОРОГ РАЗМЫТИЯ ПАНЕЛЕЙ"
                             enabled: page.look.blurLayers
                             from: 0; to: page.blurAlphaCap; step: 0.05; decimals: 2
                             value: page.effectiveBlurAlpha

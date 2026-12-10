@@ -134,7 +134,7 @@ Scope {
     function toggleSettings() { settingsOpen ? closeSettings() : openSettings() }
 
     function sendTest() {
-        Quickshell.execDetached(["notify-send", "Test notification", "Body message"])
+        Quickshell.execDetached(["notify-send", "Тестовое уведомление", "Текст сообщения"])
     }
 
     // ---- persistence ---------------------------------------------------------
@@ -224,7 +224,7 @@ Scope {
 
                     Text {
                         x: 20; y: 10
-                        text: "Notification popup settings"
+                        text: "Настройки всплывающих уведомлений"
                         font.family: root.th.fontFamily
                         font.pixelSize: 14
                         font.bold: true
@@ -232,7 +232,7 @@ Scope {
                     }
                     Text {
                         x: 20; y: 31
-                        text: "Changes are applied to the popup live."
+                        text: "Изменения сразу применяются к уведомлению."
                         font.family: root.th.fontFamily
                         font.pixelSize: 10
                         color: Theme.textDim
@@ -279,28 +279,28 @@ Scope {
                         width: flick.width - 40
 
                         // ---- Size ----
-                        CustomizationSettings.SectionHeader { host: root; text: "Size" }
-                        CustomizationSettings.SliderRow { host: root; key: "popupWidth";  label: "Width" }
-                        CustomizationSettings.SliderRow { host: root; key: "popupHeight"; label: "Height" }
-                        CustomizationSettings.SliderRow { host: root; key: "uiScale";     label: "Scale" }
-                        CustomizationSettings.SliderRow { host: root; key: "radius";      label: "Corner radius" }
+                        CustomizationSettings.SectionHeader { host: root; text: "Размер" }
+                        CustomizationSettings.SliderRow { host: root; key: "popupWidth";  label: "Ширина" }
+                        CustomizationSettings.SliderRow { host: root; key: "popupHeight"; label: "Высота" }
+                        CustomizationSettings.SliderRow { host: root; key: "uiScale";     label: "Масштаб" }
+                        CustomizationSettings.SliderRow { host: root; key: "radius";      label: "Скругление углов" }
 
                         // ---- Text ----
-                        CustomizationSettings.SectionHeader { host: root; text: "Text" }
-                        CustomizationSettings.SliderRow { host: root; key: "textSize"; label: "Text size" }
-                        CustomizationSettings.ToggleRow { host: root; key: "showBody"; label: "Show message text" }
-                        CustomizationSettings.ToggleRow { host: root; key: "showIcon"; label: "Show icon / image" }
+                        CustomizationSettings.SectionHeader { host: root; text: "Текст" }
+                        CustomizationSettings.SliderRow { host: root; key: "textSize"; label: "Размер текста" }
+                        CustomizationSettings.ToggleRow { host: root; key: "showBody"; label: "Показывать текст сообщения" }
+                        CustomizationSettings.ToggleRow { host: root; key: "showIcon"; label: "Показывать значок / картинку" }
 
                         // ---- Appearance ----
-                        CustomizationSettings.SectionHeader { host: root; text: "Appearance" }
-                        CustomizationSettings.SliderRow { host: root; key: "bgOpacity";  label: "Background opacity" }
-                        CustomizationSettings.ToggleRow { host: root; key: "showBorder"; label: "Border" }
+                        CustomizationSettings.SectionHeader { host: root; text: "Внешний вид" }
+                        CustomizationSettings.SliderRow { host: root; key: "bgOpacity";  label: "Непрозрачность фона" }
+                        CustomizationSettings.ToggleRow { host: root; key: "showBorder"; label: "Обводка" }
 
                         // ---- Behavior ----
-                        CustomizationSettings.SectionHeader { host: root; text: "Behavior" }
-                        CustomizationSettings.SliderRow { host: root; key: "showMs"; label: "Display time" }
-                        CustomizationSettings.SliderRow { host: root; key: "animMs"; label: "Animation duration" }
-                        CustomizationSettings.ToggleRow { host: root; key: "hoverPause"; label: "Stay open while hovered" }
+                        CustomizationSettings.SectionHeader { host: root; text: "Поведение" }
+                        CustomizationSettings.SliderRow { host: root; key: "showMs"; label: "Время показа" }
+                        CustomizationSettings.SliderRow { host: root; key: "animMs"; label: "Длительность анимации" }
+                        CustomizationSettings.ToggleRow { host: root; key: "hoverPause"; label: "Не скрывать при наведении" }
                     }
                 }
 
@@ -321,13 +321,13 @@ Scope {
 
                         CustomizationSettings.ActionButton {
                             host: root
-                            label: "Reset all"
+                            label: "Сбросить всё"
                             enabled: root.modified
                             onClicked: root.resetAll()
                         }
                         CustomizationSettings.ActionButton {
                             host: root
-                            label: "Send test"
+                            label: "Отправить тест"
                             onClicked: root.sendTest()
                         }
                     }
@@ -337,7 +337,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.rightMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Done"
+                        label: "Готово"
                         primary: true
                         onClicked: root.closeSettings()
                     }

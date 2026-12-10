@@ -151,23 +151,23 @@ Scope {
 
     // which Theme colour is used as the highlight colour: accent | accent2 | text
     readonly property var accentChoices: [
-        { id: "accent",  label: "Accent" },
-        { id: "accent2", label: "Accent 2" },
-        { id: "text",    label: "Text" }
+        { id: "accent",  label: "Акцент" },
+        { id: "accent2", label: "Акцент 2" },
+        { id: "text",    label: "Текст" }
     ]
 
     // ---- per-element colour sources ------------------------------------------
     // Every element can use any of these. "highlight" follows the Highlight color
     // chosen in settings > Colors (accentSource).
     readonly property var colorChoices: [
-        { id: "highlight", label: "Highlight" },
-        { id: "text",      label: "Text" },
-        { id: "textDim",   label: "Dim text" },
-        { id: "accent",    label: "Accent" },
-        { id: "accent2",   label: "Accent 2" },
-        { id: "bg",        label: "Background" },
-        { id: "black",     label: "Black" },
-        { id: "white",     label: "White" }
+        { id: "highlight", label: "Подсветка" },
+        { id: "text",      label: "Текст" },
+        { id: "textDim",   label: "Приглушённый текст" },
+        { id: "accent",    label: "Акцент" },
+        { id: "accent2",   label: "Акцент 2" },
+        { id: "bg",        label: "Фон" },
+        { id: "black",     label: "Чёрный" },
+        { id: "white",     label: "Белый" }
     ]
 
     readonly property var colorDefaults: ({
@@ -380,12 +380,12 @@ Scope {
     //   logout    nf-md-logout         U+F0343
     //   hibernate nf-md-sleep          U+F04B2
     readonly property var actions: [
-        { name: "shutdown",  label: "Shut down", glyph: "\udb81\udc25", key: "s", danger: true,  cmd: ["systemctl", "poweroff"] },
-        { name: "reboot",    label: "Reboot",    glyph: "\uead2", key: "r", danger: true,  cmd: ["systemctl", "reboot"] },
-        { name: "suspend",   label: "Suspend",   glyph: "\uf186",       key: "z", danger: false, cmd: ["systemctl", "suspend"] },
-        { name: "lock",      label: "Lock",      glyph: "\uf456", key: "l", danger: false, cmd: ["qs", "ipc", "call", "lock", "lock"] },
-        { name: "logout",    label: "Log out",   glyph: "\udb80\udf43", key: "e", danger: true,  dispatch: "hl.dsp.exit()" },
-        { name: "hibernate", label: "Hibernate", glyph: "\udb82\udd01", key: "h", danger: false, cmd: ["systemctl", "hibernate"] }
+        { name: "shutdown",  label: "Выключить", glyph: "\udb81\udc25", key: "s", danger: true,  cmd: ["systemctl", "poweroff"] },
+        { name: "reboot",    label: "Перезагрузка",    glyph: "\uead2", key: "r", danger: true,  cmd: ["systemctl", "reboot"] },
+        { name: "suspend",   label: "Сон",   glyph: "\uf186",       key: "z", danger: false, cmd: ["systemctl", "suspend"] },
+        { name: "lock",      label: "Блокировка",      glyph: "\uf456", key: "l", danger: false, cmd: ["qs", "ipc", "call", "lock", "lock"] },
+        { name: "logout",    label: "Выйти",   glyph: "\udb80\udf43", key: "e", danger: true,  dispatch: "hl.dsp.exit()" },
+        { name: "hibernate", label: "Гибернация", glyph: "\udb82\udd01", key: "h", danger: false, cmd: ["systemctl", "hibernate"] }
     ]
 
     readonly property var visibleActions: actions.filter(function (a) {
@@ -395,21 +395,21 @@ Scope {
     // rows shown in the "Keybinds" section at the end of the settings menu:
     // general keys (one per line) and the per-action keys (shown in a grid)
     readonly property var keybindGeneral: [
-        { keys: "Super + Grave",          desc: "Power menu" },
-        { keys: "Esc / Click outside",    desc: "Close menu / settings" },
-        { keys: "↑ ↓ ← → Tab",            desc: "Move selection" },
-        { keys: "Shift + Tab",            desc: "Move selection back" },
-        { keys: "Home / End",             desc: "First / last action" },
-        { keys: "Enter / Space / LMB",    desc: "Run selected action" },
-        { keys: "C / RMB (any button)",   desc: "Open settings" },
-        { keys: "Tab / Shift + Tab",      desc: "Settings: next / previous control" },
-        { keys: "← → / PgUp PgDn",        desc: "Settings: adjust slider" },
-        { keys: "← → / Space",            desc: "Settings: cycle color" },
-        { keys: "Space / Enter",          desc: "Settings: toggle / press" },
-        { keys: "Drag handle",            desc: "Move the menu" },
-        { keys: "Drag title bar",         desc: "Move the settings window" },
-        { keys: "Shift + Scroll",         desc: "Zoom the settings window" },
-        { keys: "Double-click title",     desc: "Reset settings window" }
+        { keys: "Super + Grave",          desc: "Меню питания" },
+        { keys: "Esc / Клик снаружи",    desc: "Закрыть меню / настройки" },
+        { keys: "↑ ↓ ← → Tab",            desc: "Переместить выбор" },
+        { keys: "Shift + Tab",            desc: "Выбор назад" },
+        { keys: "Home / End",             desc: "Первое / последнее действие" },
+        { keys: "Enter / Пробел / ЛКМ",    desc: "Выполнить выбранное" },
+        { keys: "C / ПКМ (на любой кнопке)",   desc: "Открыть настройки" },
+        { keys: "Tab / Shift + Tab",      desc: "Настройки: следующий / предыдущий элемент" },
+        { keys: "← → / PgUp PgDn",        desc: "Настройки: двигать ползунок" },
+        { keys: "← → / Пробел",            desc: "Настройки: перебор цвета" },
+        { keys: "Пробел / Enter",          desc: "Настройки: переключить / нажать" },
+        { keys: "Тянуть за ручку",            desc: "Переместить меню" },
+        { keys: "Тянуть за заголовок",         desc: "Переместить окно настроек" },
+        { keys: "Shift + колесо",         desc: "Масштаб окна настроек" },
+        { keys: "Двойной клик по заголовку",     desc: "Сбросить окно настроек" }
     ]
     readonly property var keybindActionKeys: actions.map(function (a) {
         return { keys: a.key.toUpperCase(), desc: a.label }
@@ -981,7 +981,7 @@ Scope {
                             allowed: root.showTooltips
                             hovered: dragArea.containsMouse && !root.dragging
                             side: "below"
-                            text: "Drag to move · right-click: settings"
+                            text: "Перетащи для перемещения · ПКМ: настройки"
                         }
                     }
                     Column {
@@ -1130,7 +1130,7 @@ Scope {
                                         side: root.horizontal ? "below" : "left"
                                         text: entry.modelData.label
                                             + " (" + entry.modelData.key.toUpperCase() + ")"
-                                            + " · right-click: settings"
+                                            + " · ПКМ: настройки"
                                     }
                                 }
                             }
@@ -1279,7 +1279,7 @@ Scope {
 
                         Text {
                             x: 20 * settingsWin.u; y: 8 * settingsWin.u
-                            text: "Power menu settings"
+                            text: "Настройки меню питания"
                             font.family: root.th.fontFamily
                             font.pixelSize: root.th.textSizeSection * settingsWin.u
                             font.bold: true
@@ -1287,7 +1287,7 @@ Scope {
                         }
                         Text {
                             x: 20 * settingsWin.u; y: 30 * settingsWin.u
-                            text: "Drag · Tab · Shift+scroll"
+                            text: "Перетащить · Tab · Shift+колесо"
                             font.family: root.th.fontFamily
                             font.pixelSize: root.th.textSizeSmall * settingsWin.u
                             color: Theme.textDim
@@ -1336,7 +1336,7 @@ Scope {
                             // ---------------- GENERAL ----------------
                             Item {
                                 width: contentCol.width; height: hdrGeneral.height
-                                CustomizationSettings.SectionHeader { id: hdrGeneral; host: root; text: "General" }
+                                CustomizationSettings.SectionHeader { id: hdrGeneral; host: root; text: "Общее" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("general") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1351,13 +1351,13 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("general")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.SliderRow { host: root; key: "menuSize"; label: "Scale" }
-                                CustomizationSettings.SliderRow { host: root; key: "animMs"; label: "Animation" }
-                                CustomizationSettings.SliderRow { host: root; key: "tooltipScale"; label: "Tooltip size"; enabled: root.showTooltips }
+                                CustomizationSettings.SliderRow { host: root; key: "menuSize"; label: "Масштаб" }
+                                CustomizationSettings.SliderRow { host: root; key: "animMs"; label: "Анимация" }
+                                CustomizationSettings.SliderRow { host: root; key: "tooltipScale"; label: "Размер подсказок"; enabled: root.showTooltips }
                                 CustomizationSettings.ToggleRow {
                                     host: root
                                     key: "showTooltips"
-                                    label: "Tooltips"
+                                    label: "Подсказки"
                                     checked: root.showTooltips
                                 }
                             }
@@ -1365,7 +1365,7 @@ Scope {
                             // ---------------- LAYOUT & CONTENT ----------------
                             Item {
                                 width: contentCol.width; height: hdrLayout.height
-                                CustomizationSettings.SectionHeader { id: hdrLayout; host: root; text: "Layout & content" }
+                                CustomizationSettings.SectionHeader { id: hdrLayout; host: root; text: "Раскладка и содержимое" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("layout") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1380,28 +1380,28 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("layout")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; key: "horizontal"; label: "Horizontal"; checked: root.horizontal }
-                                CustomizationSettings.ToggleRow { host: root; key: "showIcons"; label: "Icons"; checked: root.showIcons }
-                                CustomizationSettings.ToggleRow { host: root; key: "showLabels"; label: "Labels"; checked: root.showLabels }
+                                CustomizationSettings.ToggleRow { host: root; key: "horizontal"; label: "Горизонтально"; checked: root.horizontal }
+                                CustomizationSettings.ToggleRow { host: root; key: "showIcons"; label: "Значки"; checked: root.showIcons }
+                                CustomizationSettings.ToggleRow { host: root; key: "showLabels"; label: "Подписи"; checked: root.showLabels }
                                 CustomizationSettings.ToggleRow {
                                     host: root
                                     key: "showKeyHints"
-                                    label: "Key hints"
+                                    label: "Подсказки клавиш"
                                     checked: root.showKeyHints
                                     enabled: !root.horizontal
                                 }
-                                CustomizationSettings.ToggleRow { host: root; key: "autoFit"; label: "Auto fit"; checked: root.autoFit }
-                                CustomizationSettings.SliderRow { host: root; key: "itemWidth"; label: "Item width"; enabled: root.autoFit && root.horizontal }
-                                CustomizationSettings.SliderRow { host: root; key: "cardWidth"; label: "Width"; enabled: !(root.autoFit && root.horizontal) }
-                                CustomizationSettings.SliderRow { host: root; key: "itemHeight"; label: "Item height" }
-                                CustomizationSettings.SliderRow { host: root; key: "itemSpacing"; label: "Item spacing" }
-                                CustomizationSettings.SliderRow { host: root; key: "panelPadding"; label: "Panel padding" }
+                                CustomizationSettings.ToggleRow { host: root; key: "autoFit"; label: "Автоподгонка"; checked: root.autoFit }
+                                CustomizationSettings.SliderRow { host: root; key: "itemWidth"; label: "Ширина кнопки"; enabled: root.autoFit && root.horizontal }
+                                CustomizationSettings.SliderRow { host: root; key: "cardWidth"; label: "Ширина"; enabled: !(root.autoFit && root.horizontal) }
+                                CustomizationSettings.SliderRow { host: root; key: "itemHeight"; label: "Высота кнопки" }
+                                CustomizationSettings.SliderRow { host: root; key: "itemSpacing"; label: "Отступ кнопок" }
+                                CustomizationSettings.SliderRow { host: root; key: "panelPadding"; label: "Отступ панели" }
                             }
 
                             // ---------------- VISIBLE ACTIONS ----------------
                             Item {
                                 width: contentCol.width; height: hdrActions.height
-                                CustomizationSettings.SectionHeader { id: hdrActions; host: root; text: "Visible actions" }
+                                CustomizationSettings.SectionHeader { id: hdrActions; host: root; text: "Видимые действия" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("actions") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1431,7 +1431,7 @@ Scope {
                             // ---------------- APPEARANCE ----------------
                             Item {
                                 width: contentCol.width; height: hdrAppearance.height
-                                CustomizationSettings.SectionHeader { id: hdrAppearance; host: root; text: "Appearance" }
+                                CustomizationSettings.SectionHeader { id: hdrAppearance; host: root; text: "Внешний вид" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("appearance") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1446,20 +1446,20 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("appearance")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.SliderRow { host: root; key: "panelRadius"; label: "Panel roundness" }
-                                CustomizationSettings.SliderRow { host: root; key: "itemRadius"; label: "Item roundness" }
-                                CustomizationSettings.SliderRow { host: root; key: "iconSize"; label: "Icon size"; enabled: root.showIcons }
-                                CustomizationSettings.SliderRow { host: root; key: "labelSize"; label: "Label size"; enabled: root.showLabels }
-                                CustomizationSettings.SliderRow { host: root; key: "borderWidth"; label: "Active border" }
-                                CustomizationSettings.SliderRow { host: root; key: "inactiveBorderWidth"; label: "Inactive border" }
-                                CustomizationSettings.SliderRow { host: root; key: "panelOpacity"; label: "Panel opacity" }
-                                CustomizationSettings.SliderRow { host: root; key: "dimOpacity"; label: "Screen dim" }
+                                CustomizationSettings.SliderRow { host: root; key: "panelRadius"; label: "Скругление панели" }
+                                CustomizationSettings.SliderRow { host: root; key: "itemRadius"; label: "Скругление кнопок" }
+                                CustomizationSettings.SliderRow { host: root; key: "iconSize"; label: "Размер значков"; enabled: root.showIcons }
+                                CustomizationSettings.SliderRow { host: root; key: "labelSize"; label: "Размер подписей"; enabled: root.showLabels }
+                                CustomizationSettings.SliderRow { host: root; key: "borderWidth"; label: "Обводка активной" }
+                                CustomizationSettings.SliderRow { host: root; key: "inactiveBorderWidth"; label: "Обводка неактивной" }
+                                CustomizationSettings.SliderRow { host: root; key: "panelOpacity"; label: "Прозрачность панели" }
+                                CustomizationSettings.SliderRow { host: root; key: "dimOpacity"; label: "Затемнение экрана" }
                             }
 
                             // ---------------- BEHAVIOR ----------------
                             Item {
                                 width: contentCol.width; height: hdrBehavior.height
-                                CustomizationSettings.SectionHeader { id: hdrBehavior; host: root; text: "Behavior" }
+                                CustomizationSettings.SectionHeader { id: hdrBehavior; host: root; text: "Поведение" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("behavior") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1474,17 +1474,17 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("behavior")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; key: "confirmDangerous"; label: "Confirm danger"; checked: root.confirmDangerous }
-                                CustomizationSettings.ToggleRow { host: root; key: "wrapNav"; label: "Wrap around"; checked: root.wrapNav }
-                                CustomizationSettings.ToggleRow { host: root; key: "hoverSelect"; label: "Hover selects"; checked: root.hoverSelect }
-                                CustomizationSettings.ToggleRow { host: root; key: "closeOnOutside"; label: "Click outside"; checked: root.closeOnOutside }
-                                CustomizationSettings.ToggleRow { host: root; key: "hoverGrow"; label: "Hover grow"; checked: root.hoverGrow }
+                                CustomizationSettings.ToggleRow { host: root; key: "confirmDangerous"; label: "Подтверждать опасные"; checked: root.confirmDangerous }
+                                CustomizationSettings.ToggleRow { host: root; key: "wrapNav"; label: "По кругу"; checked: root.wrapNav }
+                                CustomizationSettings.ToggleRow { host: root; key: "hoverSelect"; label: "Выбор наведением"; checked: root.hoverSelect }
+                                CustomizationSettings.ToggleRow { host: root; key: "closeOnOutside"; label: "Клик снаружи закрывает"; checked: root.closeOnOutside }
+                                CustomizationSettings.ToggleRow { host: root; key: "hoverGrow"; label: "Увеличение при наведении"; checked: root.hoverGrow }
                             }
 
                             // ---------------- COLORS ----------------
                             Item {
                                 width: contentCol.width; height: hdrColors.height
-                                CustomizationSettings.SectionHeader { id: hdrColors; host: root; text: "Colors" }
+                                CustomizationSettings.SectionHeader { id: hdrColors; host: root; text: "Цвета" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("colors") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1535,7 +1535,7 @@ Scope {
 
                                 Text {
                                     y: 4 * settingsWin.u
-                                    text: "Highlight color"
+                                    text: "Цвет подсветки"
                                     font.family: root.th.fontFamily
                                     font.pixelSize: root.th.textSizeGroup * settingsWin.u
                                     font.bold: true
@@ -1606,13 +1606,13 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("colors")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "panelBgColor"; label: "Panel background" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "panelBgColor"; label: "Фон панели" }
                             }
 
                             // ---------------- INACTIVE ITEMS (folded by default) ----------------
                             Item {
                                 width: contentCol.width; height: hdrInactive.height
-                                CustomizationSettings.SectionHeader { id: hdrInactive; host: root; text: "Inactive items" }
+                                CustomizationSettings.SectionHeader { id: hdrInactive; host: root; text: "Неактивные кнопки" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("inactive") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1627,20 +1627,20 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("inactive")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "itemBgColor"; label: "Background" }
-                                CustomizationSettings.SliderRow { host: root; key: "itemOpacity"; label: "Background opacity" }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "labelColor"; label: "Label color"; enabled: root.showLabels }
-                                CustomizationSettings.SliderRow { host: root; key: "labelOpacity"; label: "Label opacity"; enabled: root.showLabels }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "iconColor"; label: "Icon color"; enabled: root.showIcons }
-                                CustomizationSettings.SliderRow { host: root; key: "iconOpacity"; label: "Icon opacity"; enabled: root.showIcons }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "inactiveBorderColor"; label: "Border color" }
-                                CustomizationSettings.SliderRow { host: root; key: "inactiveBorderOpacity"; label: "Border opacity" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "itemBgColor"; label: "Фон" }
+                                CustomizationSettings.SliderRow { host: root; key: "itemOpacity"; label: "Непрозрачность фона" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "labelColor"; label: "Цвет подписи"; enabled: root.showLabels }
+                                CustomizationSettings.SliderRow { host: root; key: "labelOpacity"; label: "Прозрачность подписи"; enabled: root.showLabels }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "iconColor"; label: "Цвет значка"; enabled: root.showIcons }
+                                CustomizationSettings.SliderRow { host: root; key: "iconOpacity"; label: "Прозрачность значка"; enabled: root.showIcons }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "inactiveBorderColor"; label: "Цвет обводки" }
+                                CustomizationSettings.SliderRow { host: root; key: "inactiveBorderOpacity"; label: "Прозрачность обводки" }
                             }
 
                             // ---------------- ACTIVE ITEMS (folded by default) ----------------
                             Item {
                                 width: contentCol.width; height: hdrActive.height
-                                CustomizationSettings.SectionHeader { id: hdrActive; host: root; text: "Active items" }
+                                CustomizationSettings.SectionHeader { id: hdrActive; host: root; text: "Активные кнопки" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("active") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1655,20 +1655,20 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("active")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "itemBgActiveColor"; label: "Background" }
-                                CustomizationSettings.SliderRow { host: root; key: "hoverBoost"; label: "Background boost" }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "labelActiveColor"; label: "Label color"; enabled: root.showLabels }
-                                CustomizationSettings.SliderRow { host: root; key: "labelActiveOpacity"; label: "Label opacity"; enabled: root.showLabels }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "iconActiveColor"; label: "Icon color"; enabled: root.showIcons }
-                                CustomizationSettings.SliderRow { host: root; key: "iconActiveOpacity"; label: "Icon opacity"; enabled: root.showIcons }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "borderColor"; label: "Border color" }
-                                CustomizationSettings.SliderRow { host: root; key: "borderOpacity"; label: "Border opacity" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "itemBgActiveColor"; label: "Фон" }
+                                CustomizationSettings.SliderRow { host: root; key: "hoverBoost"; label: "Усиление фона" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "labelActiveColor"; label: "Цвет подписи"; enabled: root.showLabels }
+                                CustomizationSettings.SliderRow { host: root; key: "labelActiveOpacity"; label: "Прозрачность подписи"; enabled: root.showLabels }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "iconActiveColor"; label: "Цвет значка"; enabled: root.showIcons }
+                                CustomizationSettings.SliderRow { host: root; key: "iconActiveOpacity"; label: "Прозрачность значка"; enabled: root.showIcons }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "borderColor"; label: "Цвет обводки" }
+                                CustomizationSettings.SliderRow { host: root; key: "borderOpacity"; label: "Прозрачность обводки" }
                             }
 
                             // ---------------- KEY HINTS & CONFIRM (folded by default) ----------------
                             Item {
                                 width: contentCol.width; height: hdrHints.height
-                                CustomizationSettings.SectionHeader { id: hdrHints; host: root; text: "Key hints & confirm" }
+                                CustomizationSettings.SectionHeader { id: hdrHints; host: root; text: "Подсказки клавиш и подтверждение" }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleSection("hints") }
                                 Text {
                                     anchors.right: parent.right; anchors.rightMargin: 4 * settingsWin.u
@@ -1683,12 +1683,12 @@ Scope {
                             Grid {
                                 visible: !root.isCollapsed("hints")
                                 width: parent.width; columns: 2; columnSpacing: 18 * settingsWin.u
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "keyHintColor"; label: "Hint text color"; enabled: !root.horizontal && root.showKeyHints }
-                                CustomizationSettings.SliderRow { host: root; key: "keyHintOpacity"; label: "Hint text opacity"; enabled: !root.horizontal && root.showKeyHints }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "keyHintBgColor"; label: "Hint badge color"; enabled: !root.horizontal && root.showKeyHints }
-                                CustomizationSettings.SliderRow { host: root; key: "keyHintBgOpacity"; label: "Hint badge opacity"; enabled: !root.horizontal && root.showKeyHints }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "pendingColor"; label: "Confirm text / icon" }
-                                CustomizationSettings.ToggleRow { host: root; colorKey: "pendingBorderColor"; label: "Confirm border" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "keyHintColor"; label: "Цвет текста подсказки"; enabled: !root.horizontal && root.showKeyHints }
+                                CustomizationSettings.SliderRow { host: root; key: "keyHintOpacity"; label: "Прозрачность текста подсказки"; enabled: !root.horizontal && root.showKeyHints }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "keyHintBgColor"; label: "Цвет значка подсказки"; enabled: !root.horizontal && root.showKeyHints }
+                                CustomizationSettings.SliderRow { host: root; key: "keyHintBgOpacity"; label: "Прозрачность значка подсказки"; enabled: !root.horizontal && root.showKeyHints }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "pendingColor"; label: "Текст / значок подтверждения" }
+                                CustomizationSettings.ToggleRow { host: root; colorKey: "pendingBorderColor"; label: "Обводка подтверждения" }
                             }
                         }
                     }
@@ -1766,13 +1766,13 @@ Scope {
 
                             CustomizationSettings.ActionButton {
                                 host: root
-                                label: "Reset all"
+                                label: "Сбросить всё"
                                 enabled: root.modified
                                 onClicked: root.resetAll()
                             }
                             CustomizationSettings.ActionButton {
                                 host: root
-                                label: "Reset position"
+                                label: "Сбросить положение"
                                 enabled: root.movedFromDefault
                                 onClicked: root.resetPosition()
                             }
@@ -1783,7 +1783,7 @@ Scope {
                             anchors.right: parent.right
                             anchors.rightMargin: 20 * settingsWin.u
                             anchors.verticalCenter: parent.verticalCenter
-                            label: "Done"
+                            label: "Готово"
                             primary: true
                             onClicked: root.closeSettings()
                         }

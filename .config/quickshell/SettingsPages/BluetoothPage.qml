@@ -42,7 +42,7 @@ Item {
         if (!page.adapter || !page.powered || rescanTimer.running || BluetoothState.linkBusy)
             return
         page.adapter.discovering = false
-        setStatus("Refreshing devices...")
+        setStatus("Обновление устройств...")
         rescanTimer.restart()
     }
 
@@ -56,19 +56,19 @@ Item {
         var name = dev.name || dev.address || "device"
 
         if (dev.state === BluetoothDeviceState.Connected) {
-            setStatus("Disconnecting " + name + "...")
+            setStatus("Отключение " + name + "...")
             BluetoothState.forget(dev.address)
             dev.disconnect()
             return
         }
 
         if (dev.state === BluetoothDeviceState.Connecting) {
-            setStatus("Connecting to " + name + "...")
+            setStatus("Подключение к " + name + "...")
             return
         }
 
         if (dev.state === BluetoothDeviceState.Disconnecting) {
-            setStatus("Disconnecting " + name + "...")
+            setStatus("Отключение " + name + "...")
             return
         }
 
@@ -79,13 +79,13 @@ Item {
 
         if (!BluetoothState.isPaired(dev)) {
             if (BluetoothState.pairDevice(dev))
-                setStatus("Pairing with " + name + "...")
+                setStatus("Сопряжение с " + name + "...")
             else
-                setStatus("Another device is still pairing")
+                setStatus("Другое устройство ещё сопрягается")
             return
         }
 
-        setStatus("Connecting to " + name + "...")
+        setStatus("Подключение к " + name + "...")
         dev.trusted = true
         dev.connect()
     }
@@ -106,17 +106,17 @@ Item {
 
     function actionLabel(dev) {
         if (!dev) return ""
-        if (dev.pairing) return "PAIRING..."
+        if (dev.pairing) return "СОПРЯЖЕНИЕ..."
 
         switch (dev.state) {
         case BluetoothDeviceState.Connected:
-            return "DISCONNECT"
+            return "ОТКЛЮЧИТЬ"
         case BluetoothDeviceState.Connecting:
-            return "CONNECTING..."
+            return "ПОДКЛЮЧЕНИЕ..."
         case BluetoothDeviceState.Disconnecting:
-            return "DISCONNECTING..."
+            return "ОТКЛЮЧЕНИЕ..."
         default:
-            return BluetoothState.isPaired(dev) ? "CONNECT" : "PAIR"
+            return BluetoothState.isPaired(dev) ? "ПОДКЛЮЧИТЬ" : "СОПРЯЧЬ"
         }
     }
 
@@ -314,7 +314,7 @@ Item {
     Connections {
         target: BluetoothState
         function onPairingFinished(name, ok) {
-            page.setStatus(ok ? "Paired with " + name : "Pairing failed: " + name)
+            page.setStatus(ok ? "Сопряжено с " + name : "Сопряжение не удалось: " + name)
         }
     }
     // ── Discovery lifecycle ───────────────────────────────────
@@ -424,7 +424,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: page.powered ? "BLUETOOTH ON" : "BLUETOOTH OFF"
+                                text: page.powered ? "BLUETOOTH ВКЛ" : "BLUETOOTH ВЫКЛ"
                                 color: page.powered ? Theme.accent : Theme.textFaint
                                 font.family: page.mono
                                 font.pixelSize: Theme.textSizeSmall
@@ -476,27 +476,27 @@ Item {
 
             // ── Devices block ────────────────────────────────
             SectionHeader {
-                label: "DEVICES"
+                label: "УСТРОЙСТВА"
                 badges: page.powered ? [repeater.count + ""] : []
             }
 
             EmptyState {
                 visible: !page.adapter
                 icon: page.icBluetooth
-                title: "NO BLUETOOTH ADAPTER"
+                title: "НЕТ BLUETOOTH-АДАПТЕРА"
             }
 
             EmptyState {
                 visible: !!page.adapter && !page.powered
                 icon: page.icBluetooth
-                title: "BLUETOOTH IS OFF"
+                title: "BLUETOOTH ВЫКЛЮЧЕН"
             }
 
             EmptyState {
                 visible: page.powered && repeater.count === 0
                 icon: page.icScan
-                title: "SCANNING FOR DEVICES..."
-                hint: "Devices will appear here."
+                title: "ПОИСК УСТРОЙСТВ..."
+                hint: "Устройства появятся здесь."
             }
 
             Column {
@@ -558,7 +558,7 @@ Item {
 
                             TextButton {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "UNPAIR"
+                                text: "ЗАБЫТЬ"
                                 onClicked: page.removeDevice(card.modelData)
                             }
                         }

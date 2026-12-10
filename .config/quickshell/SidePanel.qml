@@ -123,9 +123,9 @@ Scope {
     property string panelSide: "auto"
     property string defaultView: "last"       // last | calendar | weather
     readonly property var accentChoices: [
-        { id: "accent",  label: "Accent" },
-        { id: "accent2", label: "Accent 2" },
-        { id: "text",    label: "Text" }
+        { id: "accent",  label: "Акцент" },
+        { id: "accent2", label: "Акцент 2" },
+        { id: "text",    label: "Текст" }
     ]
     function accentColorOf(id) {
         switch (id) {
@@ -144,10 +144,10 @@ Scope {
     readonly property var allActions: [
         { name: "wifi",   label: "Wi-Fi",          short: "Wi-Fi" },
         { name: "bt",     label: "Bluetooth",      short: "Bluetooth" },
-        { name: "dnd",    label: "Do not disturb", short: "DND" },
-        { name: "game",   label: "Game mode",      short: "Game" },
-        { name: "night",  label: "Night light",    short: "Night" },
-        { name: "bright", label: "Brightness",     short: "Brightness" }
+        { name: "dnd",    label: "Не беспокоить", short: "DND" },
+        { name: "game",   label: "Игровой режим",      short: "Игра" },
+        { name: "night",  label: "Ночной режим",    short: "Ночь" },
+        { name: "bright", label: "Яркость",     short: "Яркость" }
     ]
     property var hiddenNames: ["bright"]
     readonly property var visibleTiles: allActions.filter(a => hiddenNames.indexOf(a.name) < 0)
@@ -586,12 +586,12 @@ Scope {
     }
     function subText(name) {
         switch (name) {
-        case "wifi":  return wifiOn ? "ON" : "OFF"
-        case "bt":    return !btOn ? "OFF" : (btConnecting ? "Connecting…" : (btConnected ? "Connected" : "ON"))
-        case "dnd":   return dnd ? "ON" : "OFF"
-        case "night":  return nightOn ? nightTemp + " K" : "OFF"
+        case "wifi":  return wifiOn ? "ВКЛ" : "ВЫКЛ"
+        case "bt":    return !btOn ? "ВЫКЛ" : (btConnecting ? "Подключение…" : (btConnected ? "Подключено" : "ВКЛ"))
+        case "dnd":   return dnd ? "ВКЛ" : "ВЫКЛ"
+        case "night":  return nightOn ? nightTemp + " K" : "ВЫКЛ"
         case "bright": return Math.round(brightness * 100) + "%"
-        case "game":  return gameOn ? "ON" : "OFF"
+        case "game":  return gameOn ? "ВКЛ" : "ВЫКЛ"
         }
         return ""
     }
@@ -853,7 +853,7 @@ Scope {
 
     function imgSrc(p) { return !p ? "" : (p.startsWith("/") ? "file://" + p : p); }
     function canExpand(body) { return body.length > 70 || body.indexOf("\n") >= 0; }
-    function groupKey(app) { return app && app !== "" ? app : "Other"; }
+    function groupKey(app) { return app && app !== "" ? app : "Другое"; }
 
     function guessKind(app, summary) {
         const s = ((app || "") + " " + (summary || "")).toLowerCase()
@@ -1072,7 +1072,7 @@ function openApp(n) {
             if (total > groupLimit) {
                 rows.append({
                     rowType: "pager", groupName: name,
-                    summary: (off + 1) + "–" + end + " of " + total, body: "", appName: "",
+                    summary: (off + 1) + "–" + end + " из " + total, body: "", appName: "",
                     appIcon: "", image: "", time: 0,
                     hIndex: off, grpCount: total, collapsed: false,
                     expanded: false, rowKey: ""
@@ -1242,7 +1242,7 @@ function openApp(n) {
     property bool bat15: false
 
     function notifyBat(urgency, icon, title, pct) {
-        Quickshell.execDetached(["notify-send", "-a", "Battery", "-u", urgency, "-i", icon, title, "Battery is at " + Math.round(pct) + "%"])
+        Quickshell.execDetached(["notify-send", "-a", "Battery", "-u", urgency, "-i", icon, title, "Заряд батареи: " + Math.round(pct) + "%"])
     }
     function checkBattery() {
         if (!UPower.displayDevice.ready) return
@@ -1251,8 +1251,8 @@ function openApp(n) {
         if (lastBat < 0) { lastBat = p; return }
         if (p > 20) bat20 = false
         if (p > 15) bat15 = false
-        if (!bat20 && lastBat > 20 && p <= 20) { bat20 = true; notifyBat("normal", "battery-caution", "Battery Low", p) }
-        if (!bat15 && lastBat > 15 && p <= 15) { bat15 = true; notifyBat("critical", "battery-empty", "Battery Critical", p) }
+        if (!bat20 && lastBat > 20 && p <= 20) { bat20 = true; notifyBat("normal", "battery-caution", "Низкий заряд батареи", p) }
+        if (!bat15 && lastBat > 15 && p <= 15) { bat15 = true; notifyBat("critical", "battery-empty", "Критический заряд батареи", p) }
         lastBat = p
     }
     Connections {
@@ -1605,7 +1605,7 @@ function openApp(n) {
                                         IconBtn {
                                             base: 22
                                             icon: wrapper.copied ? root.icCheck : root.icCopy
-                                            tip: "Copy"
+                                            tip: "Копировать"
                                             onClicked: {
                                                 root.copyText(wrapper.modelData.summary, wrapper.modelData.body)
                                                 wrapper.copied = true
@@ -1616,7 +1616,7 @@ function openApp(n) {
                                             base: 22
                                             visible: root.canExpand(wrapper.modelData.body)
                                             icon: wrapper.expanded ? root.icUp : root.icDown
-                                            tip: wrapper.expanded ? "Collapse" : "Expand"
+                                            tip: wrapper.expanded ? "Свернуть" : "Развернуть"
                                             onClicked: wrapper.expanded = !wrapper.expanded
                                         }
                                     }
@@ -1885,7 +1885,7 @@ function openApp(n) {
                                             anchors { left: parent.left; leftMargin: root.px(8); verticalCenter: parent.verticalCenter }
                                             sz: 13
                                             font.bold: true
-                                            text: (root.notifTitleUpper ? "NOTIFICATIONS" : "Notifications") + (history.count > 0 ? "  " + history.count : "")
+                                            text: (root.notifTitleUpper ? "УВЕДОМЛЕНИЯ" : "Уведомления") + (history.count > 0 ? "  " + history.count : "")
                                         }
                                         Row {
                                             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -1893,7 +1893,7 @@ function openApp(n) {
                                             IconBtn {
                                                 visible: false
                                                 icon: root.soundEnabled ? "󰕾" : "󰖁"
-                                                tip: "Sound: " + (root.soundEnabled ? "ON" : "OFF")
+                                                tip: "Звук: " + (root.soundEnabled ? "ВКЛ" : "ВЫКЛ")
                                                 rest: root.soundEnabled ? 0.08 : 0.3
                                                 onClicked: root.toggleSound()
                                             }
@@ -1932,7 +1932,7 @@ function openApp(n) {
                                             sz: 11
                                             horizontalAlignment: Text.AlignHCenter
                                             verticalAlignment: Text.AlignVCenter
-                                            text: "No notifications"
+                                            text: "Нет уведомлений"
                                             color: Theme.textDim
                                         }
 
@@ -2072,7 +2072,7 @@ function openApp(n) {
                                                             base: 18
                                                             rest: 0.06
                                                             icon: root.icUp
-                                                            tip: "Newer"
+                                                            tip: "Новее"
                                                             opacity: rowItem.hIndex > 0 ? 1 : 0.3
                                                             onClicked: root.scrollGroup(rowItem.groupName, -1)
                                                         }
@@ -2080,7 +2080,7 @@ function openApp(n) {
                                                             base: 18
                                                             rest: 0.06
                                                             icon: root.icDown
-                                                            tip: "Older"
+                                                            tip: "Старее"
                                                             opacity: rowItem.hIndex + root.groupLimit < rowItem.grpCount ? 1 : 0.3
                                                             onClicked: root.scrollGroup(rowItem.groupName, 1)
                                                         }
@@ -2184,14 +2184,14 @@ function openApp(n) {
                                                                     rest: 0.0
                                                                     visible: root.canExpand(rowItem.body)
                                                                     icon: rowItem.expanded ? root.icUp : root.icDown
-                                                                    tip: rowItem.expanded ? "Collapse" : "Expand"
+                                                                    tip: rowItem.expanded ? "Свернуть" : "Развернуть"
                                                                     onClicked: root.toggleExpand(rowItem.index, rowItem.rowKey)
                                                                 }
                                                                 IconBtn {
                                                                     base: 20
                                                                     rest: 0.0
                                                                     icon: rowItem.copied ? root.icCheck : root.icCopy
-                                                                    tip: "Copy"
+                                                                    tip: "Копировать"
                                                                     onClicked: {
                                                                         root.copyText(rowItem.summary, rowItem.body)
                                                                         rowItem.copied = true
@@ -2202,7 +2202,7 @@ function openApp(n) {
                                                                     base: 20
                                                                     rest: 0.0
                                                                     icon: "󰅖"
-                                                                    tip: "Remove"
+                                                                    tip: "Удалить"
                                                                     hot: 0.25
                                                                     onClicked: root.removeHistory(rowItem.hIndex)
                                                                 }

@@ -101,20 +101,20 @@ Item {
     property string city: ""
 
     readonly property var wxNames: ({
-        0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-        45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
-        56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
-        66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
-        77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Heavy showers",
-        85: "Snow showers", 86: "Snow showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm"
+        0: "Ясно", 1: "Преимущественно ясно", 2: "Переменная облачность", 3: "Пасмурно",
+        45: "Туман", 48: "Туман", 51: "Слабая морось", 53: "Морось", 55: "Сильная морось",
+        56: "Ледяная морось", 57: "Ледяная морось", 61: "Небольшой дождь", 63: "Дождь", 65: "Сильный дождь",
+        66: "Ледяной дождь", 67: "Ледяной дождь", 71: "Небольшой снег", 73: "Снег", 75: "Сильный снег",
+        77: "Снежная крупа", 80: "Ливень", 81: "Ливень", 82: "Сильный ливень",
+        85: "Снегопад", 86: "Снегопад", 95: "Гроза", 96: "Гроза", 99: "Гроза"
     })
     readonly property string condText: {
-        if (shownCode === 0) return shownDay ? "Sunny" : "Clear"
-        if (shownCode === 1) return shownDay ? "Mostly sunny" : "Mostly clear"
-        if (shownCode === 3) return "Cloudy"
+        if (shownCode === 0) return shownDay ? "Солнечно" : "Ясно"
+        if (shownCode === 1) return shownDay ? "В основном солнечно" : "В основном ясно"
+        if (shownCode === 3) return "Облачно"
         return wxNames[shownCode] ?? ""
     }
-    readonly property string windText: Math.round(useF ? windKmh * 0.621371 : windKmh) + (useF ? " mph" : " km/h")
+    readonly property string windText: Math.round(useF ? windKmh * 0.621371 : windKmh) + (useF ? " миль/ч" : " km/h")
 
     function glyphFor(c, day) {
         if (c === 0 || c === 1) return day ? "\uDB81\uDD99" : "\uDB81\uDD94"
@@ -551,7 +551,7 @@ Item {
                         base: 24
                         rest: 0
                         icon: cw.icLeft
-                        tip: "Previous month (PgUp)"
+                        tip: "Предыдущий месяц (PgUp)"
                         onClicked: cw.monthOffsetRequested(cw.monthOffset - 1)
                     }
                     Item {
@@ -582,7 +582,7 @@ Item {
                         base: 24
                         rest: 0
                         icon: cw.icRight
-                        tip: "Next month (PgDn)"
+                        tip: "Следующий месяц (PgDn)"
                         onClicked: cw.monthOffsetRequested(cw.monthOffset + 1)
                     }
                 }
@@ -777,7 +777,7 @@ Item {
                                 Text {
                                     visible: textIn.text === "" && !textIn.inputMethodComposing
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: "Remind me to… (Enter)"
+                                    text: "Напомнить… (Enter)"
                                     font.family: Theme.fontFamily
                                     font.pixelSize: cw.fs(11)
                                     color: Theme.textDim
@@ -807,7 +807,7 @@ Item {
                     visible: !cw.wxOk
                     sz: 11
                     color: Theme.textDim
-                    text: cw.wxState === "error" ? "Weather unavailable" : "Loading weather…"
+                    text: cw.wxState === "error" ? "Погода недоступна" : "Загрузка погоды…"
                 }
 
                 Column {
@@ -860,10 +860,10 @@ Item {
                             columns: 2
                             columnSpacing: cw.px(14)
                             rowSpacing: cw.px(8)
-                            Stat { glyph: "\uDB81\uDD9D"; value: Math.round((cw.sel ? cw.sel.wind : cw.windKmh) * (cw.useF ? 0.621371 : 1)) + (cw.useF ? " mph" : " km/h"); label: "WIND" }
-                            Stat { glyph: "\uDB81\uDD8E"; value: (cw.sel ? cw.sel.hum : cw.humidity) + "%"; label: "HUMIDITY" }
-                            Stat { glyph: "\uDB81\uDD97"; value: (cw.sel ? cw.sel.rain : cw.rainPct) + "%"; label: "RAIN" }
-                            Stat { glyph: "\uDB81\uDD0F"; value: cw.fmtT(cw.sel ? cw.sel.feels : cw.feelsC); label: "FEELS" }
+                            Stat { glyph: "\uDB81\uDD9D"; value: Math.round((cw.sel ? cw.sel.wind : cw.windKmh) * (cw.useF ? 0.621371 : 1)) + (cw.useF ? " миль/ч" : " km/h"); label: "ВЕТЕР" }
+                            Stat { glyph: "\uDB81\uDD8E"; value: (cw.sel ? cw.sel.hum : cw.humidity) + "%"; label: "ВЛАЖНОСТЬ" }
+                            Stat { glyph: "\uDB81\uDD97"; value: (cw.sel ? cw.sel.rain : cw.rainPct) + "%"; label: "ОСАДКИ" }
+                            Stat { glyph: "\uDB81\uDD0F"; value: cw.fmtT(cw.sel ? cw.sel.feels : cw.feelsC); label: "ОЩУЩАЕТСЯ" }
                         }
                     }
                     // ---- temperature graph (next 16 hours) ----

@@ -16,7 +16,7 @@ import QtQuick
 //
 // The component does NOT write `value` itself: bind it and handle `moved`
 //   ValueSlider {
-//       label: "SCALE"; from: 0.5; to: 2; step: 0.05; unit: "×"; decimals: 2
+//       label: "МАСШТАБ"; from: 0.5; to: 2; step: 0.05; unit: "×"; decimals: 2
 //       value: myThing.scale
 //       onMoved: v => myThing.scale = v
 //   }
@@ -37,7 +37,7 @@ Item {
     property real displayScale: 1
     property int decimals: 0
     property string zeroText: ""       // shown instead of the number when value is 0 (e.g. "AUTO")
-    property string displayText: ""    // if set, shown instead of the number (e.g. "MUTED"); typing still edits the real value
+    property string displayText: ""    // if set, shown instead of the number (e.g. "БЕЗ ЗВУКА"); typing still edits the real value
 
     // ---- layout ----
     property bool inline: false        // single row: [track] [value]; the label is not shown

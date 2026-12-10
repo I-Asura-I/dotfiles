@@ -38,21 +38,21 @@ Item {
     // ---- Tooltip texts ----
     readonly property string tipUpdateSh:
         "update.sh (keeps my changes)\n"
-        + "Pulls upstream automatically, keeping your local edits (your side wins conflicts). "
-        + "Never overwrites customized files in ~/.config, and lists any it kept."
+        + "Автоматически подтягивает обновления автора, сохраняя твои правки (при конфликтах побеждают твои). "
+        + "Никогда не перезаписывает изменённые файлы в ~/.config и показывает, какие сохранил."
     readonly property string tipUpdate2Sh:
         "update2.sh (repo is source of truth)\n"
-        + "Pulls upstream automatically. If your local repo diverged, your work is saved to a backup branch/stash "
-        + "and upstream wins. Replaces real files in the way (backed up to ~/.config-backups). "
-        + "Personal files (fastfetch, cava, rofi config, themes...) are kept."
+        + "Автоматически подтягивает обновления автора. Если твой репозиторий разошёлся, твоя работа сохраняется в резервную ветку/stash, "
+        + "и побеждает версия автора. Мешающие файлы заменяются (копия в ~/.config-backups). "
+        + "Личные файлы (fastfetch, cava, конфиг rofi, темы...) сохраняются."
     readonly property string tipRunButton:
         ""
 
     function countLabel(n) {
-        if (n === -2) return "CHECKING…"
+        if (n === -2) return "ПРОВЕРКА…"
         if (n === -1) return "N/A"
-        if (n === 0)  return "UP TO DATE"
-        return n + " PENDING"
+        if (n === 0)  return "АКТУАЛЬНО"
+        return n + " ОЖИДАЕТ"
     }
     function countColor(n) {
         if (n > 0) return Theme.accent2
@@ -62,11 +62,11 @@ Item {
     // Dotfiles status text. "NEW UPDATE" with local commits means the history diverged;
     // the updater's --pull reconciles that automatically.
     readonly property string dotfilesLabel: {
-        if (dotfilesBehind === -2) return "CHECKING…"
+        if (dotfilesBehind === -2) return "ПРОВЕРКА…"
         if (dotfilesBehind === -1) return "N/A"
-        if (dotfilesBehind > 0 && dotfilesAhead > 0) return "NEW UPDATE"
-        if (dotfilesBehind > 0) return dotfilesBehind + " PENDING"
-        return "UP TO DATE"
+        if (dotfilesBehind > 0 && dotfilesAhead > 0) return "ЕСТЬ ОБНОВЛЕНИЕ"
+        if (dotfilesBehind > 0) return dotfilesBehind + " ОЖИДАЕТ"
+        return "АКТУАЛЬНО"
     }
     readonly property bool dotfilesAttention: dotfilesBehind > 0
 
@@ -77,7 +77,7 @@ Item {
         return [terminal, "--title", title, "bash", "-c", full]
     }
     function run(title, script) {
-        page.statusText = title.toUpperCase() + " LAUNCHED"
+        page.statusText = title.toUpperCase() + " ЗАПУЩЕНО"
         Quickshell.execDetached(inTerminal(title, script))
         refreshTimer.restart()
     }
@@ -167,7 +167,7 @@ Item {
         id: runner
         property string title: ""
         onExited: exitCode => {
-            page.statusText = runner.title.toUpperCase() + " FINISHED"
+            page.statusText = runner.title.toUpperCase() + " ЗАВЕРШЕНО"
             refreshTimer.restart()
         }
     }
@@ -390,7 +390,7 @@ Item {
             SmallButton {
                 visible: ur.showButton
                 width: 90
-                label: "UPDATE"
+                label: "ОБНОВИТЬ"
                 buttonEnabled: ur.buttonEnabled && !runner.running
                 onClicked: ur.run()
             }
@@ -427,7 +427,7 @@ Item {
             spacing: 14
 
             Text {
-                text: "UPDATES"; color: Theme.text
+                text: "ОБНОВЛЕНИЯ"; color: Theme.text
                 font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
             }
 
@@ -443,13 +443,13 @@ Item {
 
                     SectionTitle {
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                        text: "SYSTEM PACKAGES"
+                        text: "СИСТЕМНЫЕ ПАКЕТЫ"
                     }
 
                     SmallButton {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         width: 90; height: 24
-                        label: "REFRESH"
+                        label: "ОБНОВИТЬ СПИСОК"
                         onClicked: page.refresh()
                     }
                 }
@@ -459,37 +459,37 @@ Item {
                         width: parent.width; spacing: 10
 
                         UpdateRow {
-                            label: "PACMAN"; detail: "official repos"
+                            label: "PACMAN"; detail: "официальные репозитории"
                             count: page.pacmanCount
-                            onRun: page.run("Pacman update", page.pacmanScript)
+                            onRun: page.run("Обновление pacman", page.pacmanScript)
                         }
 
                         UpdateRow {
                             label: "AUR"
-                            detail: page.aurHelper !== "" ? "via " + page.aurHelper : "no helper found"
+                            detail: page.aurHelper !== "" ? "через " + page.aurHelper : "помощник не найден"
                             count: page.aurCount
                             buttonEnabled: page.aurHelper !== ""
-                            onRun: page.run("AUR update", page.aurScript())
+                            onRun: page.run("Обновление AUR", page.aurScript())
                         }
 
                         UpdateRow {
-                            label: "FLATPAK"; detail: "apps & runtimes"
+                            label: "FLATPAK"; detail: "приложения и среды"
                             count: page.flatpakCount
                             buttonEnabled: page.flatpakCount !== -1
-                            onRun: page.run("Flatpak update", page.flatpakScript)
+                            onRun: page.run("Обновление Flatpak", page.flatpakScript)
                         }
                     }
 
                     Column {
                         width: parent.width; spacing: 8
 
-                        GroupLabel { text: "EVERYTHING" }
+                        GroupLabel { text: "ВСЁ СРАЗУ" }
 
                         SmallButton {
                             width: parent.width
-                            label: "UPDATE ALL (PACMAN + AUR + FLATPAK)"
+                            label: "ОБНОВИТЬ ВСЁ (PACMAN + AUR + FLATPAK)"
                             buttonEnabled: !runner.running
-                            onClicked: page.run("Full system update", page.allScript())
+                            onClicked: page.run("Полное обновление системы", page.allScript())
                         }
                     }
                 }
@@ -506,13 +506,13 @@ Item {
 
                     SectionTitle {
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                        text: "DESKTOP"
+                        text: "РАБОЧЕЕ ОКРУЖЕНИЕ"
                     }
 
                     SmallButton {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         width: 90; height: 24
-                        label: "REFRESH"
+                        label: "ОБНОВИТЬ СПИСОК"
                         onClicked: page.refresh()
                     }
                 }
@@ -532,8 +532,8 @@ Item {
                             visible: page.dotfilesBehind > 0 && page.dotfilesAhead > 0
                             width: parent.width
                             wrapMode: Text.WordWrap
-                            text: page.dotfilesBehind + " behind, " + page.dotfilesAhead
-                                  + " ahead of upstream. The updater will reconcile this automatically."
+                            text: page.dotfilesBehind + " позади, " + page.dotfilesAhead
+                                  + " впереди автора. Обновлятор сам это согласует."
                             color: Theme.textDim
                             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeSmall
                         }
@@ -542,7 +542,7 @@ Item {
                     Column {
                         width: parent.width; spacing: 8
 
-                        GroupLabel { text: "UPDATER" }
+                        GroupLabel { text: "ОБНОВЛЯТОР" }
 
                         Row {
                             id: updaterRow
@@ -571,9 +571,9 @@ Item {
                         width: parent.width
                         tip: page.tipRunButton
                         current: page.dotfilesAttention
-                        label: page.dotfilesBehind > 0 ? "UPDATE DESKTOP (" + page.dotfilesBehind + ")" : "UPDATE DESKTOP"
+                        label: page.dotfilesBehind > 0 ? "ОБНОВИТЬ ОКРУЖЕНИЕ (" + page.dotfilesBehind + ")" : "ОБНОВИТЬ ОКРУЖЕНИЕ"
                         buttonEnabled: !runner.running
-                        onClicked: page.run("Desktop setup update", page.desktopScript())
+                        onClicked: page.run("Обновление окружения", page.desktopScript())
                     }
                 }
 

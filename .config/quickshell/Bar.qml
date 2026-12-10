@@ -463,13 +463,13 @@ Scope {
     }
     readonly property string batTip: {
         if (batTest)
-            return "Battery " + batPct + "% · " + (batCharging ? "charging" : "on battery") + " · test mode";
+            return "Батарея " + batPct + "% · " + (batCharging ? "charging" : "от батареи") + " · тестовый режим";
         if (battery === null) return "";
         const t = batCharging ? battery.timeToFull : battery.timeToEmpty;
-        const st = battery.state === UPowerDeviceState.FullyCharged ? "fully charged"
-                 : batCharging ? "charging" : "on battery";
-        return "Battery " + batPct + "% · " + st
-            + (t > 0 ? " · " + fmtTime(t) + (batCharging ? " to full" : " left") : "");
+        const st = battery.state === UPowerDeviceState.FullyCharged ? "полностью заряжена"
+                 : batCharging ? "charging" : "от батареи";
+        return "Батарея " + batPct + "% · " + st
+            + (t > 0 ? " · " + fmtTime(t) + (batCharging ? " до полной" : " осталось") : "");
     }
     readonly property bool hasBt: Bluetooth.defaultAdapter !== null
     readonly property bool btOn: Bluetooth.defaultAdapter ? Bluetooth.defaultAdapter.enabled : false
@@ -492,35 +492,35 @@ Scope {
     readonly property string btGlyph: !btOn ? "\uEA37"
     : btConnectedNames.length > 0 ? "\uECEA"
     : "\uEA37"
-    readonly property string btTip: !btOn ? "Bluetooth: off"
-    : btConnecting ? "Bluetooth: connecting…"
+    readonly property string btTip: !btOn ? "Bluetooth: выкл"
+    : btConnecting ? "Bluetooth: подключение…"
     : btConnectedNames.length > 0 ? "Bluetooth: " + btConnectedNames.join(", ")
-    : "Bluetooth: on, no devices connected"
+    : "Bluetooth: вкл, устройств нет"
     readonly property var moduleDefs: [
-        { id: "clock",    l: "Clock" },
+        { id: "clock",    l: "Часы" },
         { id: "cpu",      l: "CPU" },
         { id: "ram",      l: "RAM" },
         { id: "gpu",      l: "GPU" },
-        { id: "cputemp",  l: "CPU temperature" },
-        { id: "gputemp",  l: "GPU temperature" },
-        { id: "ws",       l: "Workspaces" },
-        { id: "tasks",    l: "Open apps" },
-        { id: "tray",     l: "System tray" },
-        { id: "media",    l: "Media" },
-        { id: "volume",   l: "Volume" },
-        { id: "bright",   l: "Brightness" },
-        { id: "night",    l: "Night light" },
-        { id: "battery",  l: "Battery" },
+        { id: "cputemp",  l: "Температура CPU" },
+        { id: "gputemp",  l: "Температура GPU" },
+        { id: "ws",       l: "Рабочие столы" },
+        { id: "tasks",    l: "Открытые приложения" },
+        { id: "tray",     l: "Системный трей" },
+        { id: "media",    l: "Медиа" },
+        { id: "volume",   l: "Громкость" },
+        { id: "bright",   l: "Яркость" },
+        { id: "night",    l: "Ночной режим" },
+        { id: "battery",  l: "Батарея" },
         { id: "bt",       l: "Bluetooth" },
-        { id: "net",      l: "Network" },
-        { id: "netspeed", l: "Net speed" },
-        { id: "weather",  l: "Weather" },
-        { id: "notif",    l: "Notifications", cmd: "qs ipc call notifications toggle", g: "\uDB80\uDC9C",
-                                              tip: "Notifications", hint: "Toggle notification panel" },
-        { id: "settings", l: "Settings",      cmd: "qs ipc call settings toggle", g: "\uDB81\uDC93",
-                                              tip: "Settings", hint: "Open settings" },
-        { id: "power",    l: "Power",         cmd: "qs ipc call powermenu toggle", g: "\uDB81\uDC25",
-                                              tip: "Power menu", hint: "Open" }
+        { id: "net",      l: "Сеть" },
+        { id: "netspeed", l: "Скорость сети" },
+        { id: "weather",  l: "Погода" },
+        { id: "notif",    l: "Уведомления", cmd: "qs ipc call notifications toggle", g: "\uDB80\uDC9C",
+                                              tip: "Уведомления", hint: "Открыть/закрыть панель уведомлений" },
+        { id: "settings", l: "Настройки",      cmd: "qs ipc call settings toggle", g: "\uDB81\uDC93",
+                                              tip: "Настройки", hint: "Открыть настройки" },
+        { id: "power",    l: "Питание",         cmd: "qs ipc call powermenu toggle", g: "\uDB81\uDC25",
+                                              tip: "Меню питания", hint: "Открыть" }
     ]
     readonly property var moduleIds: moduleDefs.map(d => d.id)
     readonly property var defMap: moduleDefs.reduce((m, d) => { m[d.id] = d; return m; }, {})
@@ -682,10 +682,10 @@ Scope {
     Connections { target: root; function onFrameOnChanged() { root.rebuildBar(); } }
     function openSettings() { run("qs ipc call settings bar"); }
     function actionHint(a) {
-        return a === "calendar" ? "Side panel"
-             : a === "settings" ? "Settings"
-             : a === "barsettings" ? "Bar settings"
-             : a === "quickactions" ? "Quick actions" : "";
+        return a === "calendar" ? "Боковая панель"
+             : a === "settings" ? "Настройки"
+             : a === "barsettings" ? "Настройки бара"
+             : a === "quickactions" ? "Быстрые действия" : "";
     }
     function doAction(a) {
         if (a === "calendar") openSidepanelAt(null);
@@ -760,23 +760,23 @@ Scope {
         return Math.round(b) + " B/s";
     }
     function tempTip(name, v) {
-        return name + " temperature: " + (v >= 0 ? v + "°C" : "no sensor detected");
+        return name + " — температура: " + (v >= 0 ? v + "°C" : "датчик не найден");
     }
     property bool wxOk: false; property real wxTempC: 0; property int wxCode: 0; property bool wxDay: true
     property bool wxHave: false; property real wxLat: 0; property real wxLon: 0
     property string wxReal: ""
     readonly property var wxNames: ({
-        0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-        45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
-        56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
-        66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
-        77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Heavy showers",
-        85: "Snow showers", 86: "Snow showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm"
+        0: "Ясно", 1: "Преимущественно ясно", 2: "Переменная облачность", 3: "Пасмурно",
+        45: "Туман", 48: "Туман", 51: "Слабая морось", 53: "Морось", 55: "Сильная морось",
+        56: "Ледяная морось", 57: "Ледяная морось", 61: "Небольшой дождь", 63: "Дождь", 65: "Сильный дождь",
+        66: "Ледяной дождь", 67: "Ледяной дождь", 71: "Небольшой снег", 73: "Снег", 75: "Сильный снег",
+        77: "Снежная крупа", 80: "Ливень", 81: "Ливень", 82: "Сильный ливень",
+        85: "Снегопад", 86: "Снегопад", 95: "Гроза", 96: "Гроза", 99: "Гроза"
     })
     readonly property string wxDesc: {
-    if (wxCode === 0) return wxDay ? "Sunny" : "Clear"
-    if (wxCode === 1) return wxDay ? "Mostly sunny" : "Mostly clear"
-    if (wxCode === 3) return "Cloudy"
+    if (wxCode === 0) return wxDay ? "Солнечно" : "Ясно"
+    if (wxCode === 1) return wxDay ? "В основном солнечно" : "В основном ясно"
+    if (wxCode === 3) return "Облачно"
     return wxNames[wxCode] ?? ""
 }
     function wxGlyph(c) {
@@ -797,7 +797,7 @@ Scope {
                                    : cfg.weatherCase === "lower" ? wxDesc.toLowerCase() : wxDesc
     function wxDeg(c) { return Math.round(cfg.weatherF ? c * 9 / 5 + 32 : c) + "°" + (cfg.weatherF ? "F" : "C"); }
     readonly property string wxTip: wxOk ? wxDesc + " · " + wxDeg(wxTempC)
-                                         : "Weather: unavailable"
+                                         : "Погода: недоступна"
     function fetchWx() {
         if (!wxProc.running) wxProc.running = true;
         if (!wxRealProc.running) wxRealProc.running = true;
@@ -861,10 +861,10 @@ Scope {
     readonly property string netGlyph: netState === "wifi" ? "\uDB81\uDDA9"
                                      : netState === "ethernet" ? "" : "\uDB81\uDDAA"
     readonly property string netTip: {
-        const w = wifiOn ? "" : " · Wi-Fi off";
+        const w = wifiOn ? "" : " · Wi-Fi выкл";
         if (netState === "ethernet") return "Ethernet" + (netName !== "" ? ": " + netName : "") + w;
         if (netState === "wifi") return "Wi-Fi" + (netName !== "" ? ": " + netName : "");
-        return wifiOn ? "Disconnected" : "Wi-Fi: off";
+        return wifiOn ? "Не подключено" : "Wi-Fi: выкл";
     }
     function toggleWifi() {
         wifiOn = !wifiOn;
@@ -904,8 +904,8 @@ Scope {
         onTriggered: root.refreshNet()
     }
     property int notifCount: 0; property bool notifDnd: false
-    readonly property string notifTip: (notifCount > 0 ? "Notifications: " + notifCount : "No notifications")
-                                       + (notifDnd ? " · Do Not Disturb" : "")
+    readonly property string notifTip: (notifCount > 0 ? "Уведомления: " + notifCount : "Нет уведомлений")
+                                       + (notifDnd ? " · Не беспокоить" : "")
     FileView {
         path: Quickshell.env("HOME") + "/.cache/43pr/notifications.json"; printErrors: false; watchChanges: true
         onFileChanged: reload()
@@ -937,9 +937,9 @@ Scope {
     readonly property int brightPct: Math.round(Math.max(0, brightness) * 100)
     readonly property real brightLevel: hasBacklight ? brightness : 0
     readonly property real nightLevel: nightOn ? (6500 - nightTemp) / 4000 : 0
-    readonly property string brightTip: hasBacklight ? "Brightness: " + brightPct + "%"
-                                                     : "Brightness: no backlight detected"
-    readonly property string nightTip: "Night light: " + (nightOn ? "on" : "off") + " · " + nightTemp + " K"
+    readonly property string brightTip: hasBacklight ? "Яркость: " + brightPct + "%"
+                                                     : "Яркость: подсветка не найдена"
+    readonly property string nightTip: "Ночной режим: " + (nightOn ? "on" : "off") + " · " + nightTemp + " K"
     function qa(args) { Quickshell.execDetached(["qs", "ipc", "call", "qa"].concat(args)); }
     Process {
         id: brightProc; command: ["brightnessctl", "-m"]
@@ -991,7 +991,7 @@ Scope {
         else if (kind === "next") { if (p.canGoNext) p.next(); }
         else { if (p.canGoPrevious) p.previous(); }
     }
-    readonly property string wsHints: "Scroll: Previous / next workspace"
+    readonly property string wsHints: "Колесо: предыдущий / следующий рабочий стол"
     readonly property bool wsMinimal: cfg.wsStyle === "minimal"
     readonly property bool wsNumbers: cfg.wsStyle === "numbers"
     function wsWheel(dy) {
@@ -1100,10 +1100,10 @@ Scope {
             if (disabled) return disabledReason;
             if (!cfg.tooltipHints || noHints) return "";
             const l = [];
-            if (primaryHint !== "") l.push("Left click: " + primaryHint);
-            if (!noSecondary) l.push("Right click: " + (secondaryHint !== "" ? secondaryHint : "Quick actions"));
-            if (tertiaryHint !== "") l.push("Middle click: " + tertiaryHint);
-            if (scrollHint !== "") l.push("Scroll: " + scrollHint);
+            if (primaryHint !== "") l.push("ЛКМ: " + primaryHint);
+            if (!noSecondary) l.push("ПКМ: " + (secondaryHint !== "" ? secondaryHint : "Быстрые действия"));
+            if (tertiaryHint !== "") l.push("СКМ: " + tertiaryHint);
+            if (scrollHint !== "") l.push("Колесо: " + scrollHint);
             return l.join("\n");
         }
         function secondaryAction() {
@@ -1311,7 +1311,7 @@ Scope {
             : Math.max(mLabel.height, mValue.height)
         readonly property int fontPx: wantedPx
         readonly property int ringPx: Math.max(10, Math.min(Math.round(wantedPx * 2.3), root.panelThick - 4))
-        secondaryHint: "Open system settings"
+        secondaryHint: "Открыть системные настройки"
         onSecondary: root.run("qs ipc call settings system")
         TextMetrics {
             id: mLabel; text: stat.shownLabel; font.family: stat.useIcon ? stat.iconFont : Theme.fontFamily
@@ -1482,8 +1482,8 @@ Scope {
             text: def.g ?? ""; tip: isNotif ? root.notifTip : (def.tip ?? "")
             primaryHint: isSettings ? root.actionHint(cfg.settingsPrimary) : (def.hint ?? "")
             secondaryHint: isSettings ? root.actionHint(cfg.settingsSecondary)
-                         : isNotif ? (root.notifDnd ? "Turn off Do Not Disturb" : "Turn on Do Not Disturb")
-                         : isPower ? "Appearance settings"                                    // NEW
+                         : isNotif ? (root.notifDnd ? "Выключить «Не беспокоить»" : "Включить «Не беспокоить»")
+                         : isPower ? "Настройки внешнего вида"                                    // NEW
                          : ""
             tertiaryHint: isSettings ? root.actionHint(cfg.settingsTertiary) : ""
             noSecondary: isSettings && cfg.settingsSecondary === "none"
@@ -1546,7 +1546,7 @@ Scope {
                 : root.wxText + (root.wxTemp !== "" ? "  " + root.wxTemp : "")
             vtext: root.wxTemp
             glyphSize: root.sz.icon - 2; baseSize: root.sz.clock; bold: true
-            tip: root.wxTip; primaryHint: "Weather panel"; secondaryHint: "Bar settings"; tertiaryHint: "Refresh"
+            tip: root.wxTip; primaryHint: "Панель погоды"; secondaryHint: "Настройки бара"; tertiaryHint: "Обновить"
             onPrimary: root.openSidepanelAt(null, "weather"); onSecondary: root.openSettings()
             onTertiary: root.refreshWeather()
         }
@@ -1577,7 +1577,7 @@ Scope {
             iconComp: root.netState === "ethernet" ? ethIconC : null
             tone: root.netOff ? "off" : "ok"
             warning: root.netState === "disconnected" && root.wifiOn; tip: root.netTip
-            primaryHint: "Open network settings"; secondaryHint: root.wifiOn ? "Turn Wi-Fi off" : "Turn Wi-Fi on"
+            primaryHint: "Открыть настройки сети"; secondaryHint: root.wifiOn ? "Выключить Wi-Fi" : "Включить Wi-Fi"
             onPrimary: root.run("qs ipc call settings network"); onSecondary: root.toggleWifi()
         }
     }
@@ -1588,8 +1588,8 @@ Scope {
             baseSize: root.sz.stat
             text: "↓ " + root.rateText(SystemStats.netDown) + "  ↑ " + root.rateText(SystemStats.netUp)
             vtext: "↓\n" + root.rateText(SystemStats.netDown) + "\n↑\n" + root.rateText(SystemStats.netUp)
-            tip: "Network speed: ↓ " + root.rateLong(SystemStats.netDown) + " · ↑ " + root.rateLong(SystemStats.netUp)
-            primaryHint: "Open system settings"
+            tip: "Скорость сети: ↓ " + root.rateLong(SystemStats.netDown) + " · ↑ " + root.rateLong(SystemStats.netUp)
+            primaryHint: "Открыть системные настройки"
             onPrimary: root.run("qs ipc call settings system")
             // fixed width in horizontal bars, so changing digits don't make the bar jitter
             TextMetrics {
@@ -1606,8 +1606,8 @@ Scope {
         Mod {
             glyphSize: root.sz.icon - 2; glyph: root.btGlyph; glyphFont: Theme.tablerFont
             tone: !root.btOn ? "off" : root.btConnectedNames.length > 0 ? "connected" : "idle"; disabled: !root.hasBt
-            disabledReason: "No Bluetooth adapter"; tip: root.btTip; primaryHint: "Open Bluetooth settings"
-            secondaryHint: root.btOn ? "Turn Bluetooth off" : "Turn Bluetooth on"
+            disabledReason: "Нет Bluetooth-адаптера"; tip: root.btTip; primaryHint: "Открыть настройки Bluetooth"
+            secondaryHint: root.btOn ? "Выключить Bluetooth" : "Включить Bluetooth"
             onPrimary: root.run("qs ipc call settings bluetooth"); onSecondary: BluetoothState.togglePower()
         }
     }
@@ -1615,14 +1615,14 @@ Scope {
         id: cpuC
         StatBadge {
             label: "CPU"; icon: "\uEF8E"; iconFont: Theme.tablerFont; pct: root.cpuUsage
-            tip: "CPU usage: " + root.cpuUsage + "%"
+            tip: "Загрузка CPU: " + root.cpuUsage + "%"
         }
     }
     Component {
         id: ramC
         StatBadge {
             label: "RAM"; icon: "\uD800\uDEB7"; iconFont: Theme.tablerFont; pct: root.memPercent
-            tip: "Memory: " + root.memUsedG.toFixed(1) + " / " + root.memTotalG.toFixed(1)
+            tip: "Память: " + root.memUsedG.toFixed(1) + " / " + root.memTotalG.toFixed(1)
                  + " GiB (" + root.memPercent + "%)"
         }
     }
@@ -1630,7 +1630,7 @@ Scope {
         id: gpuC
         StatBadge {
             label: "GPU"; icon: "\uD800\uDE99"; iconFont: Theme.tablerFont; known: root.gpuHasUsage
-            pct: root.gpuUsage; tip: root.gpuHasUsage ? "GPU usage: " + root.gpuUsage + "%" : "GPU usage: unavailable"
+            pct: root.gpuUsage; tip: root.gpuHasUsage ? "Загрузка GPU: " + root.gpuUsage + "%" : "Загрузка GPU: недоступно"
         }
     }
     Component {
@@ -1697,8 +1697,8 @@ Scope {
                         }
                         Tip {
                             id: dotTip; hot: dotMa.containsMouse
-                            title: "Workspace " + dot.modelData.id
-                                   + (dot.modelData.urgent ? " · urgent" : dot.modelData.focused ? " · focused" : "")
+                            title: "Рабочий стол " + dot.modelData.id
+                                   + (dot.modelData.urgent ? " · срочно" : dot.modelData.focused ? " · в фокусе" : "")
                             hints: cfg.tooltipHints ? root.wsHints : ""
                         }
                     }
@@ -1801,7 +1801,7 @@ Component {
         }
         Tip {
             id: wmTip; hot: wmMa.containsMouse
-            title: "Workspace " + wm.focusedId
+            title: "Рабочий стол " + wm.focusedId
             hints: cfg.tooltipHints ? root.wsHints : ""
         }
         WheelHandler {
@@ -1833,7 +1833,7 @@ Component {
                                                       : Math.max(root.panelThick - 2, root.taskIconPx + 6)
                         mid: "tasks"; active: modelData.activated; tip: root.appName(modelData.appId); noHints: true
                         readonly property var tn: root.tune("tasks", root.vertical)
-                        primaryHint: "Focus window"; tertiaryHint: "Close window"; onPrimary: modelData.activate()
+                        primaryHint: "Перейти к окну"; tertiaryHint: "Закрыть окно"; onPrimary: modelData.activate()
                         onTertiary: modelData.close()
                         Image {
                             id: appIcon; anchors.centerIn: parent; width: root.taskIconPx; height: root.taskIconPx
@@ -1872,8 +1872,8 @@ Component {
         mid: "tray"; warning: attention; noHints: true
         tip: modelData.tooltipTitle !== "" ? modelData.tooltipTitle
            : modelData.title !== "" ? modelData.title : modelData.id
-        primaryHint: "Activate"; secondaryHint: "Open menu"
-        tertiaryHint: "Secondary action"; scrollHint: "Scroll action"
+        primaryHint: "Активировать"; secondaryHint: "Открыть меню"
+        tertiaryHint: "Доп. действие"; scrollHint: "Действие колесом"
         noSecondary: !modelData.hasMenu
 
         onPrimary: {
@@ -1925,7 +1925,7 @@ Component {
         id: arrow
         property bool open: false
         mid: "tray"; glyphSize: root.sz.icon - 2; glyph: root.trayChevron(open)
-        tip: "System tray"; primaryHint: open ? "Hide tray" : "Show tray"
+        tip: "Системный трей"; primaryHint: open ? "Скрыть трей" : "Показать трей"
         noSecondary: true; noTip: open
         onPrimary: open = !open
 
@@ -1995,8 +1995,8 @@ Component {
             readonly property bool playing: mq.playing
             readonly property real len: strip.totalW
             implicitWidth: root.vertical ? root.panelThick : len + 20; implicitHeight: root.vertical ? len + 20 : 18
-            tip: mq.text; primaryHint: playing ? "Pause" : "Play"; secondaryHint: "Next track"
-            tertiaryHint: "Previous track"; onPrimary: root.mediaAct("toggle"); onSecondary: root.mediaAct("next")
+            tip: mq.text; primaryHint: playing ? "Пауза" : "Играть"; secondaryHint: "Следующий трек"
+            tertiaryHint: "Предыдущий трек"; onPrimary: root.mediaAct("toggle"); onSecondary: root.mediaAct("next")
             onTertiary: root.mediaAct("prev")
             MarqueeStrip {
                 id: strip
@@ -2015,13 +2015,13 @@ Component {
             readonly property real level: ready ? sink.audio.volume : 0
             readonly property bool muted: ready ? sink.audio.muted : false
             readonly property string speaker: muted || level <= 0 ? "\uDB81\uDD81" : "\uDB81\uDD7E"
-            meterScale: cfg.volScale; ringOn: cfg.volRing; labelOn: cfg.volLabel; labelText: "VOL"
+            meterScale: cfg.volScale; ringOn: cfg.volRing; labelOn: cfg.volLabel; labelText: "ГРОМ"
             numText: cfg.volNumber && ready
                 ? String(muted ? 0 : Math.round(level * 100)) + (cfg.volPercent ? "%" : "") : ""
             ringLevel: muted ? 0 : level; ringGlyph: speaker; plainGlyph: speaker; warning: muted; disabled: !ready
-            disabledReason: "No audio output available"
-            tip: !ready ? "Volume" : muted ? "Volume: muted" : "Volume: " + Math.round(level * 100) + "%"
-            primaryHint: "Open sound settings"; secondaryHint: "Mute / unmute"; scrollHint: "Adjust volume"
+            disabledReason: "Нет устройства вывода звука"
+            tip: !ready ? "Громкость" : muted ? "Громкость: без звука" : "Громкость: " + Math.round(level * 100) + "%"
+            primaryHint: "Открыть настройки звука"; secondaryHint: "Вкл/выкл звук"; scrollHint: "Изменить громкость"
             onPrimary: root.run("qs ipc call settings sound")
             onSecondary: root.run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
             onScrolled: delta => {
@@ -2036,7 +2036,7 @@ Component {
     Component {
         id: batteryC
         Mod {
-            id: bat; meter: true; meterScale: cfg.batScale; ringOn: cfg.batRing; labelOn: cfg.batLabel; labelText: "BAT"
+            id: bat; meter: true; meterScale: cfg.batScale; ringOn: cfg.batRing; labelOn: cfg.batLabel; labelText: "БАТ"
             numText: cfg.batNumber ? String(root.batPct) + (cfg.batPercent ? "%" : "") : ""
             ringLevel: root.batPct / 100; ringGlyph: "\uDB80\uDC79"; plainGlyph: root.vertical ? "" : root.batGlyphV
             plainIcon: root.vertical ? batHoriz : null; warning: root.batLow; tip: root.batTip
@@ -2078,8 +2078,8 @@ Component {
             id: br; meter: true; readonly property string look: cfg.lightIcons === "star" ? "star" : "normal"
             ringOn: cfg.brightRing; ringLevel: root.brightLevel; ringGlyph: look === "star" ? "\u2726" : "\uf185"
             plainGlyph: ringGlyph; variant: look; disabled: !root.hasBacklight
-            disabledReason: "No backlight detected"; tip: root.brightTip; primaryHint: "Quick actions"
-            secondaryHint: "Bar settings"; scrollHint: "Adjust brightness"; onPrimary: root.qa(["toggle"])
+            disabledReason: "Подсветка не найдена"; tip: root.brightTip; primaryHint: "Быстрые действия"
+            secondaryHint: "Настройки бара"; scrollHint: "Изменить яркость"; onPrimary: root.qa(["toggle"])
             onSecondary: root.openSettings()
             onScrolled: delta => { const d = root.notch("bright", delta); if (d !== 0) root.brightAdjust(d); }
         }
@@ -2090,8 +2090,8 @@ Component {
             id: ng; meter: true; readonly property string look: cfg.lightIcons === "star" ? "star" : "normal"
             ringOn: cfg.nightRing; ringLevel: root.nightLevel; ringGlyph: look === "star" ? "\u2727" : "\uf186"
             plainGlyph: ringGlyph; variant: look; active: root.nightOn; tip: root.nightTip
-            primaryHint: root.nightOn ? "Turn night light off" : "Turn night light on"; secondaryHint: "Quick actions"
-            scrollHint: "Adjust temperature"; onPrimary: root.toggleNight(); onSecondary: root.qa(["toggle"])
+            primaryHint: root.nightOn ? "Выключить ночной режим" : "Включить ночной режим"; secondaryHint: "Быстрые действия"
+            scrollHint: "Изменить температуру"; onPrimary: root.toggleNight(); onSecondary: root.qa(["toggle"])
             onScrolled: delta => { const d = root.notch("night", delta); if (d !== 0) root.nightAdjust(d); }
         }
     }

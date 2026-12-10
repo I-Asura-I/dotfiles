@@ -50,40 +50,40 @@ Item {
 
     // Editable binds (saved to state/binds.lua as kb_<id>)
     readonly property var bindDefs: [
-        { id: "terminal",      label: "TERMINAL",                    def: "T" },
-        { id: "launcher",      label: "LAUNCHER",                    def: "D" },
-        { id: "files",         label: "FILE MANAGER",                def: "E" },
-        { id: "close",         label: "CLOSE ACTIVE WINDOW",         def: "Q" },
-        { id: "settings",      label: "SETTINGS",                    def: "I" },
-        { id: "browser",       label: "BROWSER",                     def: "B" },
-        { id: "sidepanel",     label: "SIDE PANEL",                  def: "S" },
-        { id: "fullscreen",    label: "FULLSCREEN",                  def: "F" },
-        { id: "float",         label: "FLOATING WINDOW",             def: "Space" },
-        { id: "lock",          label: "LOCK SCREEN",                 def: "Tab" },
-        { id: "power",         label: "POWER MENU",                  def: "GRAVE" },
-        { id: "opacity",       label: "OPACITY",                     def: "O" },
-        { id: "clipboard",     label: "CLIPBOARD",                   def: "V" },
-        { id: "todo",          label: "NOTES & REMINDERS",           def: "C" },
-        { id: "colorpicker",   label: "COLOR PICKER",                def: "SHIFT + C" },
-        { id: "wallpapers",    label: "WALLPAPERS PICKER",           def: "W" },
-        { id: "record",        label: "TOGGLE SCREEN RECORDING",     def: "R" },
-        { id: "theme",         label: "TOGGLE DARK/LIGHT MODE",      def: "period" },
-        { id: "bar",           label: "TOGGLE BAR",                  def: "SHIFT + W" },
-        { id: "layout",        label: "KB LAYOUT",                   def: "X" },
-        { id: "mic",           label: "TOGGLE MIC MUTE",             def: "M" },
+        { id: "terminal",      label: "ТЕРМИНАЛ",                    def: "T" },
+        { id: "launcher",      label: "ЛАУНЧЕР",                    def: "D" },
+        { id: "files",         label: "ФАЙЛОВЫЙ МЕНЕДЖЕР",                def: "E" },
+        { id: "close",         label: "ЗАКРЫТЬ АКТИВНОЕ ОКНО",         def: "Q" },
+        { id: "settings",      label: "НАСТРОЙКИ",                    def: "I" },
+        { id: "browser",       label: "БРАУЗЕР",                     def: "B" },
+        { id: "sidepanel",     label: "БОКОВАЯ ПАНЕЛЬ",                  def: "S" },
+        { id: "fullscreen",    label: "ПОЛНЫЙ ЭКРАН",                  def: "F" },
+        { id: "float",         label: "ПЛАВАЮЩЕЕ ОКНО",             def: "Space" },
+        { id: "lock",          label: "БЛОКИРОВКА ЭКРАНА",                 def: "Tab" },
+        { id: "power",         label: "МЕНЮ ПИТАНИЯ",                  def: "GRAVE" },
+        { id: "opacity",       label: "ПРОЗРАЧНОСТЬ",                     def: "O" },
+        { id: "clipboard",     label: "БУФЕР",                   def: "V" },
+        { id: "todo",          label: "ЗАМЕТКИ И НАПОМИНАНИЯ",           def: "C" },
+        { id: "colorpicker",   label: "ПИПЕТКА",                def: "SHIFT + C" },
+        { id: "wallpapers",    label: "ВЫБОР ОБОЕВ",           def: "W" },
+        { id: "record",        label: "ЗАПИСЬ ЭКРАНА",     def: "R" },
+        { id: "theme",         label: "ТЁМНАЯ/СВЕТЛАЯ ТЕМА",      def: "period" },
+        { id: "bar",           label: "ПОКАЗАТЬ/СКРЫТЬ БАР",                  def: "SHIFT + W" },
+        { id: "layout",        label: "РАСКЛАДКА",                   def: "X" },
+        { id: "mic",           label: "ВКЛ/ВЫКЛ МИКРОФОН",             def: "M" },
         // noSuper: bound as-is in keybinds.lua, SUPER is not prepended
-        { id: "shot",          label: "SCREENSHOT (FULL)",           def: "Delete",         noSuper: true },
-        { id: "shot_area",     label: "SCREENSHOT (AREA)",           def: "SHIFT + Delete", noSuper: true },
-        { id: "ocr",           label: "TEXT EXTRACTOR (OCR)",        def: "SHIFT + F12",    noSuper: true }
+        { id: "shot",          label: "СКРИНШОТ (ВЕСЬ ЭКРАН)",           def: "Delete",         noSuper: true },
+        { id: "shot_area",     label: "СКРИНШОТ (ОБЛАСТЬ)",           def: "SHIFT + Delete", noSuper: true },
+        { id: "ocr",           label: "РАСПОЗНАТЬ ТЕКСТ (OCR)",        def: "SHIFT + F12",    noSuper: true }
     ]
 
     // Fixed binds hardcoded in keybinds.lua (display only, not editable)
     readonly property var fixedBinds: [
-        { id: "fx_focus",     label: "FOCUS WINDOW",              chord: "SUPER + H / J / K / L" },
-        { id: "fx_move",      label: "MOVE WINDOW",               chord: "SUPER + SHIFT + H / J / K / L" },
-        { id: "fx_ws",        label: "SWITCH WORKSPACE",          chord: "SUPER + 1 - 0" },
-        { id: "fx_ws_move",   label: "MOVE WINDOW TO WORKSPACE",  chord: "SUPER + SHIFT + 1 - 0" },
-        { id: "fx_zoom",      label: "ZOOM IN / OUT",             chord: "SUPER + SCROLL" }
+        { id: "fx_focus",     label: "ФОКУС НА ОКНО",              chord: "SUPER + H / J / K / L" },
+        { id: "fx_move",      label: "ПЕРЕМЕСТИТЬ ОКНО",               chord: "SUPER + SHIFT + H / J / K / L" },
+        { id: "fx_ws",        label: "СМЕНИТЬ РАБОЧИЙ СТОЛ",          chord: "SUPER + 1 - 0" },
+        { id: "fx_ws_move",   label: "ОКНО НА РАБОЧИЙ СТОЛ",  chord: "SUPER + SHIFT + 1 - 0" },
+        { id: "fx_zoom",      label: "ПРИБЛИЗИТЬ / ОТДАЛИТЬ",             chord: "SUPER + SCROLL" }
     ]
 
     property var bindKeys: ({})
@@ -115,7 +115,7 @@ Item {
     }
 
     function labelOf(id) {
-        if (id === formCaptureId) return formName.trim() || "NEW KEYBIND"
+        if (id === formCaptureId) return formName.trim() || "НОВЫЙ БИНД"
         return bindDefs.find(d => d.id === id)?.label
             || customBinds.find(c => c.id === id)?.label
             || ""
@@ -222,7 +222,7 @@ Item {
         if (k === Qt.Key_Down) return "Down"
         if (k === Qt.Key_QuoteLeft || k === Qt.Key_AsciiTilde) return "GRAVE"
         if (k === Qt.Key_Print || k === Qt.Key_SysReq) return "Print"
-        if (k === Qt.Key_Pause) return "Pause"
+        if (k === Qt.Key_Pause) return "Пауза"
         if (k === Qt.Key_ScrollLock) return "Scroll_Lock"
         if (k === Qt.Key_Menu) return "Menu"
         if (k >= Qt.Key_F1 && k <= Qt.Key_F24) return "F" + (k - Qt.Key_F1 + 1)
@@ -267,12 +267,12 @@ Item {
             return
         }
         if (isModifierOnly(event)) {
-            captureHint = "Hold the modifier, then press the key"
+            captureHint = "Зажми модификатор, затем нажми клавишу"
             return
         }
         const name = hyprKeyName(event)
         if (!name) {
-            captureHint = "That key is not mapped. Try another."
+            captureHint = "Эта клавиша не поддерживается. Попробуй другую."
             event.accepted = true
             return
         }
@@ -486,22 +486,22 @@ Item {
 
     // Arch package is tesseract-data-<code>
     readonly property var ocrCatalog: [
-        { code: "eng", label: "ENGLISH" },      { code: "spa", label: "SPANISH" },
-        { code: "fra", label: "FRENCH" },       { code: "deu", label: "GERMAN" },
-        { code: "ita", label: "ITALIAN" },      { code: "por", label: "PORTUGUESE" },
-        { code: "nld", label: "DUTCH" },        { code: "pol", label: "POLISH" },
-        { code: "rus", label: "RUSSIAN" },      { code: "ukr", label: "UKRAINIAN" },
-        { code: "tur", label: "TURKISH" },      { code: "ara", label: "ARABIC" },
-        { code: "heb", label: "HEBREW" },       { code: "hin", label: "HINDI" },
-        { code: "jpn", label: "JAPANESE" },     { code: "kor", label: "KOREAN" },
-        { code: "chi_sim", label: "CHINESE (SIMPL.)" }, { code: "chi_tra", label: "CHINESE (TRAD.)" },
-        { code: "vie", label: "VIETNAMESE" },   { code: "tha", label: "THAI" },
-        { code: "ind", label: "INDONESIAN" },   { code: "swe", label: "SWEDISH" },
-        { code: "dan", label: "DANISH" },       { code: "nor", label: "NORWEGIAN" },
-        { code: "fin", label: "FINNISH" },      { code: "ces", label: "CZECH" },
-        { code: "hun", label: "HUNGARIAN" },    { code: "ron", label: "ROMANIAN" },
-        { code: "ell", label: "GREEK" },        { code: "cat", label: "CATALAN" },
-        { code: "lat", label: "LATIN" }
+        { code: "eng", label: "АНГЛИЙСКИЙ" },      { code: "spa", label: "ИСПАНСКИЙ" },
+        { code: "fra", label: "ФРАНЦУЗСКИЙ" },       { code: "deu", label: "НЕМЕЦКИЙ" },
+        { code: "ita", label: "ИТАЛЬЯНСКИЙ" },      { code: "por", label: "ПОРТУГАЛЬСКИЙ" },
+        { code: "nld", label: "НИДЕРЛАНДСКИЙ" },        { code: "pol", label: "ПОЛЬСКИЙ" },
+        { code: "rus", label: "РУССКИЙ" },      { code: "ukr", label: "УКРАИНСКИЙ" },
+        { code: "tur", label: "ТУРЕЦКИЙ" },      { code: "ara", label: "АРАБСКИЙ" },
+        { code: "heb", label: "ИВРИТ" },       { code: "hin", label: "ХИНДИ" },
+        { code: "jpn", label: "ЯПОНСКИЙ" },     { code: "kor", label: "КОРЕЙСКИЙ" },
+        { code: "chi_sim", label: "КИТАЙСКИЙ (УПР.)" }, { code: "chi_tra", label: "КИТАЙСКИЙ (ТРАД.)" },
+        { code: "vie", label: "ВЬЕТНАМСКИЙ" },   { code: "tha", label: "ТАЙСКИЙ" },
+        { code: "ind", label: "ИНДОНЕЗИЙСКИЙ" },   { code: "swe", label: "ШВЕДСКИЙ" },
+        { code: "dan", label: "ДАТСКИЙ" },       { code: "nor", label: "НОРВЕЖСКИЙ" },
+        { code: "fin", label: "ФИНСКИЙ" },      { code: "ces", label: "ЧЕШСКИЙ" },
+        { code: "hun", label: "ВЕНГЕРСКИЙ" },    { code: "ron", label: "РУМЫНСКИЙ" },
+        { code: "ell", label: "ГРЕЧЕСКИЙ" },        { code: "cat", label: "КАТАЛАНСКИЙ" },
+        { code: "lat", label: "ЛАТЫНЬ" }
     ]
 
     property var ocrInstalled: []        // codes reported by `tesseract --list-langs`
@@ -612,9 +612,9 @@ Item {
                     page.saveOcr()
                 }
             } else if (exitCode === 126 || exitCode === 127) {
-                page.ocrError = "Authentication cancelled or pkexec not found."
+                page.ocrError = "Авторизация отменена или pkexec не найден."
             } else {
-                page.ocrError = "Could not install tesseract-data-" + code + " (exit " + exitCode + ")."
+                page.ocrError = "Не удалось установить tesseract-data-" + code + " (код выхода " + exitCode + ")."
             }
             page.refreshOcr()
         }
@@ -887,13 +887,13 @@ Item {
 
             ChoiceButton {
                 width: (parent.width - parent.spacing) / 2
-                label: "SAVE TO FOLDER"
+                label: "СОХРАНЯТЬ В ПАПКУ"
                 current: opt.save
                 onClicked: opt.saveToggled(!opt.save)
             }
             ChoiceButton {
                 width: (parent.width - parent.spacing) / 2
-                label: "COPY TO CLIPBOARD"
+                label: "КОПИРОВАТЬ В БУФЕР"
                 current: opt.clip
                 onClicked: opt.clipToggled(!opt.clip)
             }
@@ -968,7 +968,7 @@ Item {
                 text: row.fixed
                       ? row.fixedChord
                       : (page.editingId === row.bindId
-                         ? "PRESS A KEY"
+                         ? "НАЖМИ КЛАВИШУ"
                          : (row.noSuper
                             ? page.prettyKey(row.bindId).toUpperCase()
                             : "SUPER + " + page.prettyKey(row.bindId)))
@@ -1006,7 +1006,7 @@ Item {
             Text {
                 id: fixedTagText
                 anchors.centerIn: parent
-                text: "FIXED"
+                text: "ФИКС."
                 color: Theme.textDim
                 font.family: Theme.fontFamily
                 font.pixelSize: Math.max(8, Theme.textSizeSmall - 2)
@@ -1024,8 +1024,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 4
 
-            TinyButton { label: "EDIT"; onClicked: page.openForm(row.bindId) }
-            TinyButton { label: "DELETE"; onClicked: page.deleteCustom(row.bindId) }
+            TinyButton { label: "ИЗМЕНИТЬ"; onClicked: page.openForm(row.bindId) }
+            TinyButton { label: "УДАЛИТЬ"; onClicked: page.deleteCustom(row.bindId) }
         }
     }
 
@@ -1056,7 +1056,7 @@ Item {
             spacing: 14
 
             Text {
-                text: "KEYBINDS"
+                text: "БИНДЫ"
                 color: Theme.text
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textSizeTitle
@@ -1082,7 +1082,7 @@ Item {
                             InputField {
                                 id: bindSearch
                                 width: parent.width - newBtn.width - parent.spacing
-                                placeholderText: "SEARCH"
+                                placeholderText: "ПОИСК"
                                 onTextChanged: page.bindQuery = text
                                 Keys.onEscapePressed: function(event) {
                                     if (text !== "") {
@@ -1099,7 +1099,7 @@ Item {
                             ChoiceButton {
                                 id: newBtn
                                 width: 150
-                                label: "+ NEW KEYBIND"
+                                label: "+ НОВЫЙ БИНД"
                                 current: page.formOpen && page.formId === ""
                                 onClicked: (page.formOpen && page.formId === "")
                                            ? page.closeForm() : page.openForm("")
@@ -1115,7 +1115,7 @@ Item {
                             Rectangle { width: parent.width; height: 1; color: Theme.border }
 
                             Text {
-                                text: page.formId !== "" ? "EDIT KEYBIND" : "NEW KEYBIND"
+                                text: page.formId !== "" ? "ИЗМЕНИТЬ БИНД" : "НОВЫЙ БИНД"
                                 color: Theme.text
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeGroup
@@ -1126,7 +1126,7 @@ Item {
                             InputField {
                                 id: formNameField
                                 width: parent.width
-                                placeholderText: "NAME (e.g. SCREENSHOT TOOL)"
+                                placeholderText: "НАЗВАНИЕ (напр. СКРИНШОТЫ)"
                                 onTextChanged: page.formName = text
                                 Keys.onReturnPressed: formCmdField.forceActiveFocus()
                                 Keys.onEscapePressed: page.closeForm()
@@ -1135,7 +1135,7 @@ Item {
                             InputField {
                                 id: formCmdField
                                 width: parent.width
-                                placeholderText: "COMMAND (e.g. firefox --private-window)"
+                                placeholderText: "КОМАНДА (напр. firefox --private-window)"
                                 onTextChanged: page.formCmd = text
                                 Keys.onReturnPressed: page.submitForm()
                                 Keys.onEscapePressed: page.closeForm()
@@ -1144,10 +1144,10 @@ Item {
                             ChoiceButton {
                                 width: parent.width
                                 label: page.editingId === page.formCaptureId
-                                       ? "PRESS A KEY"
+                                       ? "НАЖМИ КЛАВИШУ"
                                        : (page.formKey !== ""
-                                          ? "KEY: " + page.prettyKey(page.formCaptureId).toUpperCase()
-                                          : "SET KEY")
+                                          ? "КЛАВИША: " + page.prettyKey(page.formCaptureId).toUpperCase()
+                                          : "ЗАДАТЬ КЛАВИШУ")
                                 current: page.editingId === page.formCaptureId
                                 onClicked: page.beginEdit(page.formCaptureId)
                             }
@@ -1156,8 +1156,8 @@ Item {
                                 visible: page.editingId === page.formCaptureId
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "Press the combo now. SUPER is NOT added automatically; "
-                                      + "hold it if you want it. Escape cancels."
+                                text: "Нажми сочетание. SUPER НЕ добавляется автоматически — "
+                                      + "зажми его, если он нужен. Escape — отмена."
                                 color: Theme.accent
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeSmall
@@ -1178,7 +1178,7 @@ Item {
                                 visible: page.formConflict !== ""
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "This key is already used by " + page.formConflict + "."
+                                text: "Эта клавиша уже занята: " + page.formConflict + "."
                                 color: Theme.textDim
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeSmall
@@ -1190,14 +1190,14 @@ Item {
 
                                 ChoiceButton {
                                     width: (parent.width - parent.spacing) / 2
-                                    label: page.formId !== "" ? "SAVE" : "ADD KEYBIND"
+                                    label: page.formId !== "" ? "СОХРАНИТЬ" : "ДОБАВИТЬ БИНД"
                                     current: page.formValid
                                     opacity: page.formValid ? 1 : 0.4
                                     onClicked: page.submitForm()
                                 }
                                 ChoiceButton {
                                     width: (parent.width - parent.spacing) / 2
-                                    label: "CANCEL"
+                                    label: "ОТМЕНА"
                                     onClicked: page.closeForm()
                                 }
                             }
@@ -1228,7 +1228,7 @@ Item {
                         Text {
                             visible: page.shownBinds.length === 0
                             width: parent.width
-                            text: "NO MATCHES"
+                            text: "НИЧЕГО НЕ НАЙДЕНО"
                             color: Theme.textDim
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.textSizeGroup
@@ -1246,13 +1246,13 @@ Item {
                             Text {
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "Listening for "
+                                text: "Жду нажатия для "
                                       + page.labelOf(page.editingId)
                                       + ". Press the combo now. "
                                       + (page.isNoSuper(page.editingId)
-                                         ? "SUPER is NOT added for this bind; hold it if you want it. "
-                                         : "SUPER is added automatically. ")
-                                      + "Escape cancels. Hyprland reloads as soon as the key is saved."
+                                         ? "Для этого бинда SUPER НЕ добавляется — зажми его, если нужен. "
+                                         : "SUPER добавляется автоматически. ")
+                                      + "Escape — отмена. Hyprland перезагрузится сразу после сохранения."
                                 color: Theme.accent
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeSmall
@@ -1277,7 +1277,7 @@ Item {
                 spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "DEFAULT BROWSER" }
+                SectionTitle { text: "БРАУЗЕР ПО УМОЛЧАНИЮ" }
 
                 Card {
                     Flow {
@@ -1307,7 +1307,7 @@ Item {
                 spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "SCREENSHOTS" }
+                SectionTitle { text: "СКРИНШОТЫ" }
 
                 Card {
                     Column {
@@ -1315,7 +1315,7 @@ Item {
                         spacing: 16
 
                         ShotOption {
-                            title: "SCREENSHOT (FULL)"
+                            title: "СКРИНШОТ (ВЕСЬ ЭКРАН)"
                             save: page.shotFullSave
                             clip: page.shotFullClip
                             onSaveToggled: v => page.setShotOpt("shotFullSave", v)
@@ -1325,7 +1325,7 @@ Item {
                         Rectangle { width: parent.width; height: 1; color: Theme.border }
 
                         ShotOption {
-                            title: "SCREENSHOT (AREA)"
+                            title: "СКРИНШОТ (ОБЛАСТЬ)"
                             save: page.shotAreaSave
                             clip: page.shotAreaClip
                             onSaveToggled: v => page.setShotOpt("shotAreaSave", v)
@@ -1333,8 +1333,8 @@ Item {
                         }
 
                         HelpText {
-                            text: "Screenshots are saved to ~/Pictures/Screenshots. At least one option stays on. "
-                                  + "Changes apply to the next screenshot, no reload needed."
+                            text: "Скриншоты сохраняются в ~/Pictures/Screenshots. Хотя бы один вариант остаётся включённым. "
+                                  + "Изменения применятся к следующему скриншоту, перезагрузка не нужна."
                         }
                     }
                 }
@@ -1345,7 +1345,7 @@ Item {
                 spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "OCR LANGUAGES" }
+                SectionTitle { text: "ЯЗЫКИ OCR" }
 
                 Card {
                     Column {
@@ -1354,7 +1354,7 @@ Item {
 
                         InputField {
                             width: parent.width
-                            placeholderText: "SEARCH LANGUAGE"
+                            placeholderText: "ПОИСК ЯЗЫКА"
                             onTextChanged: page.ocrQuery = text
                             Keys.onEscapePressed: function(event) {
                                 if (text !== "") { text = ""; event.accepted = true }
@@ -1375,7 +1375,7 @@ Item {
                                     required property var modelData
                                     readonly property bool installed: page.ocrInstalled.indexOf(modelData.code) >= 0
                                     width: (ocrFlow.width - ocrFlow.spacing * (ocrFlow.cols - 1)) / ocrFlow.cols
-                                    label: page.ocrInstalling === modelData.code ? "INSTALLING…"
+                                    label: page.ocrInstalling === modelData.code ? "УСТАНОВКА…"
                                            : (installed ? modelData.label : "+ " + modelData.label)
                                     current: installed && page.ocrSelected.indexOf(modelData.code) >= 0
                                     opacity: installed || page.ocrInstalling === modelData.code ? 1 : 0.55
@@ -1387,7 +1387,7 @@ Item {
                         Text {
                             visible: page.ocrList.length === 0
                             width: parent.width
-                            text: "NO MATCHES"
+                            text: "НИЧЕГО НЕ НАЙДЕНО"
                             color: Theme.textDim
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.textSizeGroup
@@ -1402,13 +1402,13 @@ Item {
                         }
 
                         HelpText {
-                            text: "Highlighted languages are used by the text extractor (OCR) bind: "
+                            text: "Выделенные языки используются биндом распознавания текста (OCR): "
                                   + page.ocrSelected.join(" + ") + ". "
-                                  + "Click an installed language to toggle it (at least one stays on). "
-                                  + "Languages marked + are not installed; clicking one installs "
-                                  + "tesseract-data-<code> with pacman (asks for your password via pkexec). "
-                                  + "Using several languages at once can be slower and less accurate. "
-                                  + "Changes apply to the next OCR, no reload needed."
+                                  + "Нажми на установленный язык, чтобы вкл/выкл его (хотя бы один остаётся). "
+                                  + "Языки с + не установлены; клик по такому установит "
+                                  + "tesseract-data-<код> через pacman (спросит пароль через pkexec). "
+                                  + "Несколько языков сразу — медленнее и менее точно. "
+                                  + "Изменения применятся к следующему распознаванию, перезагрузка не нужна."
                         }
                     }
                 }
@@ -1419,7 +1419,7 @@ Item {
                 spacing: 10
                 topPadding: 6
 
-                SectionTitle { text: "HELP" }
+                SectionTitle { text: "СПРАВКА" }
 
                 Card {
                     Column {
@@ -1432,7 +1432,7 @@ Item {
                                 width: parent.width - helpToggle.width
                                 height: helpToggle.height
                                 verticalAlignment: Text.AlignVCenter
-                                text: "NEW KEYBINDS"
+                                text: "НОВЫЕ БИНДЫ"
                                 color: Theme.text
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.textSizeGroup
@@ -1441,7 +1441,7 @@ Item {
                             }
                             TinyButton {
                                 id: helpToggle
-                                label: page.helpOpen ? "HIDE" : "SHOW"
+                                label: page.helpOpen ? "СКРЫТЬ" : "ПОКАЗАТЬ"
                                 onClicked: page.helpOpen = !page.helpOpen
                             }
                         }
@@ -1453,30 +1453,30 @@ Item {
 
                             Rectangle { width: parent.width; height: 1; color: Theme.border }
 
-                            HelpText { text: "COMMAND EXAMPLES"; color: Theme.text; font.bold: true }
+                            HelpText { text: "ПРИМЕРЫ КОМАНД"; color: Theme.text; font.bold: true }
                             CodeBlock {
                                 text: "kitty\n"
                                     + "firefox --private-window\n"
                                     + "sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
                             }
                             HelpText {
-                                text: "Wrap commands that use pipes, quotes or $(...) in sh -c '...'."
+                                text: "Команды с пайпами, кавычками или $(...) оборачивай в sh -c '...'."
                             }
 
-                            HelpText { text: "KEY FORMAT"; color: Theme.text; font.bold: true }
+                            HelpText { text: "ФОРМАТ КЛАВИШ"; color: Theme.text; font.bold: true }
                             CodeBlock {
                                 text: "SUPER + SHIFT + Return\n"
                                     + "CTRL + ALT + Delete"
                             }
 
-                            HelpText { text: "ADDING KEYBINDS MANUALLY"; color: Theme.text; font.bold: true }
+                            HelpText { text: "ДОБАВЛЕНИЕ БИНДОВ ВРУЧНУЮ"; color: Theme.text; font.bold: true }
                             HelpText {
                                 text: "Built-in binds: edit ~/.config/quickshell/state/binds.lua, one line per bind "
                                       + "(no SUPER, it is prepended by keybinds.lua):"
                             }
                             CodeBlock { text: "kb_terminal = \"T\"\nkb_theme = \"period\"" }
                             HelpText {
-                                text: "Custom binds: keep two files in sync in the same folder. "
+                                text: "Свои бинды: держи два файла в одной папке синхронными. "
                                       + "custom_binds.json is read by this page; custom_binds.lua is read by Hyprland."
                             }
                             CodeBlock {
@@ -1489,8 +1489,8 @@ Item {
                                     + "}"
                             }
                             HelpText {
-                                text: "Then run hyprctl reload. Saving from this page regenerates both files, "
-                                      + "so manual edits to the Lua files alone will be overwritten."
+                                text: "Затем выполни hyprctl reload. Сохранение на этой странице пересоздаёт оба файла, "
+                                      + "поэтому ручные правки только в Lua-файлах будут перезаписаны."
                             }
                         }
                     }

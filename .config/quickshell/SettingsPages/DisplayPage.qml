@@ -919,7 +919,7 @@ Item {
             spacing: 14
 
             Text {
-                text: "DISPLAY"; color: Theme.text
+                text: "ДИСПЛЕЙ"; color: Theme.text
                 font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
             }
 
@@ -1022,7 +1022,7 @@ Item {
                                     Text {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         visible: pm.width > 70
-                                        text: pm.modelData.name + (page.isMain(pm.modelData) ? " · MAIN" : "")
+                                        text: pm.modelData.name + (page.isMain(pm.modelData) ? " · ОСНОВНОЙ" : "")
                                         color: Theme.textDim
                                         font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                     }
@@ -1109,17 +1109,17 @@ Item {
                         anchors.left: parent.left
                         width: parent.width - identifyButton.width - 8
                         spacing: 6
-                        ActionButton { label: "MAIN ONLY"; current: page.projectionMode === "main"; onClicked: page.mainOnly() }
-                        ActionButton { label: "DUPLICATE"; current: page.projectionMode === "duplicate"; onClicked: page.duplicateDisplays() }
-                        ActionButton { label: "EXTEND"; current: page.projectionMode === "extend"; onClicked: page.extendDisplays() }
-                        ActionButton { label: "SECOND ONLY"; current: page.projectionMode === "second"; onClicked: page.secondOnly() }
+                        ActionButton { label: "ТОЛЬКО ОСНОВНОЙ"; current: page.projectionMode === "main"; onClicked: page.mainOnly() }
+                        ActionButton { label: "ДУБЛИРОВАТЬ"; current: page.projectionMode === "duplicate"; onClicked: page.duplicateDisplays() }
+                        ActionButton { label: "РАСШИРИТЬ"; current: page.projectionMode === "extend"; onClicked: page.extendDisplays() }
+                        ActionButton { label: "ТОЛЬКО ВТОРОЙ"; current: page.projectionMode === "second"; onClicked: page.secondOnly() }
                     }
 
                     ActionButton {
                         id: identifyButton
                         anchors.right: parent.right
                         anchors.top: parent.top
-                        label: "IDENTIFY"
+                        label: "ОПРЕДЕЛИТЬ"
                         onClicked: page.identify()
                     }
                 }
@@ -1185,7 +1185,7 @@ Item {
 
                                         Text {
                                             anchors.centerIn: parent
-                                            text: card.main ? "MAIN" : "SET MAIN"
+                                            text: card.main ? "ОСНОВНОЙ" : "СДЕЛАТЬ ОСНОВНЫМ"
                                             color: card.main ? Theme.accent : Theme.text
                                             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody; font.bold: true; font.letterSpacing: 1
                                         }
@@ -1208,7 +1208,7 @@ Item {
 
                                         Text {
                                             anchors.centerIn: parent
-                                            text: card.off ? "ENABLE" : "DISABLE"
+                                            text: card.off ? "ВКЛЮЧИТЬ" : "ОТКЛЮЧИТЬ"
                                             color: Theme.text
                                             font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody; font.bold: true; font.letterSpacing: 1
                                         }
@@ -1229,7 +1229,7 @@ Item {
 
                                 Text {
                                     width: 36; anchors.verticalCenter: parent.verticalCenter
-                                    text: "SCALE"; color: Theme.textDim
+                                    text: "МАСШТАБ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
                                 DispSlider {
@@ -1259,7 +1259,7 @@ Item {
                                 Text {
                                     width: 36; height: 28
                                     verticalAlignment: Text.AlignVCenter
-                                    text: "RES"; color: Theme.textDim
+                                    text: "РАЗР"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
                                 Flow {
@@ -1300,7 +1300,7 @@ Item {
                                 Text {
                                     width: 36; height: 28
                                     verticalAlignment: Text.AlignVCenter
-                                    text: "HZ"; color: Theme.textDim
+                                    text: "ГЦ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
 
@@ -1340,7 +1340,7 @@ Item {
                                 Text {
                                     width: 36; height: 28
                                     verticalAlignment: Text.AlignVCenter
-                                    text: "ROT"; color: Theme.textDim
+                                    text: "ПОВОРОТ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
 
@@ -1388,7 +1388,7 @@ Item {
                 border.width: 1
                 border.color: resetMouse.containsMouse ? Theme.accent : Theme.border
                 Text {
-                    anchors.centerIn: parent; text: "RESET TO CONFIG"; color: Theme.text
+                    anchors.centerIn: parent; text: "СБРОС ПО КОНФИГУ"; color: Theme.text
                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeGroup; font.bold: true; font.letterSpacing: 1
                 }
                 MouseArea {

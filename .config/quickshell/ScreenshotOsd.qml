@@ -90,30 +90,30 @@ Scope {
 
     // rows of the settings window: header / slider / toggle
     readonly property var settingRows: [
-        { type: "header", label: "Size" },
-        { type: "slider", key: "uiScale",     label: "Scale" },
-        { type: "slider", key: "osdWidth",    label: "Width" },
-        { type: "slider", key: "osdHeight",   label: "Height" },
-        { type: "slider", key: "radius",      label: "Corner radius" },
+        { type: "header", label: "Размер" },
+        { type: "slider", key: "uiScale",     label: "Масштаб" },
+        { type: "slider", key: "osdWidth",    label: "Ширина" },
+        { type: "slider", key: "osdHeight",   label: "Высота" },
+        { type: "slider", key: "radius",      label: "Скругление углов" },
 
-        { type: "header", label: "Thumbnail" },
-        { type: "toggle", key: "showThumb",   label: "Show thumbnail" },
-        { type: "slider", key: "thumbSize",   label: "Thumbnail size" },
-        { type: "slider", key: "imageRadius", label: "Image corner radius" },
+        { type: "header", label: "Миниатюра" },
+        { type: "toggle", key: "showThumb",   label: "Показывать миниатюру" },
+        { type: "slider", key: "thumbSize",   label: "Размер миниатюры" },
+        { type: "slider", key: "imageRadius", label: "Скругление картинки" },
 
-        { type: "header", label: "Text" },
-        { type: "slider", key: "textSize",    label: "Text size" },
-        { type: "toggle", key: "showDetail",  label: "File name / text preview" },
+        { type: "header", label: "Текст" },
+        { type: "slider", key: "textSize",    label: "Размер текста" },
+        { type: "toggle", key: "showDetail",  label: "Имя файла / превью текста" },
 
-        { type: "header", label: "Appearance" },
-        { type: "slider", key: "bgOpacity",   label: "Background opacity" },
-        { type: "toggle", key: "showBorder",  label: "Border" },
+        { type: "header", label: "Внешний вид" },
+        { type: "slider", key: "bgOpacity",   label: "Непрозрачность фона" },
+        { type: "toggle", key: "showBorder",  label: "Обводка" },
 
-        { type: "header", label: "Behavior" },
-        { type: "slider", key: "showMs",      label: "Display time" },
-        { type: "slider", key: "animMs",      label: "Animation duration" },
-        { type: "toggle", key: "hoverPause",  label: "Stay open while hovered" },
-        { type: "toggle", key: "kbOsd",       label: "Show on layout change" }
+        { type: "header", label: "Поведение" },
+        { type: "slider", key: "showMs",      label: "Время показа" },
+        { type: "slider", key: "animMs",      label: "Длительность анимации" },
+        { type: "toggle", key: "hoverPause",  label: "Не скрывать при наведении" },
+        { type: "toggle", key: "kbOsd",       label: "Показывать при смене раскладки" }
     ]
 
     property real offsetX: 0
@@ -267,30 +267,30 @@ Scope {
     readonly property bool isKb: kind === "keyboard"
     readonly property bool isMic: kind === "mic"
     readonly property string titleText: {
-        if (isMic) return micMuted ? "Microphone muted" : "Microphone on"
+        if (isMic) return micMuted ? "Микрофон выключен" : "Микрофон включён"
         if (isKb) return kbLayout
         if (isOcr) {
             switch (ocrState) {
-            case "working":   return "Reading text…"
-            case "done":      return "Text copied"
-            case "empty":     return "No text found"
-            default:          return "OCR cancelled"
+            case "working":   return "Распознаю текст…"
+            case "done":      return "Текст скопирован"
+            case "empty":     return "Текст не найден"
+            default:          return "Распознавание отменено"
             }
         }
-        return cancelled ? "Screenshot cancelled" : "Screenshot saved"
+        return cancelled ? "Скриншот отменён" : "Скриншот сохранён"
     }
     readonly property string subText: {
-        if (isMic) return micMuted ? "Input is off" : "Input is live"
-        if (isKb) return "Keyboard layout"
+        if (isMic) return micMuted ? "Ввод выключен" : "Ввод включён"
+        if (isKb) return "Раскладка клавиатуры"
         if (isOcr) {
             switch (ocrState) {
-            case "working":   return "Please wait"
-            case "done":      return "Copied to clipboard"
-            case "empty":     return "Try a larger area"
-            default:          return "No area selected"
+            case "working":   return "Подожди"
+            case "done":      return "Скопировано в буфер"
+            case "empty":     return "Попробуй область побольше"
+            default:          return "Область не выбрана"
             }
         }
-        return cancelled ? "No area selected" : "Copied to clipboard"
+        return cancelled ? "Область не выбрана" : "Скопировано в буфер"
     }
 
     function showOsd(path) {
@@ -664,7 +664,7 @@ Scope {
 
                     Text {
                         x: 20; y: 10
-                        text: "OSD settings"
+                        text: "Настройки OSD"
                         font.family: "JetBrains Mono"
                         font.pixelSize: 14
                         font.bold: true
@@ -672,7 +672,7 @@ Scope {
                     }
                     Text {
                         x: 20; y: 31
-                        text: "Drag the OSD to move it. Double-click resets."
+                        text: "Перетащи OSD, чтобы переместить. Двойной клик — сброс."
                         font.family: "JetBrains Mono"
                         font.pixelSize: 10
                         color: Theme.textDim
@@ -768,7 +768,7 @@ Scope {
                         host: root
                         x: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Reset all"
+                        label: "Сбросить всё"
                         enabled: root.modified
                         onClicked: root.resetAll()
                     }
@@ -777,7 +777,7 @@ Scope {
                         host: root
                         x: resetAllBtn.x + resetAllBtn.width + 8
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Reset position"
+                        label: "Сбросить положение"
                         enabled: root.moved
                         onClicked: root.resetPosition()
                     }
@@ -787,7 +787,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.rightMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Done"
+                        label: "Готово"
                         primary: true
                         onClicked: root.closeSettings()
                     }

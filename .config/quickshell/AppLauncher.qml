@@ -28,7 +28,7 @@ Scope {
         opacityScript: "~/.config/hypr/scripts/opacity.sh"
     })
     readonly property var modes: ["apps", "clipboard", "opacity"]
-    readonly property var modeLabels: ({ apps: "APPS", clipboard: "CLIPBOARD", opacity: "OPACITY" })
+    readonly property var modeLabels: ({ apps: "ПРИЛОЖЕНИЯ", clipboard: "БУФЕР", opacity: "ПРОЗРАЧНОСТЬ" })
     readonly property var modeGlyphs: ({ apps: "\uf002", clipboard: "\uf0ea", opacity: "\uf042" })
     readonly property var config: cfg
 
@@ -159,7 +159,7 @@ Scope {
     function appResults(raw) {
         if (raw.startsWith(">")) {
             const c = raw.slice(1).trim();
-            return c === "" ? [] : [{ kind: "run", title: "Run: " + c, sub: "", payload: c }];
+            return c === "" ? [] : [{ kind: "run", title: "Запустить: " + c, sub: "", payload: c }];
         }
         const q = raw.toLowerCase();
         const out = [];
@@ -236,7 +236,7 @@ Scope {
         for (let v = 100; v >= min; v -= step) {
             if (raw !== "" && String(v).indexOf(raw.replace("%", "")) < 0) continue;
             const cur = curAlpha >= 0 && Math.abs(v / 100 - curAlpha) < 0.005;
-            out.push({ kind: "opacity", title: v + "%", sub: cur ? "current" : "", current: cur, payload: v });
+            out.push({ kind: "opacity", title: v + "%", sub: cur ? "текущее" : "", current: cur, payload: v });
         }
         return out;
     }
@@ -569,8 +569,8 @@ Scope {
                             anchors.centerIn: parent; visible: root.results.length === 0
                             color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: root.s(12)
                             text: root.mode === "clipboard"
-                                  ? (root.clipOk ? "Clipboard history is empty" : "cliphist not found")
-                                  : root.mode === "opacity" ? "No matching value" : "No results"
+                                  ? (root.clipOk ? "История буфера пуста" : "cliphist не найден")
+                                  : root.mode === "opacity" ? "Нет подходящего значения" : "Ничего не найдено"
                         }
                     }
                 }

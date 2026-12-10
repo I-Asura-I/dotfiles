@@ -28,13 +28,13 @@ Item {
         opacityScript: "~/.config/hypr/scripts/opacity.sh"
     })
     readonly property var startModes: ["apps", "clipboard", "opacity"]
-    readonly property var startModeLabels: ({ apps: "APPS", clipboard: "CLIPBOARD", opacity: "OPACITY" })
+    readonly property var startModeLabels: ({ apps: "ПРИЛОЖЕНИЯ", clipboard: "БУФЕР", opacity: "ПРОЗРАЧНОСТЬ" })
     readonly property var matchModes: ["prefix", "words", "contains", "fuzzy"]
-    readonly property var matchLabels: ({ prefix: "PREFIX", words: "WORD START", contains: "CONTAINS", fuzzy: "FUZZY" })
+    readonly property var matchLabels: ({ prefix: "ПРЕФИКС", words: "НАЧАЛО СЛОВА", contains: "СОДЕРЖИТ", fuzzy: "НЕЧЁТКИЙ" })
     readonly property var sortModes: ["recent", "alpha", "none"]
     readonly property var iconColorModes: ["original", "accent"]
-    readonly property var iconColorLabels: ({ original: "ORIGINAL", accent: "ACCENT" })
-    readonly property var sortLabels: ({ recent: "LATEST OPENED", alpha: "A-Z", none: "DESKTOP ORDER" })
+    readonly property var iconColorLabels: ({ original: "ОРИГИНАЛ", accent: "АКЦЕНТ" })
+    readonly property var sortLabels: ({ recent: "НЕДАВНИЕ", alpha: "A-Z", none: "ПОРЯДОК .DESKTOP" })
 
     // values changed from their defaults (reassigned on every change so bindings update)
     property var s: ({})
@@ -415,14 +415,14 @@ Item {
 
                 Text {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    text: "LAUNCHER"; color: Theme.text
+                    text: "ЛАУНЧЕР"; color: Theme.text
                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeTitle; font.letterSpacing: 3
                 }
 
                 SmallButton {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                     width: 110; height: 22
-                    label: "RESET ALL"
+                    label: "СБРОСИТЬ ВСЁ"
                     buttonEnabled: page.modified
                     onClicked: page.resetAll()
                 }
@@ -436,73 +436,73 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "LAYOUT & APPEARANCE"; key: "layout" }
+                SectionHeader { title: "РАСПОЛОЖЕНИЕ И ВИД"; key: "layout" }
 
                 Card {
                     Cols {
                         LSlider {
-                            label: "WIDTH"
+                            label: "ШИРИНА"
                             from: 300; to: 900; step: 10; unit: " px"
                             value: page.val("width")
                             onMoved: v => page.set("width", v)
                         }
                         LSlider {
-                            label: "VISIBLE ROWS (IDLE)"
+                            label: "ВИДИМЫХ СТРОК (ПОКОЙ)"
                             from: 0; to: 12; step: 1; unit: ""
                             value: page.val("lines")
                             onMoved: v => page.set("lines", v)
                         }
                         LSlider {
-                            label: "VISIBLE ROWS (TYPING)"
+                            label: "ВИДИМЫХ СТРОК (ВВОД)"
                             from: 0; to: 12; step: 1; unit: ""
                             value: page.val("typingLines")
                             onMoved: v => page.set("typingLines", v)
                         }
                         LSlider {
-                            label: "ROW HEIGHT"
+                            label: "ВЫСОТА СТРОКИ"
                             from: 28; to: 72; step: 2; unit: " px"
                             value: page.val("itemH")
                             onMoved: v => page.set("itemH", v)
                         }
                         LSlider {
-                            label: "INPUT HEIGHT"
+                            label: "ВЫСОТА ПОЛЯ ВВОДА"
                             from: 26; to: 60; step: 2; unit: " px"
                             value: page.val("inputH")
                             onMoved: v => page.set("inputH", v)
                         }
                         LSlider {
-                            label: "ICON SIZE"
+                            label: "РАЗМЕР ЗНАЧКОВ"
                             enabled: page.val("showIcons")
                             from: 16; to: 56; step: 2; unit: " px"
                             value: page.val("iconSize")
                             onMoved: v => page.set("iconSize", v)
                         }
                         LSlider {
-                            label: "CORNER RADIUS"
+                            label: "РАДИУС УГЛОВ"
                             from: 0; to: 30; step: 1; unit: " px"
                             value: page.val("radius")
                             onMoved: v => page.set("radius", v)
                         }
                         LSlider {
-                            label: "SCALE"
+                            label: "МАСШТАБ"
                             from: 0.8; to: 1.4; step: 0.05; unit: "×"; decimals: 2
                             value: page.val("scale")
                             onMoved: v => page.set("scale", v)
                         }
                         LSlider {
-                            label: "BORDER WIDTH"
+                            label: "ТОЛЩИНА ОБВОДКИ"
                             from: 0; to: 4; step: 0.5; unit: " px"; decimals: 1
                             value: page.val("borderWidth")
                             onMoved: v => page.set("borderWidth", v)
                         }
                         LSlider {
-                            label: "INPUT BACKGROUND OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ ПОЛЯ ВВОДА"
                             from: 0; to: 0.5; step: 0.02; unit: "%"; displayScale: 100
                             value: page.val("inputAlpha")
                             onMoved: v => page.set("inputAlpha", v)
                         }
                         LSlider {
-                            label: "ICON OPACITY"
+                            label: "НЕПРОЗРАЧНОСТЬ ЗНАЧКОВ"
                             from: 0.1; to: 1; step: 0.05; unit: "%"; displayScale: 100
                             value: page.val("iconAlpha")
                             onMoved: v => page.set("iconAlpha", v)
@@ -514,27 +514,27 @@ Item {
                     Cols {
                         cols: 3
                         ToggleRow {
-                            label: "ICONS"; checked: page.val("showIcons")
+                            label: "ЗНАЧКИ"; checked: page.val("showIcons")
                             onToggled: v => page.set("showIcons", v)
                         }
                         ToggleRow {
-                            label: "MODE TABS"; checked: page.val("showTabs")
+                            label: "ВКЛАДКИ РЕЖИМОВ"; checked: page.val("showTabs")
                             onToggled: v => page.set("showTabs", v)
                         }
                         ToggleRow {
-                            label: "SYNC BG OPACITY"; checked: page.val("syncOpacity")
+                            label: "СИНХР. ПРОЗРАЧНОСТЬ ФОНА"; checked: page.val("syncOpacity")
                             onToggled: v => page.set("syncOpacity", v)
                         }
                         ToggleRow {
-                            label: "CENTER INPUT"; checked: page.val("centerInput")
+                            label: "ПОЛЕ ПО ЦЕНТРУ"; checked: page.val("centerInput")
                             onToggled: v => page.set("centerInput", v)
                         }
                         ToggleRow {
-                            label: "ANIMATION"; checked: page.val("animate")
+                            label: "АНИМАЦИЯ"; checked: page.val("animate")
                             onToggled: v => page.set("animate", v)
                         }
                         CycleChoice {
-                            label: "ICON COLOR"
+                            label: "ЦВЕТ ЗНАЧКОВ"
                             options: page.iconColorModes; labels: page.iconColorLabels
                             current: page.val("iconColor")
                             onPicked: v => page.set("iconColor", v)
@@ -549,11 +549,11 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "BEHAVIOR"; key: "behavior" }
+                SectionHeader { title: "ПОВЕДЕНИЕ"; key: "behavior" }
 
                 Card {
                     LChoice {
-                        label: "OPENS IN (WHEN NO MODE IS GIVEN)"
+                        label: "ОТКРЫВАТЬ В (ЕСЛИ РЕЖИМ НЕ УКАЗАН)"
                         options: page.startModes; labels: page.startModeLabels
                         maxCols: 3
                         current: page.val("startMode")
@@ -562,20 +562,20 @@ Item {
                     Cols {
                         cols: 2
                         ToggleRow {
-                            label: "HOVER SELECTS"; checked: page.val("hoverSelect")
+                            label: "ВЫБОР НАВЕДЕНИЕМ"; checked: page.val("hoverSelect")
                             onToggled: v => page.set("hoverSelect", v)
                         }
                         ToggleRow {
-                            label: "WRAP AROUND"; checked: page.val("wrapNav")
+                            label: "ПО КРУГУ"; checked: page.val("wrapNav")
                             onToggled: v => page.set("wrapNav", v)
                         }
                         ToggleRow {
-                            label: "DRAGGABLE"; checked: page.val("dragEnabled")
+                            label: "ПЕРЕТАСКИВАЕМЫЙ"; checked: page.val("dragEnabled")
                             onToggled: v => page.set("dragEnabled", v)
                         }
                         SmallButton {
                             width: parent.cellWidth
-                            label: "RESET POSITION"
+                            label: "СБРОСИТЬ ПОЛОЖЕНИЕ"
                             buttonEnabled: page.val("offX") !== 0 || page.val("offY") !== 0
                             onClicked: page.setMany({ offX: 0, offY: 0 })
                         }
@@ -589,24 +589,24 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "APPS & WINDOWS"; key: "search" }
+                SectionHeader { title: "ПРИЛОЖЕНИЯ И ОКНА"; key: "search" }
 
                 Card {
                     Cols {
                         CycleChoice {
-                            label: "MATCHING"
+                            label: "ПОИСК"
                             options: page.matchModes; labels: page.matchLabels
                             current: page.val("matching")
                             onPicked: v => page.set("matching", v)
                         }
                         CycleChoice {
-                            label: "SORT"
+                            label: "СОРТИРОВКА"
                             options: page.sortModes; labels: page.sortLabels
                             current: page.val("sortMode")
                             onPicked: v => page.set("sortMode", v)
                         }
                     }
-                    Note { text: "Start a query with > to run it as a shell command." }
+                    Note { text: "Начни запрос с >, чтобы выполнить его как команду." }
                 }
             }
 
@@ -616,18 +616,18 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "CLIPBOARD"; key: "clipboard" }
+                SectionHeader { title: "БУФЕР"; key: "clipboard" }
 
                 Card {
                     Cols {
                         LSlider {
-                            label: "MAX ENTRIES"
+                            label: "МАКС. ЗАПИСЕЙ"
                             from: 20; to: 1000; step: 20; unit: ""
                             value: page.val("clipMax")
                             onMoved: v => page.set("clipMax", v)
                         }
                     }
-                    Note { text: "Needs cliphist + wl-clipboard (run `wl-paste --watch cliphist store` at startup). Del removes the selected entry, Ctrl+Shift+Del wipes the history, right click also removes." }
+                    Note { text: "Нужны cliphist + wl-clipboard (запускай `wl-paste --watch cliphist store` при старте). Del удаляет выбранную запись, Ctrl+Shift+Del очищает историю, ПКМ тоже удаляет." }
                 }
             }
 
@@ -637,18 +637,18 @@ Item {
                 width: parent.width; spacing: 6
                 topPadding: 2
 
-                SectionHeader { title: "OPACITY"; key: "opacity" }
+                SectionHeader { title: "ПРОЗРАЧНОСТЬ"; key: "opacity" }
 
                 Card {
                     Cols {
                         LSlider {
-                            label: "LOWEST VALUE"
+                            label: "МИН. ЗНАЧЕНИЕ"
                             from: 10; to: 50; step: 10; unit: "%"
                             value: page.val("opacityMin")
                             onMoved: v => page.set("opacityMin", v)
                         }
                         LSlider {
-                            label: "STEP"
+                            label: "ШАГ"
                             from: 5; to: 25; step: 5; unit: "%"
                             value: page.val("opacityStep")
                             onMoved: v => page.set("opacityStep", v)

@@ -89,24 +89,24 @@ Scope {
 
     // rows of the settings window: header / slider / toggle
     readonly property var settingRows: [
-        { type: "header", label: "Size" },
-        { type: "slider", key: "uiScale",    label: "Scale" },
+        { type: "header", label: "Размер" },
+        { type: "slider", key: "uiScale",    label: "Масштаб" },
 
-        { type: "slider", key: "textSize",   label: "Text size" },
+        { type: "slider", key: "textSize",   label: "Размер текста" },
 
-        { type: "header", label: "Appearance" },
-        { type: "slider", key: "opacityPct", label: "Overall opacity" },
-        { type: "slider", key: "bgOpacity",  label: "Background opacity" },
-        { type: "slider", key: "radiusPct",  label: "Corner radius" },
-        { type: "toggle", key: "showBorder", label: "Border" },
+        { type: "header", label: "Внешний вид" },
+        { type: "slider", key: "opacityPct", label: "Общая непрозрачность" },
+        { type: "slider", key: "bgOpacity",  label: "Непрозрачность фона" },
+        { type: "slider", key: "radiusPct",  label: "Скругление углов" },
+        { type: "toggle", key: "showBorder", label: "Обводка" },
 
-        { type: "header", label: "Layout" },
-        { type: "toggle", key: "vertical",     label: "Vertical layout" },
-        { type: "toggle", key: "showControls", label: "Pause / stop buttons" },
+        { type: "header", label: "Расположение" },
+        { type: "toggle", key: "vertical",     label: "Вертикальное расположение" },
+        { type: "toggle", key: "showControls", label: "Кнопки паузы / стопа" },
 
-        { type: "header", label: "Behavior" },
-        { type: "slider", key: "animMs",   label: "Hide animation" },
-        { type: "toggle", key: "pulseDot", label: "Pulsing dot" }
+        { type: "header", label: "Поведение" },
+        { type: "slider", key: "animMs",   label: "Анимация скрытия" },
+        { type: "toggle", key: "pulseDot", label: "Пульсирующая точка" }
     ]
 
     function fmt(s) {
@@ -507,7 +507,7 @@ Scope {
                         }
 
                         Text {
-                            text: (root.paused ? "PAUSED " : "REC ") + root.fmt(root.elapsed)
+                            text: (root.paused ? "ПАУЗА " : "ЗАПИСЬ ") + root.fmt(root.elapsed)
                             color: Theme.text
                             font.family: Theme.fontFamily
                             font.pixelSize: root.textSize
@@ -664,7 +664,7 @@ Scope {
 
                     Text {
                         x: 20; y: 10
-                        text: "Recorder OSD settings"
+                        text: "Настройки OSD записи"
                         font.family: "JetBrains Mono"
                         font.pixelSize: 14
                         font.bold: true
@@ -770,7 +770,7 @@ Scope {
                         host: root
                         x: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Reset all"
+                        label: "Сбросить всё"
                         enabled: root.modified
                         onClicked: root.resetAll()
                     }
@@ -779,7 +779,7 @@ Scope {
                         host: root
                         x: resetAllBtn.x + resetAllBtn.width + 8
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Reset position"
+                        label: "Сбросить положение"
                         enabled: root.moved
                         onClicked: root.resetPosition()
                     }
@@ -789,7 +789,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.rightMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        label: "Done"
+                        label: "Готово"
                         primary: true
                         onClicked: root.closeSettings()
                     }
