@@ -29,7 +29,7 @@ Item {
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
         clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
-        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot",
+        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot", devicesLow: 10, devicesMouse: true, hubApi: "http://10.8.0.1:8090/wall/api/state", hubWeb: "", hubSsh: "local=bridge", hubInterval: 5,
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
         posTop: 0, posBottom: 0, posLeft: 0, posRight: 0,
         clockPrimary: "calendar", clockSecondary: "settings", clockTertiary: "barsettings",
@@ -40,7 +40,7 @@ Item {
         centerMods: "clock,weather",
         midRightMods: "",
         endMods: "media,volume,net,bt,notif,power,bright,night,battery,settings,netspeed",
-        layout: "{\"top\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"clock,weather,tasks\",\"midRight\":\"\",\"end\":\"\"},\"right\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"bottom\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"left\":{\"start\":\"cpu,gpu,ram,cputemp,tray,ws,gputemp\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"volume,media,net,bt,notif,power,battery,bright,night,settings,netspeed\"}}"
+        layout: "{\"top\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"clock,weather,tasks\",\"midRight\":\"\",\"end\":\"\"},\"right\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"bottom\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"left\":{\"start\":\"cpu,gpu,ram,cputemp,tray,ws,servers,gputemp\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"volume,media,devices,net,bt,notif,power,battery,bright,night,settings,netspeed\"}}"
     })
     readonly property var positions: ["top", "right", "bottom", "left"]
     readonly property var positionLabels: ({ top: "ВЕРХ", right: "СПРАВА", bottom: "НИЗ", left: "СЛЕВА" })
@@ -69,6 +69,8 @@ Item {
         { id: "bt",       l: "BLUETOOTH" },
         // quick access
         { id: "media",    l: "МЕДИА" },
+        { id: "devices",  l: "УСТРОЙСТВА" },
+        { id: "servers",  l: "СЕРВЕРЫ" },
         { id: "notif",    l: "УВЕДОМЛЕНИЯ" },
         { id: "power",    l: "ПИТАНИЕ" },
         { id: "settings", l: "НАСТРОЙКИ" },
@@ -422,6 +424,32 @@ Item {
             current: tg.checked
             buttonEnabled: !tg.locked
             onClicked: tg.toggled(!tg.checked)
+        }
+    }
+    // Однострочное поле ввода; значение сохраняется по Enter или при уходе фокуса
+    component BarInput: Column {
+        id: bi
+        property string label: ""
+        property string key: ""
+        property string placeholder: ""
+        width: parent.width
+        spacing: 4
+        GroupLabel { text: bi.label }
+        TextField {
+            id: fld
+            width: parent.width; height: 30
+            text: page.val(bi.key)
+            placeholderText: bi.placeholder
+            placeholderTextColor: Theme.textFaint
+            color: Theme.text
+            font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
+            selectByMouse: true
+            background: Rectangle {
+                radius: Theme.radius; color: "#00000000"; border.width: 1
+                border.color: fld.activeFocus ? Theme.accent : Theme.border
+            }
+            onEditingFinished: { if (text !== page.val(bi.key)) page.set(bi.key, text.trim()) }
+            Keys.onEscapePressed: { text = page.val(bi.key); page.searchFocusReleased() }
         }
     }
     component BarSlider: ValueSlider {
@@ -1096,6 +1124,67 @@ Item {
                             value: page.val("mediaMaxW")
                             onMoved: v => page.set("mediaMaxW", v)
                         }
+                    }
+                }
+            }
+            // ---------------- DEVICES ----------------
+            Column {
+                id: secDevices
+                width: parent.width; spacing: 6
+                topPadding: 2
+
+                SectionHeader { title: "УСТРОЙСТВА"; key: "devices" }
+
+                Card {
+                    enabled: page.isOn("devices")
+                    Cols {
+                        ToggleRow {
+                            label: "МЫШЬ ATTACK SHARK (ДОНГЛ)"; checked: page.val("devicesMouse")
+                            onToggled: v => page.set("devicesMouse", v)
+                        }
+                        BarSlider {
+                            label: "КРАСНЫЙ НИЖЕ"
+                            from: 5; to: 50; step: 5; unit: " %"
+                            value: page.val("devicesLow")
+                            onMoved: v => page.set("devicesLow", v)
+                        }
+                    }
+                    Text {
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: "Показываются наушники, колонки, геймпады и мыши, которые сообщают заряд. Нет таких - значка в баре нет."
+                        color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
+                    }
+                }
+            }
+            // ---------------- SERVERS ----------------
+            Column {
+                id: secServers
+                width: parent.width; spacing: 6
+                topPadding: 2
+
+                SectionHeader { title: "СЕРВЕРЫ"; key: "servers" }
+
+                Card {
+                    enabled: page.isOn("servers")
+                    BarInput { label: "АДРЕС API ХАБА"; key: "hubApi"; placeholder: "http://10.8.0.1:8090/wall/api/state" }
+                    BarInput { label: "ВЕБ-ПАНЕЛЬ ХАБА (КНОПКА HUB)"; key: "hubWeb"; placeholder: "пусто - кнопки нет" }
+                    BarInput { label: "SSH: ИМЯ=ХОСТ ЧЕРЕЗ ЗАПЯТУЮ"; key: "hubSsh"; placeholder: "local=bridge, s1=s1" }
+                    Cols {
+                        BarSlider {
+                            label: "ОБНОВЛЯТЬ КАЖДЫЕ"
+                            from: 2; to: 60; step: 1; unit: " с"
+                            value: page.val("hubInterval")
+                            onMoved: v => page.set("hubInterval", v)
+                        }
+                    }
+                    Text {
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: GiatHub.hasToken
+                            ? (GiatHub.ok ? "Токен найден, Хаб отвечает: " + GiatHub.servers.length + " серверов."
+                                          : "Токен найден, но Хаб не отвечает (VPN? адрес?).")
+                            : "Нет токена. Положи его в ~/.config/quickshell/state/hub-token - в git этот файл не попадёт."
+                        color: GiatHub.hasToken && GiatHub.ok ? Theme.textDim : Theme.danger
+                        font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                     }
                 }
             }

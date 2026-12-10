@@ -27,7 +27,7 @@ Scope {
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
         clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
-        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot",
+        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot", devicesLow: 10, devicesMouse: true, hubApi: "http://10.8.0.1:8090/wall/api/state", hubWeb: "", hubSsh: "local=bridge", hubInterval: 5,
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
         posTop: 0, posBottom: 0, posLeft: 0, posRight: 0,
         clockPrimary: "calendar", clockSecondary: "settings", clockTertiary: "barsettings",
@@ -38,7 +38,7 @@ Scope {
         centerMods: "clock,weather",
         midRightMods: "",
         endMods: "media,volume,net,bt,notif,power,bright,night,battery,settings,netspeed",
-        layout: "{\"top\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"clock,weather,tasks\",\"midRight\":\"\",\"end\":\"\"},\"right\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"bottom\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"left\":{\"start\":\"cpu,gpu,ram,cputemp,tray,ws,gputemp\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"volume,media,net,bt,notif,power,battery,bright,night,settings,netspeed\"}}"
+        layout: "{\"top\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"clock,weather,tasks\",\"midRight\":\"\",\"end\":\"\"},\"right\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"bottom\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"left\":{\"start\":\"cpu,gpu,ram,cputemp,tray,ws,servers,gputemp\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"volume,media,devices,net,bt,notif,power,battery,bright,night,settings,netspeed\"}}"
     })
     readonly property var positions: ["top", "right", "bottom", "left"]
     readonly property var styles: ["floating", "joined", "strip", "islands"]
@@ -105,6 +105,9 @@ Scope {
             property int mediaMaxW: root.defaults.mediaMaxW; property bool mediaScroll: root.defaults.mediaScroll
             property bool mediaMusicOnly: root.defaults.mediaMusicOnly
             property bool mediaCover: root.defaults.mediaCover
+            property int devicesLow: root.defaults.devicesLow; property bool devicesMouse: root.defaults.devicesMouse
+            property string hubApi: root.defaults.hubApi; property string hubWeb: root.defaults.hubWeb
+            property string hubSsh: root.defaults.hubSsh; property int hubInterval: root.defaults.hubInterval
             property string hoverFx: root.defaults.hoverFx
             property string stripCorner: root.defaults.stripCorner
             property int stripAngle: root.defaults.stripAngle
@@ -508,6 +511,8 @@ Scope {
         { id: "tasks",    l: "Открытые приложения" },
         { id: "tray",     l: "Системный трей" },
         { id: "media",    l: "Медиа" },
+        { id: "devices",  l: "Устройства" },
+        { id: "servers",  l: "Серверы" },
         { id: "volume",   l: "Громкость" },
         { id: "bright",   l: "Яркость" },
         { id: "night",    l: "Ночной режим" },
@@ -527,7 +532,7 @@ Scope {
     readonly property var defMap: moduleDefs.reduce((m, d) => { m[d.id] = d; return m; }, {})
     readonly property var comps: ({
         cpu: cpuC, ram: ramC, gpu: gpuC, cputemp: cpuTempC, gputemp: gpuTempC,
-        ws: wsMinimal ? wsMinC : wsDotsC, tasks: tasksC, tray: trayC, media: mediaC, volume: volumeC,
+        ws: wsMinimal ? wsMinC : wsDotsC, tasks: tasksC, tray: trayC, media: mediaC, devices: devicesC, servers: serversC, volume: volumeC,
         bright: brightC, night: nightC, battery: batteryC,
         bt: btC, net: netC, netspeed: netSpeedC, weather: weatherC, clock: clockC, icon: iconC
     })
@@ -553,6 +558,8 @@ Scope {
         if (!isOn(id)) return false;
         switch (id) {
         case "media":   return mq.held && mq.title !== "";
+        case "devices": return DeviceBatt.items.length > 0;
+        case "servers": return GiatHub.hasToken && GiatHub.everOk;
         case "battery": return hasBattery;
         case "bt":      return hasBt;
         case "tray":    return cfg.trayArrow ? SystemTray.items.values.length > 0 : hasTray;
@@ -2083,6 +2090,90 @@ Component {
                 anchors.horizontalCenterOffset: tn.x
                 anchors.verticalCenterOffset: tn.y
                 rotation: root.vertical ? (root.edge === "left" ? -90 : 90) : 0
+            }
+        }
+    }
+    Component {
+        id: devicesC
+        Mod {
+            id: devMod
+            // одно устройство - его значок, несколько - общий; красный, если что-то ниже порога
+            glyph: DeviceBatt.barGlyph; warning: DeviceBatt.anyLow
+            noTip: true; noSecondary: true
+            onPrimary: root.run("qs ipc call settings bluetooth")
+            property bool overCard: false
+            property bool cardShown: false
+            readonly property bool wantCard: hovered || overCard
+            onWantCardChanged: {
+                if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
+                else { openT.stop(); closeT.restart() }
+            }
+            Timer { id: openT; interval: 250; onTriggered: devMod.cardShown = true }
+            Timer { id: closeT; interval: 400; onTriggered: { devMod.cardShown = false; devMod.overCard = false } }
+            LazyLoader {
+                active: devMod.cardShown
+                PopupWindow {
+                    readonly property var win: devMod.QsWindow.window
+                    readonly property point p: win.contentItem.mapFromItem(devMod, 0, 0)
+                    anchor.window: win
+                    anchor.adjustment: PopupAdjustment.Slide
+                    anchor.rect.x: root.vertical
+                        ? (root.edge === "left" ? p.x + devMod.width + 8 : p.x - implicitWidth - 8)
+                        : p.x + (devMod.width - implicitWidth) / 2
+                    anchor.rect.y: root.vertical
+                        ? p.y + (devMod.height - implicitHeight) / 2
+                        : (root.edge === "top" ? p.y + devMod.height + 8 : p.y - implicitHeight - 8)
+                    implicitWidth: pc.implicitWidth; implicitHeight: pc.implicitHeight
+                    color: "transparent"; visible: true
+                    DevicesCard {
+                        id: pc
+                        anchors.fill: parent
+                        k: cfg.tooltipScale
+                        HoverHandler { onHoveredChanged: devMod.overCard = hovered }
+                    }
+                }
+            }
+        }
+    }
+    Component {
+        id: serversC
+        Mod {
+            id: srvMod
+            // красный - какой-то сервер потерян или Хаб не отвечает
+            glyph: String.fromCodePoint(0xF048B); warning: GiatHub.alert
+            noTip: true; noSecondary: true
+            onPrimary: srvMod.cardShown = !srvMod.cardShown
+            property bool overCard: false
+            property bool cardShown: false
+            readonly property bool wantCard: hovered || overCard
+            onWantCardChanged: {
+                if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
+                else { openT.stop(); closeT.restart() }
+            }
+            Timer { id: openT; interval: 250; onTriggered: srvMod.cardShown = true }
+            Timer { id: closeT; interval: 400; onTriggered: { srvMod.cardShown = false; srvMod.overCard = false } }
+            LazyLoader {
+                active: srvMod.cardShown
+                PopupWindow {
+                    readonly property var win: srvMod.QsWindow.window
+                    readonly property point p: win.contentItem.mapFromItem(srvMod, 0, 0)
+                    anchor.window: win
+                    anchor.adjustment: PopupAdjustment.Slide
+                    anchor.rect.x: root.vertical
+                        ? (root.edge === "left" ? p.x + srvMod.width + 8 : p.x - implicitWidth - 8)
+                        : p.x + (srvMod.width - implicitWidth) / 2
+                    anchor.rect.y: root.vertical
+                        ? p.y + (srvMod.height - implicitHeight) / 2
+                        : (root.edge === "top" ? p.y + srvMod.height + 8 : p.y - implicitHeight - 8)
+                    implicitWidth: pc.implicitWidth; implicitHeight: pc.implicitHeight
+                    color: "transparent"; visible: true
+                    ServersCard {
+                        id: pc
+                        anchors.fill: parent
+                        k: cfg.tooltipScale
+                        HoverHandler { onHoveredChanged: srvMod.overCard = hovered }
+                    }
+                }
             }
         }
     }
