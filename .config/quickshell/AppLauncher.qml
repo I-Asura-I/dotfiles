@@ -66,6 +66,7 @@ Scope {
     // State
     // ------------------------------------------------------------------
     property bool open: false
+    property bool cardHovered: false
     property string mode: "apps"
     property string query: ""
     property string screenName: ""
@@ -111,6 +112,11 @@ Scope {
         function opacity(): void { root.toggle("opacity"); }
         function show(mode: string): void { root.show(mode); }
         function hide(): void { root.hide(); }
+        // Super+C: закрыть лаунчер, если мышь над ним; иначе пусть закроется обычное окно
+        function closeIfHovered(): string {
+            if (root.open && root.cardHovered) { root.hide(); return "closed"; }
+            return "no";
+        }
     }
 
     // ------------------------------------------------------------------
@@ -348,6 +354,8 @@ Scope {
 
             Rectangle {
                 id: card
+                // наведена ли мышь на окно - для Super+C (см. closeIfHovered)
+                HoverHandler { onHoveredChanged: root.cardHovered = hovered }
                 readonly property int pad: root.s(10)
                 readonly property int gap: root.s(6)
                 readonly property int maxRows: Math.max(cfg.lines, cfg.typingLines)

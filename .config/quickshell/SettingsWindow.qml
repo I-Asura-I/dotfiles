@@ -40,6 +40,7 @@ Scope {
         }
     }
 
+    property bool cardHovered: false
     readonly property bool showing: life.showing   // logical "settings are open"
     readonly property bool mounted: life.mounted   // window exists
 
@@ -351,6 +352,11 @@ Scope {
         function toggle(): void { root.toggle() }
         function show(): void { root.show() }
         function hide(): void { root.hide() }
+        // Super+C: закрыть настройки, если мышь над ними; иначе пусть закроется обычное окно
+        function closeIfHovered(): string {
+            if (root.showing && root.cardHovered) { root.hide(); return "closed" }
+            return "no"
+        }
         function toggleSidebar(): void { root.toggleSidebar() }
         function resetSidebarWidth(): void { root.resetSidebarWidth() }
         function system(): void { root.selectedIndex = 0, root.show() }
@@ -525,6 +531,8 @@ Scope {
             // Keeps the 3D tilt/parallax, but with OSD-like timing (see PerspectivePanel.qml).
             PerspectivePanel {
                 id: card
+                // наведена ли мышь на окно - для Super+C (см. closeIfHovered)
+                HoverHandler { onHoveredChanged: root.cardHovered = hovered }
                 // whole pixels so the cached texture is never sampled between pixels
                 x: Math.round(root.cardX)
                 y: Math.round(root.cardY)

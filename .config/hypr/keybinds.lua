@@ -143,7 +143,9 @@ bind(mainMod .. " + " .. launcher_key,      hl.dsp.exec_cmd("qs ipc call launche
 bind(mainMod .. " + " .. sidepanel_key,         hl.dsp.exec_cmd("qs ipc call sidepanel toggle"))
 bind(mainMod .. " + " .. files_key,         hl.dsp.exec_cmd(fileManager))
 bind(mainMod .. " + " .. browser_key,       hl.dsp.exec_cmd("python3 " .. home .. "/.config/hypr/scripts/default-browser.py"))
-bind(mainMod .. " + " .. close_key,         hl.dsp.window.close())
+-- Super+C: если мышь над настройками (Super+I) или лаунчером (Super+O / Super+R) -
+-- закрыть их, иначе - закрыть активное окно, как обычно
+bind(mainMod .. " + " .. close_key,         hl.dsp.exec_cmd([[sh -c 'for t in settings launcher; do [ "$(qs ipc call $t closeIfHovered 2>/dev/null)" = closed ] && exit 0; done; hyprctl dispatch "hl.dsp.window.close()"']]))
 bind(mainMod .. " + " .. lock_key,          hl.dsp.exec_cmd("qs ipc call lock lock"))
 bind(mainMod .. " + " .. power_key,         hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 bind(mainMod .. " + " .. settings_key,      hl.dsp.exec_cmd("qs ipc call settings toggle"))
