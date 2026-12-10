@@ -660,14 +660,6 @@ Scope {
             id: win
             screen: root.targetScreen
 
-            // клик мимо окна (по рабочему столу, браузеру и т.п.) - закрыть.
-            // Окна бара в списке, чтобы клик по кнопке бара не закрывал и тут же не открывал заново.
-            HyprlandFocusGrab {
-                windows: [win].concat(Object.values(BarBus.bars))
-                active: root.showing
-                onCleared: root.closeMenu()
-            }
-
             // The window is created with `showing` already true, so a plain
             // `opacity: root.showing ? 1 : 0` would pop in with no fade.
             // `reveal` starts false and is bound to `showing` one tick later.
@@ -683,11 +675,23 @@ Scope {
             // Input regions (combined): the input panel plus one rectangle per
             // note column (so empty space around short columns stays click-through).
             mask: Region {
-                item: root.showing ? panel : null
+                item: root.showing ? outsideClick : null
                 Region { item: (root.showing && listBox.visible && listBox.nCols > 0) ? colRect0 : null }
                 Region { item: (root.showing && listBox.visible && listBox.nCols > 1) ? colRect1 : null }
                 Region { item: (root.showing && listBox.visible && listBox.nCols > 2) ? colRect2 : null }
                 Region { item: (root.showing && listBox.visible && listBox.nCols > 3) ? colRect3 : null }
+            }
+
+            // Клик мимо окна (рабочий стол, браузер и т.п.) - закрыть. Именно КЛИК:
+            // пока окно открыто, эта невидимая подложка на весь экран ловит нажатия,
+            // а простое движение мыши ничего не закрывает.
+            MouseArea {
+                id: outsideClick
+                anchors.fill: parent
+                z: -1
+                enabled: root.showing
+                acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                onPressed: root.closeMenu()
             }
 
             onWidthChanged: {

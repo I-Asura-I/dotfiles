@@ -298,21 +298,25 @@ Scope {
         PanelWindow {
             id: win
             screen: Quickshell.screens.find(sc => sc.name === root.screenName) ?? Quickshell.screens[0]
-
-            // клик мимо окна (по рабочему столу, браузеру и т.п.) - закрыть.
-            // Окна бара в списке, чтобы клик по кнопке бара не закрывал и тут же не открывал заново.
-            HyprlandFocusGrab {
-                windows: [win].concat(Object.values(BarBus.bars))
-                active: root.open
-                onCleared: root.hide()
-            }
             anchors { top: true; bottom: true; left: true; right: true }
             exclusionMode: ExclusionMode.Ignore
             color: "transparent"
             WlrLayershell.namespace: "launcher"
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-            mask: Region { item: win.dragging ? win.contentItem : card }
+            mask: Region { item: outsideClick }
+
+            // Клик мимо окна (рабочий стол, браузер и т.п.) - закрыть. Именно КЛИК:
+            // пока окно открыто, эта невидимая подложка на весь экран ловит нажатия,
+            // а простое движение мыши ничего не закрывает.
+            MouseArea {
+                id: outsideClick
+                anchors.fill: parent
+                z: -1
+                enabled: root.open
+                acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                onPressed: root.hide()
+            }
 
             property bool dragging: false
             property real dragPx: 0
