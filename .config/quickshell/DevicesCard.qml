@@ -49,6 +49,12 @@ Rectangle {
 
                 Item {
                     width: parent.width; height: Math.max(ico.implicitHeight, nm.implicitHeight)
+                    // клик - следующий значок (наушники → гарнитура → колонка → ...)
+                    MouseArea {
+                        anchors.fill: parent; anchors.margins: -4
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: DeviceBatt.cycleKind(row.modelData.name, row.modelData.kind)
+                    }
                     Text {
                         id: ico
                         anchors.verticalCenter: parent.verticalCenter

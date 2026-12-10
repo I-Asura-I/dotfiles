@@ -740,6 +740,12 @@ Scope {
                 root.moveTo(id, edgeName, section);
         }
         function shiftModule(id: string, delta: int): void { if (root.valid(id)) root.shiftBy(id, delta); }
+        // поставить модуль сразу после другого: qs ipc call bar placeAfter devices media
+        function placeAfter(id: string, after: string): void {
+            if (!root.valid(id) || !root.valid(after) || id === after) return;
+            const p = root.placeOf(after);
+            root.moveToIndex(id, p.edge, p.sec, root.layout[p.edge][p.sec].indexOf(after) + 1);
+        }
         function batteryTest(on: bool): void { BarBus.batTest = on; }
         function batteryLevel(pct: int): void { BarBus.batTestPct = Math.max(0, Math.min(100, pct)); }
         function batteryCharging(on: bool): void { BarBus.batTestCharging = on; }

@@ -32,6 +32,26 @@ Singleton {
         }
     }
 
+    // ---- свои значки устройств: { "имя": "speaker" } в state/devices-icons.json ----
+    // Bluetooth часто врёт о типе (колонка называет себя гарнитурой), поэтому
+    // клик по устройству в списке переключает значок, и выбор запоминается.
+    property var custom: ({})
+    readonly property var kindOrder: ["headphones", "headset", "speaker", "mouse", "keyboard", "gamepad", "phone", "other"]
+    FileView {
+        id: customFile
+        path: Quickshell.env("HOME") + "/.config/quickshell/state/devices-icons.json"
+        printErrors: false
+        onLoaded: { try { root.custom = JSON.parse(text()) } catch (e) { root.custom = ({}) } }
+    }
+    function cycleKind(name, cur) {
+        const next = kindOrder[(kindOrder.indexOf(cur) + 1) % kindOrder.length]
+        const o = Object.assign({}, custom)
+        o[name] = next
+        custom = o
+        customFile.setText(JSON.stringify(o, null, 2))
+    }
+    function finalKind(name, auto) { return custom[name] ?? auto }
+
     // ---- значки (Nerd Font) ----
     readonly property var glyphs: ({
         headphones: String.fromCodePoint(0xF02CB),
@@ -96,7 +116,7 @@ Singleton {
         for (const d of btList()) {
             if (d.state !== BluetoothDeviceState.Connected || !d.batteryAvailable) continue
             out.push({ key: "bt:" + d.address, name: d.name || d.deviceName || d.address,
-                       kind: kindOf(d.icon), pct: Math.round(d.battery * 100), charging: false, asleep: false })
+                       kind: finalKind(d.name || d.deviceName || d.address, kindOf(d.icon)), pct: Math.round(d.battery * 100), charging: false, asleep: false })
         }
         for (const u of UPower.devices.values) {
             if (u.isLaptopBattery || !u.isPresent) continue
@@ -104,11 +124,11 @@ Singleton {
             if (k === "") continue
             if (String(u.nativePath).indexOf("bluez") >= 0) continue   // уже есть из Bluetooth
             out.push({ key: "up:" + u.nativePath, name: u.model || "Устройство",
-                       kind: k, pct: Math.round(u.percentage * 100),
+                       kind: finalKind(u.model || "Устройство", k), pct: Math.round(u.percentage * 100),
                        charging: u.state === UPowerDeviceState.Charging, asleep: false })
         }
         if (mouseOn && (mouseStatus === "battery" || mouseStatus === "charging" || mouseStatus === "asleep"))
-            out.push({ key: "mouse", name: "Attack Shark", kind: "mouse", pct: mouseLevel,
+            out.push({ key: "mouse", name: "Attack Shark", kind: finalKind("Attack Shark", "mouse"), pct: mouseLevel,
                        charging: mouseStatus === "charging", asleep: mouseStatus === "asleep" })
         return out
     }
