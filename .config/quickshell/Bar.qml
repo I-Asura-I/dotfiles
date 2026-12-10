@@ -403,7 +403,7 @@ Scope {
         const date = cfg.clockDayOnly
             ? (cfg.clockDay ? dayText(d) + " " : "") + Qt.formatDate(d, "dd")
             : (cfg.clockDay ? dayText(d) + ", " : "")
-              + Qt.formatDate(d, cfg.dateOrder === "md" ? "MM/dd" : "dd/MM");
+              + Qt.formatDate(d, cfg.dateOrder === "md" ? "MM/dd" : "dd.MM");
         return t + sep + date;
     }
     function clockBarVText(d) {
@@ -423,7 +423,7 @@ Scope {
         const date = cfg.clockDayOnly
             ? (cfg.clockDay ? dayText(d) + " " : "") + Qt.formatDate(d, "dd")
             : (cfg.clockDay ? dayText(d) + ", " : "")
-              + Qt.formatDate(d, cfg.dateOrder === "md" ? "MM/dd" : "dd/MM");
+              + Qt.formatDate(d, cfg.dateOrder === "md" ? "MM/dd" : "dd.MM");
         return t + sep + bold(cfg.dateBold, date);
     }
     function clockRichV(d) {
