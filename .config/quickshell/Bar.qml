@@ -1992,12 +1992,48 @@ Component {
     Component {
         id: mediaC
         Interactive {
+            id: mediaMod
             readonly property bool playing: mq.playing
             readonly property real len: strip.totalW
             implicitWidth: root.vertical ? root.panelThick : len + 20; implicitHeight: root.vertical ? len + 20 : 18
-            tip: mq.text; primaryHint: playing ? "Пауза" : "Играть"; secondaryHint: "Следующий трек"
-            tertiaryHint: "Предыдущий трек"; onPrimary: root.mediaAct("toggle"); onSecondary: root.mediaAct("next")
-            onTertiary: root.mediaAct("prev")
+            // ЛКМ - играть/пауза, остальные клики не нужны; вместо подсказки - мини-плеер по наведению
+            noTip: true; noSecondary: true
+            onPrimary: root.mediaAct("toggle")
+
+            // ---- мини-плеер (MediaCard.qml) ----
+            property bool overCard: false
+            property bool cardShown: false
+            readonly property bool wantCard: hovered || overCard
+            onWantCardChanged: {
+                if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
+                else { openT.stop(); closeT.restart() }
+            }
+            Timer { id: openT; interval: 250; onTriggered: mediaMod.cardShown = true }
+            Timer { id: closeT; interval: 350; onTriggered: { mediaMod.cardShown = false; mediaMod.overCard = false } }
+            LazyLoader {
+                active: mediaMod.cardShown && mq.player !== null
+                PopupWindow {
+                    readonly property var win: mediaMod.QsWindow.window
+                    readonly property point p: win.contentItem.mapFromItem(mediaMod, 0, 0)
+                    anchor.window: win
+                    anchor.adjustment: PopupAdjustment.Slide
+                    anchor.rect.x: root.vertical
+                        ? (root.edge === "left" ? p.x + mediaMod.width + 8 : p.x - implicitWidth - 8)
+                        : p.x + (mediaMod.width - implicitWidth) / 2
+                    anchor.rect.y: root.vertical
+                        ? p.y + (mediaMod.height - implicitHeight) / 2
+                        : (root.edge === "top" ? p.y + mediaMod.height + 8 : p.y - implicitHeight - 8)
+                    implicitWidth: mcard.implicitWidth; implicitHeight: mcard.implicitHeight
+                    color: "transparent"; visible: true
+                    MediaCard {
+                        id: mcard
+                        anchors.fill: parent
+                        player: mq.player
+                        k: cfg.tooltipScale
+                        HoverHandler { onHoveredChanged: mediaMod.overCard = hovered }
+                    }
+                }
+            }
             MarqueeStrip {
                 id: strip
                 anchors.centerIn: parent; width: totalW; height: 18
