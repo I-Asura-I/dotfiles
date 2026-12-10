@@ -29,7 +29,7 @@ Item {
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
         clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
-        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, hoverFx: "dot",
+        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot",
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
         posTop: 0, posBottom: 0, posLeft: 0, posRight: 0,
         clockPrimary: "calendar", clockSecondary: "settings", clockTertiary: "barsettings",
@@ -1077,6 +1077,11 @@ Item {
 
                     Cols {
                         ToggleRow {
+                            label: "ОБЛОЖКА ВМЕСТО НАЗВАНИЯ"; checked: page.val("mediaCover")
+                            onToggled: v => page.set("mediaCover", v)
+                        }
+                        ToggleRow {
+                            enabled: !page.val("mediaCover")
                             label: "БЕГУЩАЯ СТРОКА ВКЛ/ВЫКЛ"; checked: page.val("mediaScroll")
                             onToggled: v => page.set("mediaScroll", v)
                         }
@@ -1085,6 +1090,7 @@ Item {
                             onToggled: v => page.set("mediaMusicOnly", v)
                         }
                         BarSlider {
+                            enabled: !page.val("mediaCover")
                             label: "МАКС. ШИРИНА"
                             from: 60; to: 400; step: 10; unit: " px"
                             value: page.val("mediaMaxW")

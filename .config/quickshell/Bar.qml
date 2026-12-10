@@ -27,7 +27,7 @@ Scope {
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
         clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
-        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, hoverFx: "dot",
+        mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, mediaCover: true, hoverFx: "dot",
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
         posTop: 0, posBottom: 0, posLeft: 0, posRight: 0,
         clockPrimary: "calendar", clockSecondary: "settings", clockTertiary: "barsettings",
@@ -104,6 +104,7 @@ Scope {
             property bool weatherNumber: root.defaults.weatherNumber
             property int mediaMaxW: root.defaults.mediaMaxW; property bool mediaScroll: root.defaults.mediaScroll
             property bool mediaMusicOnly: root.defaults.mediaMusicOnly
+            property bool mediaCover: root.defaults.mediaCover
             property string hoverFx: root.defaults.hoverFx
             property string stripCorner: root.defaults.stripCorner
             property int stripAngle: root.defaults.stripAngle
@@ -1994,8 +1995,14 @@ Component {
         Interactive {
             id: mediaMod
             readonly property bool playing: mq.playing
-            readonly property real len: strip.totalW
-            implicitWidth: root.vertical ? root.panelThick : len + 20; implicitHeight: root.vertical ? len + 20 : 18
+            // Вид в баре: обложка + значок (по умолчанию) или старая бегущая строка
+            readonly property bool coverMode: cfg.mediaCover
+            readonly property int coverPx: Math.max(14, Math.min(22, (root.vertical ? root.panelThick : 22) - 8))
+            readonly property real len: coverMode
+                ? (root.vertical ? coverGrid.implicitHeight : coverGrid.implicitWidth)
+                : strip.totalW
+            implicitWidth: root.vertical ? root.panelThick : len + (coverMode ? 12 : 20)
+            implicitHeight: root.vertical ? len + (coverMode ? 12 : 20) : (coverMode ? coverPx + 4 : 18)
             // ЛКМ - играть/пауза, остальные клики не нужны; вместо подсказки - мини-плеер по наведению
             noTip: true; noSecondary: true
             onPrimary: root.mediaAct("toggle")
@@ -2034,8 +2041,44 @@ Component {
                     }
                 }
             }
+            GridLayout {
+                id: coverGrid
+                visible: mediaMod.coverMode
+                anchors.centerIn: parent
+                columns: root.vertical ? 1 : 2
+                rowSpacing: 3; columnSpacing: 5
+                Rectangle {   // маленькая обложка трека
+                    Layout.alignment: Qt.AlignCenter
+                    width: mediaMod.coverPx; height: width
+                    radius: Math.round(width / 4)
+                    color: Theme.bgCard
+                    border.width: 1; border.color: Theme.borderAccent
+                    clip: true
+                    readonly property string art: mq.player ? (mq.player.trackArtUrl ?? "") : ""
+                    Image {
+                        anchors.fill: parent; anchors.margins: 1
+                        source: parent.art
+                        sourceSize.width: 64; sourceSize.height: 64
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true; smooth: true
+                        visible: status === Image.Ready
+                    }
+                    Text {   // нет обложки - нота
+                        anchors.centerIn: parent
+                        visible: parent.art === ""
+                        text: "\uDB81\uDF5A"; color: Theme.textFaint
+                        font.family: Theme.iconFont; font.pixelSize: Math.round(mediaMod.coverPx * 0.55)
+                    }
+                }
+                Text {   // играет / пауза
+                    Layout.alignment: Qt.AlignCenter
+                    text: mq.glyph; color: Theme.text
+                    font.family: Theme.iconFont; font.pixelSize: Math.round(root.sz.mq * 0.8)
+                }
+            }
             MarqueeStrip {
                 id: strip
+                visible: !mediaMod.coverMode
                 anchors.centerIn: parent; width: totalW; height: 18
                 anchors.horizontalCenterOffset: tn.x
                 anchors.verticalCenterOffset: tn.y
