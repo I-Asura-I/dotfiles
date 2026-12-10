@@ -448,7 +448,7 @@ Item {
 
                     SmallButton {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                        width: 90; height: 24
+                        width: 150; height: 24
                         label: "ОБНОВИТЬ СПИСОК"
                         onClicked: page.refresh()
                     }
@@ -511,7 +511,7 @@ Item {
 
                     SmallButton {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                        width: 90; height: 24
+                        width: 150; height: 24
                         label: "ОБНОВИТЬ СПИСОК"
                         onClicked: page.refresh()
                     }

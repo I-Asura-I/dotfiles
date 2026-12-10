@@ -789,8 +789,8 @@ Scope {
     IpcHandler {
         target: "lock"
         function lock(): void { root.lockNow() }
-        function unlock(): void { root.unlock() }   // dev helper, remove for daily use
-        function toggle(): void { sessionLock.locked ? root.unlock() : root.lockNow() }
+        // снимать блокировку снаружи нельзя (только паролем), поэтому toggle лишь блокирует
+        function toggle(): void { if (!sessionLock.locked) root.lockNow() }
         function preview(): void { root.previewing ? root.closePreview() : root.previewNow(false) }
         function settings(): void { root.previewing ? root.closePreview() : root.previewNow(true) }
     }
@@ -1370,7 +1370,7 @@ Scope {
                     ToggleRow { key: "clockSeconds"; label: "Секунды" }
                     ToggleRow { key: "clockVertical"; label: "Вертикальные часы" }
                     ToggleRow { key: "dateMonthFirst"; label: "Сначала месяц (дата)" }
-                    ToggleRow { key: "ampmLower"; label: "Lowercase am/pm"; enabled: !root.cfg.clock24 }
+                    ToggleRow { key: "ampmLower"; label: "am/pm строчными"; enabled: !root.cfg.clock24 }
                     FontPickRow {}
                 }
 
@@ -1522,7 +1522,7 @@ Scope {
                     SliderRow { key: "controlSpacing"; label: "Отступ кнопок" }
                     SliderRow { key: "weatherY"; label: "Погода (мин. сверху)" }
                     SliderRow { key: "stackGap"; label: "Отступ под часами" }
-                    SliderRow { key: "ampmGap"; label: "AM/PM spacing" }
+                    SliderRow { key: "ampmGap"; label: "Отступ AM/PM" }
                 }
 
                 // ---------------- COLORS (folded) ----------------

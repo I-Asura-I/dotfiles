@@ -588,7 +588,7 @@ Item {
 
                 SmallButton {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                    width: 110; height: 22
+                    width: 130; height: 22
                     label: "СБРОСИТЬ ВСЁ"
                     buttonEnabled: page.modified
                     onClicked: page.resetAll()
@@ -1229,7 +1229,7 @@ Item {
                             onToggled: v => page.set("statsNumbers", v)
                         }
                         ToggleRow {
-                            label: "ICONS/LABELS"; checked: page.val("statsIcons")
+                            label: "ЗНАЧКИ/ПОДПИСИ"; checked: page.val("statsIcons")
                             enabled: !page.val("statsRing")
                             onToggled: v => page.set("statsIcons", v)
                         }

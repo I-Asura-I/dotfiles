@@ -49,8 +49,9 @@ Singleton {
     property var servers: []        // [{ name, label, state, cpu, memory, spark, ... }]
     property bool ok: false         // последний запрос удался
     property bool everOk: false     // хоть раз получили данные
+    property bool failed: false     // последний запрос НЕ удался (до первого ответа - false)
     readonly property int online: servers.filter(s => s.state === "on").length
-    readonly property bool alert: hasToken && !ok || servers.some(s => s.state === "lost")
+    readonly property bool alert: hasToken && failed || servers.some(s => s.state === "lost")
 
     Process {
         id: proc
@@ -64,8 +65,10 @@ Singleton {
                     root.servers = data.servers ?? []
                     root.ok = true
                     root.everOk = true
+                    root.failed = false
                 } catch (e) {
                     root.ok = false
+                    root.failed = true
                 }
             }
         }

@@ -60,7 +60,7 @@ Item {
     })
 
     // Keybind shown in the keyboard section (must match your Hyprland bind).
-    property string switchKeybind: "SUPER + X"
+    property string switchKeybind: "ALT + SHIFT  ИЛИ  SUPER + X"
 
     readonly property string stateDir: Quickshell.env("HOME") + "/.config/quickshell/state"
 
@@ -1415,7 +1415,7 @@ Item {
                     anchors.right: parent.right
                     anchors.rightMargin: 20
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 130; height: 22
+                    width: 150; height: 22
                     label: "СБРОС ПО КОНФИГУ"
                     onClicked: page.resetToConfig()
                 }
@@ -1545,7 +1545,7 @@ Item {
                     // Keybind hint. Clicking it also cycles to the next layout.
                     SmallButton {
                         visible: page.kbLayouts.length > 1
-                        width: 260
+                        width: 360
                         label: "СМЕНА РАСКЛАДКИ  (" + page.switchKeybind + ")"
                         onClicked: page.cycleKbLayout()
                     }

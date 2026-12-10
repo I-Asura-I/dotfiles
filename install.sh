@@ -162,6 +162,11 @@ else
     info "Resolving packages against official repos..."
 
     for pkg in "${PACKAGES[@]}"; do
+        # уже установлено (или есть замена, например quickshell-git вместо quickshell) - пропускаем,
+        # иначе pacman предложит заменить пакет и сорвёт установку всего списка
+        if pacman -T "$pkg" >/dev/null 2>&1; then
+            continue
+        fi
         if pacman -Si "$pkg" >/dev/null 2>&1; then
             OFFICIAL_PACKAGES+=("$pkg")
         elif [[ -n "$AUR_HELPER" ]] && "$AUR_HELPER" -Si "$pkg" >/dev/null 2>&1; then
@@ -176,7 +181,10 @@ else
         if sudo pacman -Syu --needed --noconfirm "${OFFICIAL_PACKAGES[@]}"; then
             success "Official-repo packages installed."
         else
-            warning "pacman reported an error installing one or more official-repo packages. Continuing anyway."
+            warning "pacman reported an error; retrying the packages one by one so one bad package does not block the rest."
+            for pkg in "${OFFICIAL_PACKAGES[@]}"; do
+                sudo pacman -S --needed --noconfirm "$pkg" >/dev/null 2>&1 || warning "Could not install: $pkg"
+            done
         fi
     fi
 

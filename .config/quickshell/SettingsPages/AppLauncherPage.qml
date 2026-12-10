@@ -421,7 +421,7 @@ Item {
 
                 SmallButton {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                    width: 110; height: 22
+                    width: 130; height: 22
                     label: "СБРОСИТЬ ВСЁ"
                     buttonEnabled: page.modified
                     onClicked: page.resetAll()
@@ -654,7 +654,7 @@ Item {
                             onMoved: v => page.set("opacityStep", v)
                         }
                     }
-                    Note { text: "Runs the opacity script with the chosen percentage. Script path: opacityScript in state/launcher-state.json." }
+                    Note { text: "Запускает скрипт прозрачности с выбранным процентом. Путь к скрипту: opacityScript в state/launcher-state.json." }
                 }
             }
         }

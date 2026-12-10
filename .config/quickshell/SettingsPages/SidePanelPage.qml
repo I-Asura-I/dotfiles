@@ -586,7 +586,7 @@ Item {
 
                 SmallButton {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                    width: 110; height: 22
+                    width: 130; height: 22
                     label: "СБРОСИТЬ ВСЁ"
                     buttonEnabled: page.modified
                     onClicked: page.resetAll()
@@ -931,7 +931,7 @@ Item {
                         width: parent.width; spacing: 6
                         SmallButton {
                             id: useBtn
-                            width: 110
+                            width: 200
                             label: (page.val("notifBgEnabled") ? "● " : "○ ") + "ИСПОЛЬЗОВАТЬ КАРТИНКУ"
                             current: page.val("notifBgEnabled")
                             onClicked: page.set("notifBgEnabled", !page.val("notifBgEnabled"))

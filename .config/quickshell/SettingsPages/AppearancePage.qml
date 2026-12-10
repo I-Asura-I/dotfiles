@@ -1255,7 +1255,7 @@ Item {
 
                         SmallButton {
                             id: useBtn
-                            width: 110
+                            width: 200
                             label: (Theme.bgImageEnabled ? "● " : "○ ") + "ИСПОЛЬЗОВАТЬ КАРТИНКУ"
                             current: Theme.bgImageEnabled
                             onClicked: Theme.setHub("bgImageEnabled", !Theme.bgImageEnabled)

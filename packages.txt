@@ -188,3 +188,4 @@ unzip
 # --------------------------------------------------
 
 python-gobject
+lua        # нужен fastfetch (рамки и проценты в config.jsonc)

@@ -1178,12 +1178,13 @@ Item {
 
                                     Rectangle {
                                         visible: !card.off && page.activeMonitors.length > 1
-                                        width: 84; height: 24; radius: Theme.radius
+                                        width: Math.max(84, mainTxt.implicitWidth + 20); height: 24; radius: Theme.radius
                                         color: card.main ? Theme.alpha(Theme.accent, 0.10) : (mainMouse.containsMouse ? Theme.alpha(Theme.accent, 0.08) : "#00000000")
                                         border.width: 1
                                         border.color: card.main || mainMouse.containsMouse ? Theme.accent : Theme.border
 
                                         Text {
+                                            id: mainTxt
                                             anchors.centerIn: parent
                                             text: card.main ? "ОСНОВНОЙ" : "СДЕЛАТЬ ОСНОВНЫМ"
                                             color: card.main ? Theme.accent : Theme.text
@@ -1201,12 +1202,13 @@ Item {
 
                                     Rectangle {
                                         visible: card.off || page.activeMonitors.length > 1
-                                        width: 72; height: 24; radius: Theme.radius
+                                        width: Math.max(72, toggleTxt.implicitWidth + 20); height: 24; radius: Theme.radius
                                         color: toggleMouse.containsMouse ? Theme.alpha(Theme.accent, 0.08) : "#00000000"
                                         border.width: 1
                                         border.color: toggleMouse.containsMouse ? Theme.accent : Theme.border
 
                                         Text {
+                                            id: toggleTxt
                                             anchors.centerIn: parent
                                             text: card.off ? "ВКЛЮЧИТЬ" : "ОТКЛЮЧИТЬ"
                                             color: Theme.text
@@ -1228,12 +1230,12 @@ Item {
                                 width: parent.width; spacing: 8
 
                                 Text {
-                                    width: 36; anchors.verticalCenter: parent.verticalCenter
+                                    width: 64; anchors.verticalCenter: parent.verticalCenter
                                     text: "МАСШТАБ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
                                 DispSlider {
-                                    width: parent.width - 36 - 8
+                                    width: parent.width - 64 - 8
                                     anchors.verticalCenter: parent.verticalCenter
                                     from: page.scaleMin; to: page.scaleMax; step: 0
                                     unit: "x"; decimals: 2; valueWidth: 44
@@ -1257,13 +1259,13 @@ Item {
                                 visible: !card.off
                                 width: parent.width; spacing: 8
                                 Text {
-                                    width: 36; height: 28
+                                    width: 64; height: 28
                                     verticalAlignment: Text.AlignVCenter
                                     text: "РАЗР"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
                                 Flow {
-                                    width: parent.width - 36 - 8; spacing: 6
+                                    width: parent.width - 64 - 8; spacing: 6
                                     Repeater {
                                         model: card.off ? [] : page.resolutionList(card.modelData)
                                         delegate: Rectangle {
@@ -1298,14 +1300,14 @@ Item {
                                 visible: !card.off
                                 width: parent.width; spacing: 8
                                 Text {
-                                    width: 36; height: 28
+                                    width: 64; height: 28
                                     verticalAlignment: Text.AlignVCenter
                                     text: "ГЦ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
 
                                 Flow {
-                                    width: parent.width - 36 - 8; spacing: 6
+                                    width: parent.width - 64 - 8; spacing: 6
                                     Repeater {
                                         model: card.off ? [] : page.refreshRates(card.modelData)
                                         delegate: Rectangle {
@@ -1338,14 +1340,14 @@ Item {
                                 visible: !card.off
                                 width: parent.width; spacing: 8
                                 Text {
-                                    width: 36; height: 28
+                                    width: 64; height: 28
                                     verticalAlignment: Text.AlignVCenter
                                     text: "ПОВОРОТ"; color: Theme.textDim
                                     font.family: Theme.fontFamily; font.pixelSize: Theme.textSizeBody
                                 }
 
                                 Flow {
-                                    width: parent.width - 36 - 8; spacing: 6
+                                    width: parent.width - 64 - 8; spacing: 6
                                     Repeater {
                                         model: card.off ? [] : [
                                             { label: "0°", value: 0 },
