@@ -298,6 +298,14 @@ Scope {
         PanelWindow {
             id: win
             screen: Quickshell.screens.find(sc => sc.name === root.screenName) ?? Quickshell.screens[0]
+
+            // клик мимо окна (по рабочему столу, браузеру и т.п.) - закрыть.
+            // Окна бара в списке, чтобы клик по кнопке бара не закрывал и тут же не открывал заново.
+            HyprlandFocusGrab {
+                windows: [win].concat(Object.values(BarBus.bars))
+                active: root.open
+                onCleared: root.hide()
+            }
             anchors { top: true; bottom: true; left: true; right: true }
             exclusionMode: ExclusionMode.Ignore
             color: "transparent"

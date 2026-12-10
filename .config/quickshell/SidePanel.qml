@@ -1335,6 +1335,14 @@ function openApp(n) {
             id: win
             screen: root.targetScreen
 
+            // клик мимо окна (по рабочему столу, браузеру и т.п.) - закрыть.
+            // Окна бара в списке, чтобы клик по кнопке бара не закрывал и тут же не открывал заново.
+            HyprlandFocusGrab {
+                windows: [win].concat(Object.values(BarBus.bars))
+                active: root.panelOpen
+                onCleared: root.closePanel()
+            }
+
             // Feed the window's readiness into the lifecycle (restored when the window is destroyed)
             Binding { target: life; property: "sized"; value: win.width > 0 && win.height > 0 }
             // contentReady only becomes true once the layout has stopped changing for 180 ms

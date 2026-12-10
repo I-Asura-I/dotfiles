@@ -660,6 +660,14 @@ Scope {
             id: win
             screen: root.targetScreen
 
+            // клик мимо окна (по рабочему столу, браузеру и т.п.) - закрыть.
+            // Окна бара в списке, чтобы клик по кнопке бара не закрывал и тут же не открывал заново.
+            HyprlandFocusGrab {
+                windows: [win].concat(Object.values(BarBus.bars))
+                active: root.showing
+                onCleared: root.closeMenu()
+            }
+
             // The window is created with `showing` already true, so a plain
             // `opacity: root.showing ? 1 : 0` would pop in with no fade.
             // `reveal` starts false and is bound to `showing` one tick later.
