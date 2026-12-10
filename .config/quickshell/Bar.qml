@@ -25,7 +25,7 @@ Scope {
         batNumber: false, batPercent: false, batRing: true, batLabel: false, batScale: 1,
         volStep: 5, volMax: 100, volScale: 1, volNumber: false, volPercent: false, volRing: true, volLabel: false,
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
-        clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "md", weekMonday: true,
+        clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
         mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, hoverFx: "dot",
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
@@ -381,7 +381,7 @@ Scope {
         return cfg.clockPadHour ? pad2(h) : String(h);
     }
     function ampmText(d) { return applyCase(d.getHours() >= 12 ? "PM" : "AM"); }
-    function dayText(d) { return applyCase(Qt.formatDate(d, "ddd")); }
+    function dayText(d) { return applyCase(new Date(d).toLocaleDateString(Qt.locale(), "ddd")); }
     function clockParts(d) {
         const p = [hourText(d), pad2(d.getMinutes())];
         if (cfg.clockSeconds) p.push(pad2(d.getSeconds()));
@@ -1527,7 +1527,7 @@ Scope {
                 else root.doAction(a);
             }
             rich: true; baseSize: Math.max(4, Math.round(root.sz.clock * cfg.clockScale)); text: root.clockRichText(clk.date)
-            vtext: root.clockRichV(clk.date); tip: Qt.formatDate(clk.date, "dddd, d MMMM yyyy")
+            vtext: root.clockRichV(clk.date); tip: new Date(clk.date).toLocaleDateString(Qt.locale(), "dddd, d MMMM yyyy")
             primaryHint: root.actionHint(cfg.clockPrimary); secondaryHint: root.actionHint(cfg.clockSecondary)
             tertiaryHint: root.actionHint(cfg.clockTertiary); noSecondary: secondaryHint === ""
             onPrimary: act(cfg.clockPrimary); onSecondary: act(cfg.clockSecondary); onTertiary: act(cfg.clockTertiary)

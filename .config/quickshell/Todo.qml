@@ -494,7 +494,7 @@ Scope {
         var hm = Qt.formatTime(d, d.getSeconds() !== 0 ? "HH:mm:ss" : "HH:mm")
         if (d.toDateString() === now.toDateString()) return "Сегодня " + hm
         if (d.toDateString() === tom.toDateString()) return "Завтра " + hm
-        return Qt.formatDate(d, "d MMM") + " " + hm
+        return new Date(d).toLocaleDateString(Qt.locale(), "d MMM") + " " + hm
     }
 
     function notify(title) {

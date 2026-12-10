@@ -27,7 +27,7 @@ Item {
         batNumber: false, batPercent: false, batRing: true, batLabel: false, batScale: 1,
         volStep: 5, volMax: 100, volScale: 1, volNumber: false, volPercent: false, volRing: true, volLabel: false,
         trayArrow: true, lightIcons: "star", brightStep: 5, nightStep: 100, brightRing: true, nightRing: true,
-        clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "md", weekMonday: true,
+        clock24: true, clockScale: 1, clockBold: true, dateBold: false, clockSeconds: false, clockPadHour: true, clockAmPm: true, clockDate: true, clockDay: true, clockDot: true, clockDayOnly: false, clockCase: "normal", dateOrder: "dm", weekMonday: true,
         weatherIcon: true, weatherF: false, weatherCity: "", weatherCase: "normal", weatherSymbol: true, weatherNumber: false,
         mediaMaxW: 110, mediaScroll: true, mediaMusicOnly: true, hoverFx: "dot",
         stripCorner: "tab", stripAngle: 18, stripRadius: 11, stripFlare: 14, stripDivide: "wings", stripPad: 3, stripFrame: true, frameRadius: 13, frameMargin: 4, borderWidth: 1,
@@ -43,6 +43,7 @@ Item {
         layout: "{\"top\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"clock,weather,tasks\",\"midRight\":\"\",\"end\":\"\"},\"right\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"bottom\":{\"start\":\"\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"\"},\"left\":{\"start\":\"cpu,gpu,ram,cputemp,tray,ws,gputemp\",\"midLeft\":\"\",\"center\":\"\",\"midRight\":\"\",\"end\":\"volume,media,net,bt,notif,power,battery,bright,night,settings,netspeed\"}}"
     })
     readonly property var positions: ["top", "right", "bottom", "left"]
+    readonly property var positionLabels: ({ top: "ВЕРХ", right: "СПРАВА", bottom: "НИЗ", left: "СЛЕВА" })
     readonly property var styles: ["floating", "joined", "strip", "islands"]
     readonly property var clockActions: ["calendar", "quickactions", "settings", "barsettings", "none"]
     readonly property var settingsActions: ["settings", "barsettings", "quickactions", "none"]
@@ -580,7 +581,7 @@ Item {
                 Card {
                     BarChoice {
                         label: "ПЕРЕМЕСТИТЬ БАР"
-                        options: page.positions
+                        options: page.positions; labels: page.positionLabels
                         current: page.val("position")
                         onPicked: v => Quickshell.execDetached(["qs", "ipc", "call", "bar", "setPosition", v])
                     }
@@ -797,7 +798,7 @@ Item {
                             model: page.positions
                             delegate: ToggleRow {
                                 required property string modelData
-                                label: modelData.toUpperCase()
+                                label: page.positionLabels[modelData] ?? modelData.toUpperCase()
                                 checked: page.val("noReserve").split(",").indexOf(modelData) < 0
                                 onToggled: v => {
                                     const l = page.val("noReserve").split(",").filter(x => x && x !== modelData)

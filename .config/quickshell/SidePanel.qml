@@ -890,7 +890,7 @@ Scope {
         const d = new Date(ms)
         return d.toDateString() === new Date().toDateString()
             ? Qt.formatDateTime(d, "HH:mm")
-            : Qt.formatDateTime(d, "dd MMM HH:mm")
+            : new Date(d).toLocaleString(Qt.locale(), "dd MMM HH:mm")
     }
     function copyText(s, b) { Quickshell.execDetached(["wl-copy", b !== "" ? s + "\n" + b : s]); }
     function copyRaw(s) { Quickshell.execDetached(["wl-copy", s]); }

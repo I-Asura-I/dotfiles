@@ -536,7 +536,7 @@ Item {
                         sz: 12
                         color: Theme.textDim
                         elide: Text.ElideNone
-                        text: cw.cs(Qt.formatDate(cw.now, "dddd") + "\n" + Qt.formatDate(cw.now, "MMMM d"))
+                        text: cw.cs(new Date(cw.now).toLocaleDateString(Qt.locale(), "dddd") + "\n" + new Date(cw.now).toLocaleDateString(Qt.locale(), "d MMMM"))
                     }
                 }
 
@@ -566,7 +566,7 @@ Item {
                             font.bold: true
                             font.family: Theme.fontFamily
                             color: titleMa.containsMouse ? cw.accent : Theme.text
-                            text: cw.cs(Qt.formatDate(calView.view, "MMMM yyyy"))
+                            text: cw.cs(new Date(calView.view).toLocaleDateString(Qt.locale(), "MMMM yyyy"))
                         }
                         MouseArea {
                             id: titleMa
@@ -704,7 +704,7 @@ Item {
                         width: parent.width
                         sz: 11
                         font.bold: true
-                        text: cw.selTs >= 0 ? cw.cs(Qt.formatDate(new Date(cw.selTs), "dddd, d MMMM")) : ""
+                        text: cw.selTs >= 0 ? cw.cs(new Date(new Date(cw.selTs)).toLocaleDateString(Qt.locale(), "dddd, d MMMM")) : ""
                     }
 
                     Repeater {
@@ -1008,7 +1008,7 @@ Item {
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             sz: 11
                                             color: Theme.textDim
-                                            text: cw.cs(Qt.formatDate(cw.dayDate(dc.modelData.date), "ddd"))
+                                            text: cw.cs(new Date(cw.dayDate(dc.modelData.date)).toLocaleDateString(Qt.locale(), "ddd"))
                                         }
                                         Text {
                                             anchors.horizontalCenter: parent.horizontalCenter

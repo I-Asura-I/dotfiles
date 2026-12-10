@@ -1732,7 +1732,7 @@ Scope {
                 // the Y slider is the minimum: the date moves down when the clock grows (vertical layout)
                 y: Math.max(root.cfg.dateY * lv.ui,
                             root.cfg.showTime ? timeLbl.y + timeLbl.height + root.cfg.stackGap * lv.ui : 0)
-                text: Qt.formatDateTime(clock.date, root.cfg.dateMonthFirst
+                text: new Date(clock.date).toLocaleString(Qt.locale(), root.cfg.dateMonthFirst
                                                     ? "dddd, MMMM dd, yyyy"
                                                     : "dddd, dd MMMM yyyy")
                 font.family: root.fontFamily
