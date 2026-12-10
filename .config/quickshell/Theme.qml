@@ -29,7 +29,7 @@ QtObject {
     readonly property int textSizeBody: 11
     readonly property int textSizeSmall: 10
 
-    property real bgAlpha: 0.7
+    property real bgAlpha: 1.0
 
     // ---- Global border opacity (Hyprland window borders + Theme.accent) ----
     property real borderOpacity: 1.0
@@ -115,7 +115,7 @@ QtObject {
         tiltStrength = 7
         settingsScale = 1.0
         settingsBorder = true
-        bgAlpha = 0.7
+        bgAlpha = 1.0
         radius = 10
         borderOpacity = 1.0
         borderWidth = 1

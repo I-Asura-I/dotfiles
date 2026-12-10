@@ -56,7 +56,7 @@ Scope {
         thumbSize:   { min: 24,   max: 150,  def: 60,   step: 2,   unit: " px" },
         imageRadius: { min: 0,    max: 75,   def: 20,   step: 1,   unit: " px" },
         textSize:    { min: 9,    max: 28,   def: 13,   step: 1,   unit: " px" },
-        bgOpacity:   { min: 0,    max: 100,  def: 60,   step: 5,   unit: " %" },
+        bgOpacity:   { min: 0,    max: 100,  def: 100,   step: 5,   unit: " %" },
         showMs:      { min: 1000, max: 8000, def: 2200, step: 200, unit: " ms" },
         animMs:      { min: 0,    max: 500,  def: 150,  step: 25,  unit: " ms" }
     })

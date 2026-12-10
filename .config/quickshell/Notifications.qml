@@ -36,7 +36,7 @@ Scope {
         popupHeight: { min: 56,   max: 240,   def: 56,   step: 2,   unit: " px" },
         uiScale:     { min: 70,   max: 160,   def: 85,   step: 5,   unit: " %" },
         textSize:    { min: 9,    max: 28,    def: 12,   step: 1,   unit: " px" },
-        bgOpacity:   { min: 0,    max: 100,   def: 50,   step: 5,   unit: " %" },
+        bgOpacity:   { min: 0,    max: 100,   def: 100,   step: 5,   unit: " %" },
         radius:      { min: 0,    max: 60,    def: 12,   step: 1,   unit: " px" },
         showMs:      { min: 1000, max: 15000, def: 5000, step: 500, unit: " ms" },
         animMs:      { min: 0,    max: 500,   def: 150,  step: 25,  unit: " ms" }

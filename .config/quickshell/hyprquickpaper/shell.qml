@@ -106,7 +106,7 @@ PanelWindow {
     // without needing the Theme singleton to be importable from this folder.
     readonly property QtObject th: QtObject {
         property var palette: ({})
-        property real bgAlpha: 0.7
+        property real bgAlpha: 1.0
         property real settingsScale: 1.0
         property real borderOpacity: 1.0
         property int radius: 10

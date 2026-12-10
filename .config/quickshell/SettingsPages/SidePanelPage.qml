@@ -30,7 +30,7 @@ Item {
         panelHeight:    { min: 30,   max: 100,  def: 100,  step: 1,   unit: "%" },
         notifsHeight:   { min: 0,    max: 800,  def: 775,  step: 1,   unit: "px" },
         cornerRadius:   { min: 0,    max: 40,   def: 16,   step: 2,   unit: "px" },
-        bgOpacity:      { min: 0,    max: 100,  def: 70,   step: 5,   unit: "%" },
+        bgOpacity:      { min: 0,    max: 100,  def: 100,   step: 5,   unit: "%" },
         borderOpacity:  { min: 0,    max: 100,  def: 5,    step: 5,   unit: "%" },
         animMs:         { min: 0,    max: 500,  def: 200,  step: 20,  unit: " ms" },
         groupLimit:     { min: 2,    max: 8,    def: 3,    step: 1,   unit: "" },

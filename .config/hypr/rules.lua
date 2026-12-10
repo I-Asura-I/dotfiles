@@ -8,9 +8,11 @@ hl.layer_rule({
     ignore_alpha = 0.15,
 })
 
--- Opacity rules for all windows except fullscreen
+-- Opacity: only the terminal is see-through, every other window is opaque.
+-- This must stay the FIRST "opacity = ... override" line in the file:
+-- scripts/opacity.sh (the launcher's opacity mode) edits the first one it finds.
 hl.window_rule({
-    match = { class = ".*" },
+    match = { class = "^(kitty)$" },
     opacity = "0.9 override",
 })
 
@@ -25,7 +27,7 @@ hl.window_rule({
     match = { title = "^mediaosd$" },
     float = true,
     center = true,
-    opacity = "1.0 override",   -- beats the class ".*" 0.9 rule above
+    opacity = "1.0 override",
     -- Check these names on the wiki before enabling (I couldn't load it):
     -- no_initial_focus = true,  -- don't steal focus when it appears
     -- no_shadow = true,

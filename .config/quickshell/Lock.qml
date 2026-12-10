@@ -138,7 +138,7 @@ Scope {
     })
 
     readonly property var boolDefaults: ({
-        useScreenshot: true,
+        useScreenshot: false,
         useWallpaper: true,
         showTime: true,
         showDate: true,
@@ -1650,7 +1650,7 @@ Scope {
             // ---- background: screenshot + blur + dim ---------------------
             Rectangle {
                 anchors.fill: parent
-                color: Theme.bgPanel
+                color: "black"
             }
             Image {
                 id: bgImg
