@@ -136,7 +136,7 @@ Scope {
             "vivaldi", "opera", "edge", "microsoft-edge", "plasma-browser-integration"
         ]
         readonly property var musicSites: [
-            "music.youtube.com", "open.spotify.com", "soundcloud.com", "bandcamp.com",
+            "music.giat.online", "music.youtube.com", "open.spotify.com", "soundcloud.com", "bandcamp.com",
             "music.apple.com", "tidal.com", "deezer.com", "music.amazon.", "pandora.com",
             "qobuz.com", "listen.tidal.com", "radio.", "last.fm"
         ]

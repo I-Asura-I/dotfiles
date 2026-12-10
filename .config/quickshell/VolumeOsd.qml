@@ -65,7 +65,7 @@ Scope {
         volOsd: true, mediaOsd: true, brightOsd: true,
         flyoutIcon: true, flyoutPercent: true, flyoutBorder: false,
         showTips: false, showTitle: true, showArtist: true, showBar: true, showVisualizer: true,
-        trackChangeOsd: true, showArt: false, showControls: true, musicOnly: true, artistBelow: false,
+        trackChangeOsd: false, showArt: false, showControls: true, musicOnly: true, artistBelow: false,
         portrait: false, showBorder: true, controlsBorder: true
     })
     readonly property var boolKeys: Object.keys(boolDefaults)
@@ -302,7 +302,7 @@ Scope {
         "vivaldi", "opera", "edge", "microsoft-edge", "plasma-browser-integration"
     ]
     readonly property var musicSites: [
-        "music.youtube.com", "open.spotify.com", "soundcloud.com", "bandcamp.com",
+        "music.giat.online", "music.youtube.com", "open.spotify.com", "soundcloud.com", "bandcamp.com",
         "music.apple.com", "tidal.com", "deezer.com", "music.amazon.", "pandora.com",
         "qobuz.com", "listen.tidal.com", "radio.", "last.fm"
     ]
