@@ -14,6 +14,10 @@ else
     file="/tmp/shot-$stamp"
 fi
 
+# спрятать всплывашки бара на время скриншота (см. BarBus.qml)
+qs ipc call capture start
+trap 'qs ipc call capture stop' EXIT
+
 geom=$(slurp 2>/dev/null)
 re='^-?[0-9]+,-?[0-9]+ [1-9][0-9]*x[1-9][0-9]*$'
 

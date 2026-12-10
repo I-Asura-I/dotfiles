@@ -1068,7 +1068,7 @@ Scope {
             interval: cfg.tipDelay; running: tp.hot && tp.usable && !tp.shown; onTriggered: tp.shown = true
         }
         LazyLoader {
-            active: tp.shown && tp.usable
+            active: tp.shown && tp.usable && !BarBus.capturing
             PopupWindow {
                 readonly property real k: cfg.tooltipScale; readonly property var win: tp.target.QsWindow.window
                 readonly property point p: win.contentItem.mapFromItem(tp.target, 0, 0); anchor.window: win
@@ -2023,7 +2023,7 @@ Component {
             // ---- мини-плеер (MediaCard.qml) ----
             property bool overCard: false
             property bool cardShown: false
-            readonly property bool wantCard: hovered || overCard
+            readonly property bool wantCard: (hovered || overCard) && !BarBus.capturing
             onWantCardChanged: {
                 if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
                 else { openT.stop(); closeT.restart() }
@@ -2031,7 +2031,7 @@ Component {
             Timer { id: openT; interval: 250; onTriggered: mediaMod.cardShown = true }
             Timer { id: closeT; interval: 350; onTriggered: { mediaMod.cardShown = false; mediaMod.overCard = false } }
             LazyLoader {
-                active: mediaMod.cardShown && mq.player !== null
+                active: mediaMod.cardShown && !BarBus.capturing && mq.player !== null
                 PopupWindow {
                     readonly property var win: mediaMod.QsWindow.window
                     readonly property point p: win.contentItem.mapFromItem(mediaMod, 0, 0)
@@ -2109,7 +2109,7 @@ Component {
             onPrimary: root.run("qs ipc call settings bluetooth")
             property bool overCard: false
             property bool cardShown: false
-            readonly property bool wantCard: hovered || overCard
+            readonly property bool wantCard: (hovered || overCard) && !BarBus.capturing
             onWantCardChanged: {
                 if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
                 else { openT.stop(); closeT.restart() }
@@ -2117,7 +2117,7 @@ Component {
             Timer { id: openT; interval: 250; onTriggered: devMod.cardShown = true }
             Timer { id: closeT; interval: 400; onTriggered: { devMod.cardShown = false; devMod.overCard = false } }
             LazyLoader {
-                active: devMod.cardShown
+                active: devMod.cardShown && !BarBus.capturing
                 PopupWindow {
                     readonly property var win: devMod.QsWindow.window
                     readonly property point p: win.contentItem.mapFromItem(devMod, 0, 0)
@@ -2151,7 +2151,7 @@ Component {
             onPrimary: srvMod.cardShown = !srvMod.cardShown
             property bool overCard: false
             property bool cardShown: false
-            readonly property bool wantCard: hovered || overCard
+            readonly property bool wantCard: (hovered || overCard) && !BarBus.capturing
             onWantCardChanged: {
                 if (wantCard) { closeT.stop(); if (!cardShown) openT.restart() }
                 else { openT.stop(); closeT.restart() }
@@ -2159,7 +2159,7 @@ Component {
             Timer { id: openT; interval: 250; onTriggered: srvMod.cardShown = true }
             Timer { id: closeT; interval: 400; onTriggered: { srvMod.cardShown = false; srvMod.overCard = false } }
             LazyLoader {
-                active: srvMod.cardShown
+                active: srvMod.cardShown && !BarBus.capturing
                 PopupWindow {
                     readonly property var win: srvMod.QsWindow.window
                     readonly property point p: win.contentItem.mapFromItem(srvMod, 0, 0)
