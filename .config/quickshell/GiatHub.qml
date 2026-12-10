@@ -50,7 +50,7 @@ Singleton {
     property bool ok: false         // последний запрос удался
     property bool everOk: false     // хоть раз получили данные
     readonly property int online: servers.filter(s => s.state === "on").length
-    readonly property bool alert: !ok && everOk || servers.some(s => s.state === "lost")
+    readonly property bool alert: hasToken && !ok || servers.some(s => s.state === "lost")
 
     Process {
         id: proc

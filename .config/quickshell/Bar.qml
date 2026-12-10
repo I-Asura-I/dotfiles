@@ -559,7 +559,7 @@ Scope {
         switch (id) {
         case "media":   return mq.held && mq.title !== "";
         case "devices": return DeviceBatt.items.length > 0;
-        case "servers": return GiatHub.hasToken && GiatHub.everOk;
+        case "servers": return GiatHub.hasToken;
         case "battery": return hasBattery;
         case "bt":      return hasBt;
         case "tray":    return cfg.trayArrow ? SystemTray.items.values.length > 0 : hasTray;
