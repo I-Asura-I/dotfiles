@@ -171,11 +171,7 @@ if [ "${shot_full_save:-1}" = 1 ]; then
 else
     file="/tmp/shot-$stamp"
 fi
-qs ipc call capture start
-sleep 0.15
-grim "$file"; ok=$?
-qs ipc call capture stop
-[ $ok = 0 ] || exit 1
+grim "$file" || exit 1
 if [ "${shot_full_clip:-1}" = 1 ]; then wl-copy --type image/png < "$file"; fi
 qs ipc call screenshot notify "$file"
 ']==]))
