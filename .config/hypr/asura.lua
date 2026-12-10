@@ -117,6 +117,8 @@ function asura_autostart()
 
     -- стол 3: Firefox
     hl.exec_cmd("firefox")
-    -- стол 2: Giat Music (отдельным окном, правило выше перекинет его на стол 2)
-    hl.exec_cmd("sleep 3 && firefox --new-window https://music.giat.online")
+    -- стол 2: Giat Music (отдельным окном, правило выше перекинет его на стол 2).
+    -- Firefox сам восстанавливает окна прошлой сессии, и музыка часто уже открыта -
+    -- поэтому ждём 6 секунд и открываем новое окно, только если окна с «Giat Music» ещё нет.
+    hl.exec_cmd([[sh -c 'sleep 6; hyprctl clients | grep -qi "giat music" || firefox --new-window https://music.giat.online']])
 end
