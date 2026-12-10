@@ -381,7 +381,7 @@ Scope {
         return cfg.clockPadHour ? pad2(h) : String(h);
     }
     function ampmText(d) { return applyCase(d.getHours() >= 12 ? "PM" : "AM"); }
-    function dayText(d) { return applyCase(new Date(d).toLocaleDateString(Qt.locale(), "ddd")); }
+    function dayText(d) { return applyCase(Qt.formatDate(d, "ddd")); }
     function clockParts(d) {
         const p = [hourText(d), pad2(d.getMinutes())];
         if (cfg.clockSeconds) p.push(pad2(d.getSeconds()));
