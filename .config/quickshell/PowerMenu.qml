@@ -1056,6 +1056,7 @@ Scope {
 
                                         // Font icon, coloured by the icon colour settings
                                         Text {
+                                            renderType: Text.CurveRendering   // чётко при любом масштабе меню (иначе мыло)
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             anchors.horizontalCenterOffset: root.horizontal ? root.iconOffsetHOf(entry.modelData.name) : root.iconOffsetOf(entry.modelData.name)
                                             anchors.verticalCenter: parent.verticalCenter
@@ -1068,6 +1069,7 @@ Scope {
                                     }
 
                                     Text {
+                                        renderType: Text.CurveRendering   // чётко при любом масштабе меню (иначе мыло)
                                         id: eLabel
                                         visible: root.showLabels
                                         text: entry.pending ? entry.modelData.label + "?" : entry.modelData.label
@@ -1099,6 +1101,7 @@ Scope {
                                         color: root.fade(root.themeColor(root.keyHintBgColor), root.keyHintBgOpacity)
 
                                         Text {
+                                            renderType: Text.CurveRendering   // чётко при любом масштабе меню (иначе мыло)
                                             anchors.centerIn: parent
                                             text: entry.modelData.key.toUpperCase()
                                             font.pixelSize: 9
