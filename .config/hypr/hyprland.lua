@@ -5,7 +5,7 @@
 
 mainMod    = "SUPER"
 terminal   = "kitty"
-fileManager = "thunar"
+fileManager = "dolphin"
 browser    = "brave"
 
 -- Overrides written by Quickshell (Settings > Configs): mainMod, browser.
@@ -32,6 +32,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-restore.sh")
     hl.exec_cmd("~/.config/hypr/scripts/live-wallpaper-pause.sh")
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")
+    -- личный автозапуск из asura.lua и local.lua (функции объявлены в этих файлах)
+    if asura_autostart then asura_autostart() end
+    if local_autostart then local_autostart() end
 end)
 
 ---- ENVIRONMENT VARIABLES ----
@@ -44,9 +47,10 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 
 hl.config({
     input = {
-        kb_layout = "us",
+        kb_layout = "us,ru",
+        kb_options = "grp:alt_shift_toggle", -- Alt + Shift переключает раскладку
         follow_mouse = 1,
-        sensitivity = 0.5,
+        sensitivity = 0,
         touchpad = {
             natural_scroll = false,
             tap_to_click = true,
@@ -92,3 +96,18 @@ require("rules")
 
 -- Let applications follow the same XDG choice as Super+B.
 hl.env("BROWSER", "python3 " .. os.getenv("HOME") .. "/.config/hypr/scripts/default-browser.py")
+
+---- ЛИЧНЫЕ НАСТРОЙКИ ----
+-- asura.lua - общее для всех компов (лежит в репозитории)
+-- local.lua - только для этого компа: мониторы и т.п. (в репозиторий не попадает)
+-- Загружаются последними, поэтому их значения главнее значений райса.
+-- Если файла нет или в нём ошибка, остальной конфиг всё равно работает.
+for _, name in ipairs({ "asura.lua", "local.lua" }) do
+    local f = os.getenv("HOME") .. "/.config/hypr/" .. name
+    local fh = io.open(f, "r")
+    if fh then
+        fh:close()
+        local ok, err = pcall(dofile, f)
+        if not ok then print(name .. " failed: " .. tostring(err)) end
+    end
+end

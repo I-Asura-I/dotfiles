@@ -50,40 +50,47 @@ Item {
 
     // Editable binds (saved to state/binds.lua as kb_<id>)
     readonly property var bindDefs: [
-        { id: "terminal",      label: "ТЕРМИНАЛ",                    def: "T" },
-        { id: "launcher",      label: "ЛАУНЧЕР",                    def: "D" },
+        { id: "terminal",      label: "ТЕРМИНАЛ",                    def: "Q" },
+        { id: "launcher",      label: "ЛАУНЧЕР",                    def: "R" },
         { id: "files",         label: "ФАЙЛОВЫЙ МЕНЕДЖЕР",                def: "E" },
-        { id: "close",         label: "ЗАКРЫТЬ АКТИВНОЕ ОКНО",         def: "Q" },
+        { id: "close",         label: "ЗАКРЫТЬ АКТИВНОЕ ОКНО",         def: "C" },
         { id: "settings",      label: "НАСТРОЙКИ",                    def: "I" },
         { id: "browser",       label: "БРАУЗЕР",                     def: "B" },
-        { id: "sidepanel",     label: "БОКОВАЯ ПАНЕЛЬ",                  def: "S" },
+        { id: "sidepanel",     label: "БОКОВАЯ ПАНЕЛЬ",                  def: "A" },
         { id: "fullscreen",    label: "ПОЛНЫЙ ЭКРАН",                  def: "F" },
-        { id: "float",         label: "ПЛАВАЮЩЕЕ ОКНО",             def: "Space" },
+        { id: "float",         label: "ПЛАВАЮЩЕЕ ОКНО",             def: "V" },
         { id: "lock",          label: "БЛОКИРОВКА ЭКРАНА",                 def: "Tab" },
         { id: "power",         label: "МЕНЮ ПИТАНИЯ",                  def: "GRAVE" },
         { id: "opacity",       label: "ПРОЗРАЧНОСТЬ",                     def: "O" },
-        { id: "clipboard",     label: "БУФЕР",                   def: "V" },
-        { id: "todo",          label: "ЗАМЕТКИ И НАПОМИНАНИЯ",           def: "C" },
+        { id: "clipboard",     label: "БУФЕР",                   def: "SHIFT + V" },
+        { id: "todo",          label: "ЗАМЕТКИ И НАПОМИНАНИЯ",           def: "N" },
         { id: "colorpicker",   label: "ПИПЕТКА",                def: "SHIFT + C" },
         { id: "wallpapers",    label: "ВЫБОР ОБОЕВ",           def: "W" },
-        { id: "record",        label: "ЗАПИСЬ ЭКРАНА",     def: "R" },
+        { id: "record",        label: "ЗАПИСЬ ЭКРАНА",     def: "SHIFT + R" },
         { id: "theme",         label: "ТЁМНАЯ/СВЕТЛАЯ ТЕМА",      def: "period" },
         { id: "bar",           label: "ПОКАЗАТЬ/СКРЫТЬ БАР",                  def: "SHIFT + W" },
         { id: "layout",        label: "РАСКЛАДКА",                   def: "X" },
-        { id: "mic",           label: "ВКЛ/ВЫКЛ МИКРОФОН",             def: "M" },
+        { id: "mic",           label: "ВКЛ/ВЫКЛ МИКРОФОН",             def: "SHIFT + M" },
         // noSuper: bound as-is in keybinds.lua, SUPER is not prepended
-        { id: "shot",          label: "СКРИНШОТ (ВЕСЬ ЭКРАН)",           def: "Delete",         noSuper: true },
-        { id: "shot_area",     label: "СКРИНШОТ (ОБЛАСТЬ)",           def: "SHIFT + Delete", noSuper: true },
+        { id: "shot",          label: "СКРИНШОТ (ВЕСЬ ЭКРАН)",           def: "SHIFT + Print",         noSuper: true },
+        { id: "shot_area",     label: "СКРИНШОТ (ОБЛАСТЬ)",           def: "Print", noSuper: true },
         { id: "ocr",           label: "РАСПОЗНАТЬ ТЕКСТ (OCR)",        def: "SHIFT + F12",    noSuper: true }
     ]
 
     // Fixed binds hardcoded in keybinds.lua (display only, not editable)
     readonly property var fixedBinds: [
-        { id: "fx_focus",     label: "ФОКУС НА ОКНО",              chord: "SUPER + H / J / K / L" },
-        { id: "fx_move",      label: "ПЕРЕМЕСТИТЬ ОКНО",               chord: "SUPER + SHIFT + H / J / K / L" },
+        { id: "fx_focus",     label: "ФОКУС НА ОКНО",              chord: "SUPER + СТРЕЛКИ" },
+        { id: "fx_move",      label: "ПЕРЕМЕСТИТЬ ОКНО",               chord: "SUPER + SHIFT + СТРЕЛКИ" },
+        { id: "fx_resize",    label: "РАЗМЕР ОКНА",                 chord: "SUPER + CTRL + СТРЕЛКИ" },
         { id: "fx_ws",        label: "СМЕНИТЬ РАБОЧИЙ СТОЛ",          chord: "SUPER + 1 - 0" },
         { id: "fx_ws_move",   label: "ОКНО НА РАБОЧИЙ СТОЛ",  chord: "SUPER + SHIFT + 1 - 0" },
-        { id: "fx_zoom",      label: "ПРИБЛИЗИТЬ / ОТДАЛИТЬ",             chord: "SUPER + SCROLL" }
+        { id: "fx_ws_scroll", label: "ЛИСТАТЬ РАБОЧИЕ СТОЛЫ",       chord: "SUPER + КОЛЕСО" },
+        { id: "fx_zoom",      label: "ПРИБЛИЗИТЬ / ОТДАЛИТЬ",             chord: "SUPER + CTRL + КОЛЕСО" },
+        { id: "fx_special",   label: "СКРЫТЫЙ СТОЛ «MAGIC»",       chord: "SUPER + S" },
+        { id: "fx_special_mv",label: "ОКНО НА СКРЫТЫЙ СТОЛ",       chord: "SUPER + SHIFT + S" },
+        { id: "fx_pseudo",    label: "ПСЕВДО-ПЛИТКА",              chord: "SUPER + P" },
+        { id: "fx_split",     label: "ПОВЕРНУТЬ РАЗДЕЛЕНИЕ",       chord: "SUPER + J" },
+        { id: "fx_exit",      label: "ВЫЙТИ ИЗ HYPRLAND",          chord: "SUPER + M" }
     ]
 
     property var bindKeys: ({})
@@ -1471,21 +1478,21 @@ Item {
 
                             HelpText { text: "ДОБАВЛЕНИЕ БИНДОВ ВРУЧНУЮ"; color: Theme.text; font.bold: true }
                             HelpText {
-                                text: "Built-in binds: edit ~/.config/quickshell/state/binds.lua, one line per bind "
-                                      + "(no SUPER, it is prepended by keybinds.lua):"
+                                text: "Встроенные бинды: правь ~/.config/quickshell/state/binds.lua, по одной строке на бинд "
+                                      + "(без SUPER, его добавляет keybinds.lua):"
                             }
-                            CodeBlock { text: "kb_terminal = \"T\"\nkb_theme = \"period\"" }
+                            CodeBlock { text: "kb_terminal = \"Q\"\nkb_theme = \"period\"" }
                             HelpText {
                                 text: "Свои бинды: держи два файла в одной папке синхронными. "
-                                      + "custom_binds.json is read by this page; custom_binds.lua is read by Hyprland."
+                                      + "custom_binds.json читает эта страница, custom_binds.lua читает Hyprland."
                             }
                             CodeBlock {
                                 text: "// custom_binds.json\n"
-                                    + "[{ \"id\": \"c1\", \"label\": \"Private browser\",\n"
-                                    + "   \"cmd\": \"firefox --private-window\", \"key\": \"SUPER + P\" }]\n\n"
+                                    + "[{ \"id\": \"c1\", \"label\": \"Приватный браузер\",\n"
+                                    + "   \"cmd\": \"firefox --private-window\", \"key\": \"SUPER + SHIFT + B\" }]\n\n"
                                     + "-- custom_binds.lua\n"
                                     + "return {\n"
-                                    + "    { key = \"SUPER + P\", cmd = \"firefox --private-window\", label = \"Private browser\" },\n"
+                                    + "    { key = \"SUPER + SHIFT + B\", cmd = \"firefox --private-window\", label = \"Приватный браузер\" },\n"
                                     + "}"
                             }
                             HelpText {

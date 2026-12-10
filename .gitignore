@@ -6,3 +6,6 @@
 .config/btop/themes/43pr.theme
 .config/cava/themes/43pr
 .config/quickshell/state/
+
+# личные настройки конкретного компа
+.config/hypr/local.lua

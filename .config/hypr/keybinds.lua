@@ -4,12 +4,12 @@
 
 -- Defaults. Overrides come from state/binds.lua as kb_* (never reuse
 -- terminal/browser — those globals are the program names from hyprland.lua).
-local terminal_key      = "T"
-local launcher_key      = "D"
-local sidepanel_key     = "S"
+local terminal_key      = "Q"
+local launcher_key      = "R"
+local sidepanel_key     = "A"
 local files_key         = "E"
 local browser_key       = "B"
-local close_key         = "Q"
+local close_key         = "C"
 local lock_key          = "Tab"
 local power_key         = "GRAVE"
 local settings_key      = "I"
@@ -18,16 +18,16 @@ local colorpicker_key   = "SHIFT + C"
 local fullscreen_key    = "F"
 local opacity_key       = "O"
 local theme_key         = "period"
-local todo_key          = "C"
+local todo_key          = "N"
 local bar_key           = "SHIFT + W"
-local clipboard_key     = "V"
+local clipboard_key     = "SHIFT + V"
 local layout_key        = "X"
-local float_key         = "Space"
-local record_key        = "R"
-local shot_key          = "Delete"
-local shot_area_key     = "SHIFT + Delete"
+local float_key         = "V"
+local record_key        = "SHIFT + R"
+local shot_key          = "SHIFT + Print"
+local shot_area_key     = "Print"
 local ocr_key           = "SHIFT + F12"
-local mic_key           = "M"
+local mic_key           = "SHIFT + M"
 
 do
     local f = os.getenv("HOME") .. "/.config/quickshell/state/binds.lua"
@@ -40,7 +40,7 @@ do
         else
             if kb_terminal      then terminal_key      = kb_terminal end
             if kb_launcher      then launcher_key      = kb_launcher end
-            if kb_sidepanel_key then sidepanel_key     = kb_sidepanel end
+            if kb_sidepanel     then sidepanel_key     = kb_sidepanel end
             if kb_files         then files_key         = kb_files end
             if kb_browser       then browser_key       = kb_browser end
             if kb_close         then close_key         = kb_close end
@@ -243,8 +243,12 @@ local function zoomfunction(value)
         hl.config({ cursor = { zoom_factor = zoomvalue + value } })
     end
 end
-bind(mainMod .. " + mouse_down", function() zoomfunction(-0.5) end, { repeating = true })
-bind(mainMod .. " + mouse_up", function() zoomfunction(0.5) end, { repeating = true })
+bind(mainMod .. " + CTRL + mouse_down", function() zoomfunction(-0.5) end, { repeating = true })
+bind(mainMod .. " + CTRL + mouse_up", function() zoomfunction(0.5) end, { repeating = true })
+
+-- Super + колесо мыши: листать занятые рабочие столы
+bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 bind(mainMod .. " + code:82", function() zoomfunction(-0.3) end, { repeating = true })
 bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating = true })
 
@@ -257,27 +261,41 @@ for i = 1, 10 do
     bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-bind(mainMod .. " + SHIFT + E", hl.dsp.exit())
+-- Выйти из Hyprland (hyprshutdown, если установлен, иначе обычный выход)
+bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
-bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
-bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
-bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
-bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+-- Фокус: Super + стрелки
+bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 
-bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
-bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
-bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
-bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+-- Переместить окно: Super + Shift + стрелки
+bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 
-bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
+-- Размер окна: Super + Ctrl + стрелки
+bind(mainMod .. " + CTRL + left",  hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + right", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + up",    hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + down",  hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
+
+-- Псевдо-плитка: окно держит свой размер внутри своей ячейки
+bind(mainMod .. " + P", hl.dsp.window.pseudo())
+-- Повернуть разделение окон (dwindle)
+bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+
+-- Скрытый стол «magic»: показать/спрятать и отправить туда окно
+bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
 bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
