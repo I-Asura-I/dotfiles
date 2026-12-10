@@ -48,7 +48,8 @@ vt = 1
 [default_session]
 # cage -s: экран входа на весь экран, Ctrl+Alt+F1..F6 работают.
 # XKB_*: раскладки us/ru, переключение Alt+Shift (как в Hyprland)
-command = "env XKB_DEFAULT_LAYOUT=us,ru XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle XDG_CACHE_HOME=/var/cache/giat-greeter XDG_STATE_HOME=/var/cache/giat-greeter cage -s -- qs -p $DEST"
+# QT_WAYLAND_DISABLE_WINDOWDECORATION: без рамки и заголовка «как у окна Windows»
+command = "env QT_WAYLAND_DISABLE_WINDOWDECORATION=1 XKB_DEFAULT_LAYOUT=us,ru XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle XDG_CACHE_HOME=/var/cache/giat-greeter XDG_STATE_HOME=/var/cache/giat-greeter cage -s -- qs -p $DEST"
 user = "greeter"
 EOF
 

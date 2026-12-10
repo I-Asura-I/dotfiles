@@ -162,15 +162,21 @@ ShellRoot {
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: Math.round(18 * win.u)
-                Arrow { dir: -1; u: win.u; shown: root.users.length > 1; onPicked: root.switchUser(-1) }
+                Arrow { dir: -1; u: win.u; shown: root.users.length > 1; onPicked: { root.switchUser(-1); pw.forceActiveFocus() } }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
+                    // клик по имени - следующий пользователь
+                    MouseArea {
+                        anchors.fill: parent; anchors.margins: -8
+                        cursorShape: root.users.length > 1 ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: { root.switchUser(1); pw.forceActiveFocus() }
+                    }
                     text: root.user
                     color: "white"
                     font.family: win.font; font.pixelSize: Math.round(18 * win.u); font.letterSpacing: 2
                     renderType: Text.CurveRendering
                 }
-                Arrow { dir: 1; u: win.u; shown: root.users.length > 1; onPicked: root.switchUser(1) }
+                Arrow { dir: 1; u: win.u; shown: root.users.length > 1; onPicked: { root.switchUser(1); pw.forceActiveFocus() } }
             }
 
             // поле пароля - как в экране блокировки райса: скруглённая белая обводка, точки
@@ -224,6 +230,9 @@ ShellRoot {
                     echoMode: TextInput.Password
                     onTextChanged: if (text.length > 0 && !root.busy) root.status = ""
                     onAccepted: { root.login(text); if (!root.live) text = "" }
+                    // Tab / ↑ / ↓ - сменить пользователя
+                    Keys.onTabPressed: root.switchUser(1)
+                    Keys.onBacktabPressed: root.switchUser(-1)
                     Keys.onUpPressed: root.switchUser(-1)
                     Keys.onDownPressed: root.switchUser(1)
                     Keys.onEscapePressed: text = ""
@@ -234,8 +243,9 @@ ShellRoot {
             // ошибка / подсказка
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: root.status
-                color: root.live ? "#ff003c" : "#6a6a6a"
+                text: root.status !== "" ? root.status
+                    : (root.users.length > 1 ? "Tab - сменить пользователя" : "")
+                color: root.status !== "" && root.live ? "#ff003c" : "#4a4a4a"
                 font.family: win.font; font.pixelSize: Math.round(12 * win.u)
                 height: Math.round(16 * win.u)
             }
