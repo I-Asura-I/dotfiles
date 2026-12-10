@@ -111,25 +111,6 @@ ShellRoot {
 
     signal shake()
 
-    // стрелка выбора пользователя
-    component Arrow: Text {
-        property real u: 1
-        property bool shown: true
-        signal picked()
-        property int dir: 1
-        visible: shown
-        anchors.verticalCenter: parent.verticalCenter
-        text: dir < 0 ? "‹" : "›"
-        color: arrowArea.containsMouse ? "white" : "#6a6a6a"
-        font.family: "JetBrainsMono Nerd Font"; font.pixelSize: Math.round(26 * u)
-        MouseArea {
-            id: arrowArea
-            anchors.fill: parent; anchors.margins: -10
-            hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-            onClicked: parent.picked()
-        }
-    }
-
     // ---- окно: cage растягивает его на весь экран ----
     FloatingWindow {
         id: win
@@ -161,8 +142,24 @@ ShellRoot {
             // выбор пользователя: ‹ имя ›  (стрелки - только если пользователей больше одного)
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: Math.round(18 * win.u)
-                Arrow { dir: -1; u: win.u; shown: root.users.length > 1; onPicked: { root.switchUser(-1); pw.forceActiveFocus() } }
+                spacing: Math.round(6 * win.u)
+                Item {   // стрелка назад
+                    visible: root.users.length > 1
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.round(44 * win.u); height: width
+                    Text {
+                        anchors.centerIn: parent
+                        text: "‹"
+                        color: areaL.containsMouse ? "white" : "#6a6a6a"
+                        font.family: win.font; font.pixelSize: Math.round(26 * win.u)
+                    }
+                    MouseArea {
+                        id: areaL
+                        anchors.fill: parent
+                        hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: { root.switchUser(-1); pw.forceActiveFocus() }
+                    }
+                }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     // клик по имени - следующий пользователь
@@ -176,7 +173,23 @@ ShellRoot {
                     font.family: win.font; font.pixelSize: Math.round(18 * win.u); font.letterSpacing: 2
                     renderType: Text.CurveRendering
                 }
-                Arrow { dir: 1; u: win.u; shown: root.users.length > 1; onPicked: { root.switchUser(1); pw.forceActiveFocus() } }
+                Item {   // стрелка вперёд
+                    visible: root.users.length > 1
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.round(44 * win.u); height: width
+                    Text {
+                        anchors.centerIn: parent
+                        text: "›"
+                        color: areaR.containsMouse ? "white" : "#6a6a6a"
+                        font.family: win.font; font.pixelSize: Math.round(26 * win.u)
+                    }
+                    MouseArea {
+                        id: areaR
+                        anchors.fill: parent
+                        hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: { root.switchUser(1); pw.forceActiveFocus() }
+                    }
+                }
             }
 
             // поле пароля - как в экране блокировки райса: скруглённая белая обводка, точки
